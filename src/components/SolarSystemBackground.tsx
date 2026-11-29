@@ -41,13 +41,13 @@ interface AsteroidGrain {
 
 interface EruptionSlot {
   active: boolean;
-  angle: number;
-  skew: number; // 磁力线弓拱轻度左右偏斜 (-0.12 ~ +0.12)
-  reach: number;
-  span: number;
-  seed: number;
+  angle: number; // 太阳右侧可见边缘极角 [-0.95, +0.95]
+  clip: 0 | 1 | 2; // 对应 3 组真实 SDO 观测序列
+  mirror: 1 | -1; // 随机镜像翻转切向方向，扩展为 6 种真实形态
+  reachScale: number; // 径向高度缩放 (0.74 ~ 0.96，保持克制精致望远镜尺度)
+  span: number; // 切向张角跨度 (0.50 ~ 0.66 rad)
   elapsed: number;
-  duration: number;
+  duration: number; // 5.8 ~ 7.4 秒
   cooldown: number;
 }
 
@@ -178,6 +178,7 @@ const PLANETS: PlanetDef[] = [
 
 const SPRITE_KEYS = [
   "sun",
+  "sdo-prominence-atlas",
   "mercury",
   "venus",
   "earth",
@@ -206,8 +207,10 @@ uniform float u_time;
 uniform float u_isDark;
 uniform float u_hasSunTex;
 uniform sampler2D u_sunTex;
-uniform vec4 u_erupt0;     // (angle, progress, reach, span)
-uniform vec4 u_erupt0Meta; // (active, kind, seed, 0.0)
+uniform float u_hasPromTex;
+uniform sampler2D u_promTex;
+uniform vec4 u_erupt0;     // (angle, progress, reachScale, span)
+uniform vec4 u_erupt0Meta; // (active, clipIdx, mirror, 0.0)
 uniform vec4 u_erupt1;
 uniform vec4 u_erupt1Meta;
 
@@ -240,110 +243,10 @@ float fbm(vec2 p) {
   return v;
 }
 
-float ridgedFbm(vec2 p) {
-  float v = 0.0;
-  float amp = 0.52;
-  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-  for (int i = 0; i < 4; i++) {
-    float n = 1.0 - abs(2.0 * noise(p) - 1.0);
-    v += amp * n * n;
-    p = rot * p * 2.12 + vec2(11.3, 23.9);
-    amp *= 0.5;
-  }
-  return v;
-}
-
 vec2 rot2(vec2 v, float a) {
   float c = cos(a);
   float s = sin(a);
   return vec2(v.x * c - v.y * s, v.x * s + v.y * c);
-}
-
-vec2 evalCubicBezier(vec2 p0, vec2 p1, vec2 p2, vec2 p3, float t) {
-  float omt = 1.0 - t;
-  float omt2 = omt * omt;
-  float t2 = t * t;
-  return omt2 * omt * p0
-    + 3.0 * omt2 * t * p1
-    + 3.0 * omt * t2 * p2
-    + t2 * t * p3;
-}
-
-// 计算单道偶发双端锚定弓形日珥：两脚紧连日面、中段向外拱起再渐淡消散
-vec2 evalBowProminence(vec2 p, vec2 warp, vec4 erupt, vec4 meta) {
-  if (meta.x < 0.5) return vec2(0.0);
-
-  float angle = erupt.x;
-  float progress = clamp(erupt.y, 0.0, 1.0);
-  float reach = erupt.z;
-  float span = erupt.w;
-  float skew = meta.y;
-  float seed = meta.z;
-
-  float bulge = 1.0 - pow(1.0 - progress, 2.3);
-  float curH = reach * bulge;
-  float fadeOut = 1.0 - smoothstep(0.48, 1.0, progress);
-  float lifeAlpha = smoothstep(0.0, 0.06, progress) * fadeOut;
-  if (lifeAlpha <= 0.002) return vec2(0.0);
-
-  float a0 = angle - span * 0.5;
-  float a2 = angle + span * 0.5;
-  vec2 p0 = vec2(cos(a0), sin(a0)) * 0.984;
-  vec2 p3 = vec2(cos(a2), sin(a2)) * 0.984;
-
-  float rCtrl = ((0.994 + curH) - 0.25 * 0.984 * cos(span * 0.5)) / max(0.35, 0.75 * cos(span * 0.26));
-  float a1 = angle - span * 0.26 + skew;
-  float a3 = angle + span * 0.26 + skew;
-  vec2 p1 = vec2(cos(a1), sin(a1)) * rCtrl;
-  vec2 p2 = vec2(cos(a3), sin(a3)) * rCtrl;
-
-  // 逐线段求最短距离，保持弓形磁环连续丝滑且两端紧贴太阳边缘
-  float minDist = 10.0;
-  float bestT = 0.0;
-  vec2 prevPt = p0;
-
-  for (int i = 1; i <= 16; i++) {
-    float t = float(i) / 16.0;
-    float archEnv = sin(t * 3.14159);
-    vec2 curPt = evalCubicBezier(p0, p1, p2, p3, t) + (warp - 0.5) * (0.026 * archEnv * bulge);
-    vec2 ab = curPt - prevPt;
-    float abLenSq = max(dot(ab, ab), 1e-6);
-    float h = clamp(dot(p - prevPt, ab) / abLenSq, 0.0, 1.0);
-    float dist = length(p - (prevPt + ab * h));
-    if (dist < minDist) {
-      minDist = dist;
-      bestT = (float(i - 1) + h) / 16.0;
-    }
-    prevPt = curPt;
-  }
-
-  // 沿弓环弧线方向的等离子体拉丝纹理
-  vec2 chordDir = normalize(p3 - p0 + 1e-4);
-  vec2 radialDir = vec2(cos(angle), sin(angle));
-  vec2 localUv = vec2(dot(p - p0, chordDir), dot(p - p0, radialDir));
-  float strandTex = ridgedFbm(vec2(localUv.x * 8.5 + u_time * 0.22 + seed, localUv.y * 28.0 + warp.x * 2.0));
-
-  // 中段饱满、两脚衔接日面；后期随消散逐渐变细化作轻丝
-  float midEnv = sin(bestT * 3.14159);
-  float thinOut = mix(1.0, 0.55, smoothstep(0.45, 1.0, progress));
-  float archProfile = (0.72 + 0.42 * midEnv) * thinOut;
-  float coreW = 0.0078 * archProfile * (0.68 + 0.52 * strandTex);
-  float haloW = 0.023 * archProfile;
-
-  float core = exp(-pow(minDist / max(coreW, 0.0028), 1.65));
-  float wisp = exp(-pow(minDist / max(haloW, 0.0075), 1.35)) * (0.35 + 0.65 * strandTex);
-
-  // 两端磁脚点亮，使弓形日珥两头牢固衔接在日面上
-  float footLife = smoothstep(0.0, 0.10, progress) * (1.0 - smoothstep(0.38, 0.90, progress));
-  float footGlow0 = exp(-length(p - p0) * 28.0);
-  float footGlow1 = exp(-length(p - p3) * 28.0);
-  float footFlare = (footGlow0 + footGlow1) * 0.85 * footLife;
-
-  float tempAlong = (0.72 + 0.30 * (1.0 - midEnv * 0.55)) * (1.0 - 0.35 * smoothstep(0.55, 1.0, progress));
-  float heat = (core * 1.15 * tempAlong + wisp * 0.48 * tempAlong + footFlare) * lifeAlpha;
-  float alpha = clamp((core * 0.92 + wisp * 0.55 + footFlare * 0.80) * lifeAlpha, 0.0, 1.0);
-
-  return vec2(heat, alpha);
 }
 
 // SDO 304A 黑体热辐射色谱：深暗赤红 -> 炽烈朱砂橙 -> 金黄 -> 耀斑白金
@@ -360,6 +263,58 @@ vec3 solarColorRamp(float t, float isDark) {
   col = mix(col, c3, smoothstep(0.55, 0.88, t));
   col = mix(col, c4, smoothstep(0.85, 1.20, t));
   return col;
+}
+
+vec4 samplePromTile(float tileIdx, float localU, float localV) {
+  float uSafe = clamp(localU, 0.75 / 256.0, 1.0 - 0.75 / 256.0);
+  float vSafe = clamp(localV, 0.75 / 85.0, 1.0 - 0.75 / 85.0);
+  float col = mod(tileIdx, 8.0);
+  float row = floor(tileIdx / 8.0);
+  vec2 uv = vec2((col + uSafe) * (256.0 / 2048.0), (row + vSafe) * (85.0 / 1024.0));
+  return texture2D(u_promTex, uv);
+}
+
+// 采样 NASA SDO 304A 真实观测序列图集并作 60fps 帧间线性插值
+vec4 evalRealSdoProminence(vec2 p, float d, vec4 erupt, vec4 meta) {
+  if (u_hasPromTex < 0.5 || meta.x < 0.5) return vec4(0.0);
+
+  float angle = erupt.x;
+  float progress = clamp(erupt.y, 0.0, 1.0);
+  float reachScale = erupt.z;
+  float span = erupt.w;
+  float clipIdx = meta.y;
+  float mirror = meta.z;
+
+  float fragAng = atan(p.y, p.x);
+  float da = atan(sin(fragAng - angle), cos(fragAng - angle));
+  float localU = da / max(span, 0.1) + 0.5;
+  if (mirror < 0.0) {
+    localU = 1.0 - localU;
+  }
+
+  // 以 d = 1.000 为不动点作径向缩放，确保任何 reachScale 下两脚紧连太阳边缘
+  float rhoEquiv = 1.0 + (d - 1.0) / max(reachScale, 0.25);
+  float localV = (rhoEquiv - 1.0) / 0.36 + 0.09;
+  if (localU <= 0.0 || localU >= 1.0 || localV <= 0.0 || localV >= 1.0) return vec4(0.0);
+
+  float fPos = clamp(progress, 0.0, 0.9999) * 31.0;
+  float f0 = floor(fPos);
+  float f1 = min(31.0, f0 + 1.0);
+  float fMix = fPos - f0;
+  float baseTile = clipIdx * 32.0;
+
+  vec4 s0 = samplePromTile(baseTile + f0, localU, localV);
+  vec4 s1 = samplePromTile(baseTile + f1, localU, localV);
+  vec4 s = mix(s0, s1, fMix);
+  if (s.a <= 0.002) return vec4(0.0);
+
+  float lum = dot(s.rgb, vec3(0.35, 0.45, 0.20));
+  vec3 rampDark = solarColorRamp(0.24 + lum * 1.15, 1.0);
+  vec3 rampLight = solarColorRamp(0.18 + lum * 1.05, 0.0);
+  vec3 promCol = u_isDark > 0.5 ? mix(s.rgb * 1.15, rampDark, 0.45) : rampLight;
+  float promAlpha = clamp(u_isDark > 0.5 ? s.a : s.a * 1.25, 0.0, 1.0);
+
+  return vec4(promCol, promAlpha);
 }
 
 void main() {
@@ -412,23 +367,27 @@ void main() {
   float softCorona = exp(-outD * 3.8) * (u_isDark > 0.5 ? 0.16 : 0.10);
   float outerFade = 1.0 - smoothstep(1.55, 1.92, d);
 
-  // 3. 偶发局部双端弓形日珥（两脚锚定日面、中段拱起后原地淡出）
-  vec2 e0 = evalBowProminence(p, warp, u_erupt0, u_erupt0Meta);
-  vec2 e1 = evalBowProminence(p, warp, u_erupt1, u_erupt1Meta);
-  float eruptHeat = e0.x + e1.x;
-  float eruptAlpha = clamp(e0.y + e1.y, 0.0, 1.0);
+  // 3. NASA SDO 304A 真实日珥喷溅与日冕火雨序列合成
+  vec4 prom0 = evalRealSdoProminence(p, d, u_erupt0, u_erupt0Meta);
+  vec4 prom1 = evalRealSdoProminence(p, d, u_erupt1, u_erupt1Meta);
+  float eruptAlpha = clamp(prom0.a + prom1.a - prom0.a * prom1.a, 0.0, 1.0);
+  vec3 eruptCol = (prom0.rgb * prom0.a + prom1.rgb * prom1.a * (1.0 - prom0.a)) / max(eruptAlpha, 1e-4);
 
   float rimHeat = (tightRimGlow * 0.72 + softCorona * 0.45) * outerFade;
-  vec3 haloCol = solarColorRamp(rimHeat + eruptHeat * 0.92, u_isDark);
-  vec3 eruptCol = solarColorRamp(0.32 + eruptHeat * 0.96, u_isDark);
+  vec3 haloCol = solarColorRamp(rimHeat, u_isDark);
 
   float haloAlpha = clamp((tightRimGlow * 0.78 + softCorona) * outerFade, 0.0, 1.0);
-  float totalOutAlpha = clamp(max(haloAlpha, eruptAlpha), 0.0, 1.0);
-  vec3 totalOutCol = mix(haloCol, eruptCol, clamp(eruptAlpha * 1.15, 0.0, 1.0));
+  float totalOutAlpha = clamp(haloAlpha + eruptAlpha * (1.0 - haloAlpha * 0.35), 0.0, 1.0);
+  vec3 totalOutCol = (haloCol * haloAlpha + eruptCol * eruptAlpha * (1.0 - haloAlpha * 0.35)) / max(totalOutAlpha, 1e-4);
+  if (eruptAlpha > 0.01) {
+    totalOutCol = mix(totalOutCol, max(totalOutCol, eruptCol), clamp(eruptAlpha * 1.1, 0.0, 1.0));
+  }
 
   float finalAlpha = clamp(max(diskMask, totalOutAlpha), 0.0, 1.0);
-  // 火浪在表面根部 (d <= 1.0) 可以自然叠加耀斑高亮，其余保持干净表面
-  vec3 diskWithFlare = max(photosphereCol, eruptCol * clamp(eruptAlpha * 1.1, 0.0, 1.0));
+  // 日面边缘内侧磁脚 (0.968 <= d <= 1.0) 柔和 Screen/Max 提亮，保持主球体圆润干净
+  float rootWeight = eruptAlpha * smoothstep(0.968, 0.996, d);
+  vec3 diskScreen = 1.0 - (1.0 - photosphereCol) * (1.0 - eruptCol * (rootWeight * 0.72));
+  vec3 diskWithFlare = mix(photosphereCol, max(photosphereCol, diskScreen), rootWeight);
   vec3 finalCol = mix(totalOutCol, diskWithFlare, diskMask);
 
   gl_FragColor = vec4(finalCol * finalAlpha, finalAlpha);
@@ -446,7 +405,8 @@ interface SolarFireRenderer {
     timeSec: number,
     isDark: boolean,
     slots: [EruptionSlot, EruptionSlot],
-    sunSprite?: HTMLImageElement
+    sunSprite?: HTMLImageElement,
+    promSprite?: HTMLImageElement
   ) => boolean;
   dispose: () => void;
 }
@@ -503,6 +463,8 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
   const uIsDark = gl.getUniformLocation(prog, "u_isDark");
   const uHasSunTex = gl.getUniformLocation(prog, "u_hasSunTex");
   const uSunTex = gl.getUniformLocation(prog, "u_sunTex");
+  const uHasPromTex = gl.getUniformLocation(prog, "u_hasPromTex");
+  const uPromTex = gl.getUniformLocation(prog, "u_promTex");
   const uErupt0 = gl.getUniformLocation(prog, "u_erupt0");
   const uErupt0Meta = gl.getUniformLocation(prog, "u_erupt0Meta");
   const uErupt1 = gl.getUniformLocation(prog, "u_erupt1");
@@ -510,10 +472,23 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
 
   const tex = gl.createTexture();
   let texUploaded = false;
+  const promTex = gl.createTexture();
+  let promTexUploaded = false;
 
   return {
     canvas: offscreen,
-    render(boxW, boxH, sunCenterX, sunCenterY, sunRadius, timeSec, isDark, slots, sunSprite) {
+    render(
+      boxW,
+      boxH,
+      sunCenterX,
+      sunCenterY,
+      sunRadius,
+      timeSec,
+      isDark,
+      slots,
+      sunSprite,
+      promSprite
+    ) {
       if (boxW <= 0 || boxH <= 0) return false;
       if (offscreen.width !== boxW || offscreen.height !== boxH) {
         offscreen.width = boxW;
@@ -530,6 +505,22 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
         texUploaded = true;
       }
 
+      if (
+        !promTexUploaded &&
+        promSprite &&
+        promSprite.complete &&
+        promSprite.naturalWidth > 0 &&
+        promTex
+      ) {
+        gl.bindTexture(gl.TEXTURE_2D, promTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, promSprite);
+        promTexUploaded = true;
+      }
+
       gl.viewport(0, 0, boxW, boxH);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -544,13 +535,14 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
       gl.uniform1f(uTime, timeSec);
       gl.uniform1f(uIsDark, isDark ? 1.0 : 0.0);
       gl.uniform1f(uHasSunTex, texUploaded ? 1.0 : 0.0);
+      gl.uniform1f(uHasPromTex, promTexUploaded ? 1.0 : 0.0);
 
       const s0 = slots[0];
       const s1 = slots[1];
-      gl.uniform4f(uErupt0, s0.angle, s0.elapsed / s0.duration, s0.reach, s0.span);
-      gl.uniform4f(uErupt0Meta, s0.active ? 1.0 : 0.0, s0.skew, s0.seed, 0.0);
-      gl.uniform4f(uErupt1, s1.angle, s1.elapsed / s1.duration, s1.reach, s1.span);
-      gl.uniform4f(uErupt1Meta, s1.active ? 1.0 : 0.0, s1.skew, s1.seed, 0.0);
+      gl.uniform4f(uErupt0, s0.angle, s0.elapsed / s0.duration, s0.reachScale, s0.span);
+      gl.uniform4f(uErupt0Meta, s0.active ? 1.0 : 0.0, s0.clip, s0.mirror, 0.0);
+      gl.uniform4f(uErupt1, s1.angle, s1.elapsed / s1.duration, s1.reachScale, s1.span);
+      gl.uniform4f(uErupt1Meta, s1.active ? 1.0 : 0.0, s1.clip, s1.mirror, 0.0);
 
       if (texUploaded && tex) {
         gl.activeTexture(gl.TEXTURE0);
@@ -558,11 +550,18 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
         gl.uniform1i(uSunTex, 0);
       }
 
+      if (promTexUploaded && promTex) {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, promTex);
+        gl.uniform1i(uPromTex, 1);
+      }
+
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       return true;
     },
     dispose() {
       if (tex) gl.deleteTexture(tex);
+      if (promTex) gl.deleteTexture(promTex);
       if (buf) gl.deleteBuffer(buf);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
@@ -581,19 +580,30 @@ function getVisibleHalfAngle(sunX: number, halfH: number, r: number): number {
   return Math.min(leftAngle, verticalAngle);
 }
 
-function spawnEruption(slot: EruptionSlot, avoidAngle?: number): void {
-  let angle = (Math.random() - 0.5) * 2.05; // 覆盖右侧太阳可见圆弧 [-1.025, +1.025]
-  if (avoidAngle !== undefined && Math.abs(angle - avoidAngle) < 0.52) {
-    angle = angle > avoidAngle ? Math.min(1.04, angle + 0.56) : Math.max(-1.04, angle - 0.56);
+function spawnEruption(
+  slot: EruptionSlot,
+  avoidAngle?: number,
+  avoidClip?: 0 | 1 | 2
+): void {
+  let angle = (Math.random() - 0.5) * 1.9; // 覆盖右侧太阳可见边缘 [-0.95, +0.95]
+  if (avoidAngle !== undefined && Math.abs(angle - avoidAngle) < 0.56) {
+    angle =
+      angle > avoidAngle
+        ? Math.min(0.95, angle + 0.6)
+        : Math.max(-0.95, angle - 0.6);
   }
+  const clips: (0 | 1 | 2)[] = [0, 1, 2];
+  const candidates =
+    avoidClip !== undefined ? clips.filter((c) => c !== avoidClip) : clips;
+  const clip = candidates[Math.floor(Math.random() * candidates.length)];
   slot.active = true;
   slot.angle = angle;
-  slot.reach = 0.10 + Math.random() * 0.10;
-  slot.span = 0.24 + Math.random() * 0.18;
-  slot.skew = (Math.random() - 0.5) * 0.20;
-  slot.seed = Math.random() * 40;
+  slot.clip = clip;
+  slot.mirror = Math.random() < 0.5 ? 1 : -1;
+  slot.reachScale = 0.74 + Math.random() * 0.22;
+  slot.span = 0.5 + Math.random() * 0.16;
   slot.elapsed = 0;
-  slot.duration = 4.2 + Math.random() * 1.2;
+  slot.duration = 5.8 + Math.random() * 1.6;
 }
 
 export function SolarSystemBackground() {
@@ -621,29 +631,29 @@ export function SolarSystemBackground() {
 
     const fireRenderer = createSolarFireRenderer();
 
-    // 两个偶发双端弓形日珥槽位：首屏即展示 1 道正在拱起的弓形日珥，随后自然间歇、轮替冒出
+    // 两个偶发 SDO 观测日珥槽位：首屏展示真实喷溅状态，随后间歇轮替播放不同序列
     const eruptionSlots: [EruptionSlot, EruptionSlot] = [
       {
         active: true,
-        angle: -0.38,
-        skew: -0.05,
-        reach: 0.16,
-        span: 0.34,
-        seed: 7.3,
-        elapsed: 1.2,
-        duration: 4.8,
+        angle: -0.34,
+        clip: 0,
+        mirror: 1,
+        reachScale: 0.88,
+        span: 0.58,
+        elapsed: 1.4,
+        duration: 6.4,
         cooldown: 0,
       },
       {
         active: false,
-        angle: 0.54,
-        skew: 0.06,
-        reach: 0.14,
-        span: 0.30,
-        seed: 19.1,
+        angle: 0.42,
+        clip: 2,
+        mirror: -1,
+        reachScale: 0.82,
+        span: 0.56,
         elapsed: 0,
-        duration: 4.6,
-        cooldown: 3.4,
+        duration: 6.2,
+        cooldown: 3.6,
       },
     ];
 
@@ -802,7 +812,7 @@ export function SolarSystemBackground() {
         } else {
           slot.cooldown -= dt;
           if (slot.cooldown <= 0) {
-            spawnEruption(slot, other.active ? other.angle : undefined);
+            spawnEruption(slot, other.active ? other.angle : undefined, slot.clip);
           }
         }
       }
@@ -811,10 +821,14 @@ export function SolarSystemBackground() {
     const drawFrame = (now: number) => {
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
+      const promSprite = sprites["sdo-prominence-atlas"];
+      const promReady = Boolean(promSprite && promSprite.complete && promSprite.naturalWidth > 0);
       if (!prefersReduced) {
         timeSec += dt;
         moonPhase -= 0.44 * dt;
-        updateEruptions(dt);
+        if (promReady) {
+          updateEruptions(dt);
+        }
       }
 
       ctx.clearRect(0, 0, width, height);
@@ -1028,7 +1042,8 @@ export function SolarSystemBackground() {
           timeSec,
           isDark,
           eruptionSlots,
-          sprites.sun
+          sprites.sun,
+          sprites["sdo-prominence-atlas"]
         )
       ) {
         ctx.drawImage(fireRenderer.canvas, 0, boxTop, boxW, boxH);
