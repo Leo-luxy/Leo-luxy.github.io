@@ -6,11 +6,18 @@ export const SITE_PROFILE = {
   githubUrl: "https://github.com/Leo-luxy",
   email: "luleo856@gmail.com",
   avatar: "/images/avatar.png",
-  eyebrow: "AI BUILDER · QUANT EXPLORER · TOOLMAKER",
+  eyebrow: {
+    en: "PLAIN TECH · PRACTICAL TOOLS · HUMAN-FIRST",
+    zh: "去魅科技 · 实用工具 · 人话优先",
+  } satisfies LocalizedText,
   headline: "Leo Luxy",
+  persona: {
+    en: "Fool · Lazybones · Anti-Tech-Hype",
+    zh: "愚者、懒人、反科技高大上",
+  } satisfies LocalizedText,
   subline: {
-    en: "Building disciplined AI tools, agentic IDE plugins, and empirical quant research.",
-    zh: "专注打造严谨的 AI 应用、智能体 IDE 插件与实证量化研究工具。",
+    en: "Taking tech off its pedestal — turning it into plain, practical tools everyday people can actually understand and use.",
+    zh: "让科技不再高大上，变成普通人看得懂、用得明白的样子。",
   } satisfies LocalizedText,
   pills: [
     { en: "AI Applications", zh: "AI 应用工程" },
@@ -32,8 +39,8 @@ export const SITE_PROFILE = {
     },
   ],
   quote: {
-    en: "“Make complex workflows quiet, verifiable, and effortless to run.”",
-    zh: "“让复杂的研究与工程流程，沉淀为安静、可验证、顺手的工具。”",
+    en: "“Good technology shouldn't intimidate — it should be clear enough to understand and simple enough to use.”",
+    zh: "“好的技术不该故作高深，而该让普通人看得懂、用得明白。”",
   } satisfies LocalizedText,
 };
 
@@ -125,8 +132,8 @@ export const UI_COPY = {
     eyebrow: "PROFILE & CAPABILITIES",
     title: { en: "About Leo Luxy", zh: "关于 Leo Luxy" },
     intro: {
-      en: "Independent builder working at the intersection of AI-assisted software engineering, quantitative A-share market tooling, and reproducible empirical research. I care about deterministic data pipelines, fast local-first interfaces, and clear visual evidence.",
-      zh: "独立开发者与研究者，长期深耕 AI 应用工程、A 股量化工作台及可复现的实证数据分析。重视确定性的数据校验流水线、本地优先的高响应交互，以及清晰可信的可视化呈现。",
+      en: "A lazy builder who dislikes pretentious tech jargon. I focus on turning messy quant data, AI capabilities, and developer workflows into straightforward desktop software and plugins that ordinary people can actually understand and use.",
+      zh: "一个讨厌把技术包装得高大上的懒人开发者。我习惯把繁琐的量化数据、AI 能力与开发辅助工具，做成人人看得懂、拿来就能上手的踏实软件。",
     },
     focusTitle: { en: "Current Focus", zh: "当前研究与开发方向" },
     focusItems: [
@@ -162,8 +169,8 @@ export const UI_COPY = {
   },
   footer: {
     blurb: {
-      en: "Building disciplined AI tools, agentic plugins, and reproducible research.",
-      zh: "持续打磨严谨的 AI 工具、智能体插件与可复现研究。",
+      en: "Taking tech off its pedestal — making practical tools easy to understand and effortless to use.",
+      zh: "让科技不再高大上，变成普通人看得懂、用得明白的日常工具。",
     },
     navigate: { en: "Navigate", zh: "页面导航" },
     categories: { en: "Collections", zh: "项目板块" },

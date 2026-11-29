@@ -4,7 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LocaleProvider } from "@/context/LocaleContext";
-import { ParticleBackground } from "@/components/ParticleBackground";
+import { SolarSystemBackground } from "@/components/SolarSystemBackground";
+import { GlobalToast } from "@/components/GlobalToast";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -43,7 +44,8 @@ export default function RootLayout({
       <body className={`${GeistSans.variable} ${GeistMono.variable} min-h-screen antialiased`}>
         <ThemeProvider>
           <LocaleProvider>
-            <ParticleBackground />
+            <SolarSystemBackground />
+            <GlobalToast />
             <div className="particles-passthrough relative z-10 flex min-h-screen flex-col">
               <Navbar />
               <main className="flex-1 pt-16">{children}</main>

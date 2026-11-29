@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
+import { CopyEmailButton } from "./CopyEmailButton";
 
 export function Footer() {
   const { t } = useLocale();
@@ -99,12 +100,7 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={`mailto:${SITE_PROFILE.email}`}
-                    className="transition-colors hover:text-[var(--accent)]"
-                  >
-                    {SITE_PROFILE.email}
-                  </a>
+                  <CopyEmailButton variant="link" />
                 </li>
               </ul>
             </div>

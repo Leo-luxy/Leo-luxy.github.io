@@ -2,9 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowDown, Code2, FolderGit2, Layers3, Mail, UserRound } from "lucide-react";
+import { ArrowDown, Code2, FolderGit2, Layers3, UserRound } from "lucide-react";
 import { SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
+import { CopyEmailButton } from "./CopyEmailButton";
 
 function GitHubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -27,7 +28,7 @@ export function HeroSection() {
     <section className="relative flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center px-4 py-12 text-center">
       <div className="mx-auto flex max-w-3xl flex-col items-center">
         <p className="animate-fade-up text-xs font-medium tracking-[0.25em] uppercase text-[var(--muted)] sm:text-sm">
-          {SITE_PROFILE.eyebrow}
+          {t(SITE_PROFILE.eyebrow)}
         </p>
 
         <h1
@@ -38,10 +39,10 @@ export function HeroSection() {
         </h1>
 
         <p
-          className="animate-fade-up mt-3 font-mono text-base text-[var(--muted)] sm:text-lg"
+          className="animate-fade-up mt-3 text-base font-medium tracking-wide text-[var(--accent)]/90 sm:text-lg"
           style={{ animationDelay: "130ms" }}
         >
-          @{SITE_PROFILE.handle}
+          {t(SITE_PROFILE.persona)}
         </p>
 
         <p
@@ -100,14 +101,7 @@ export function HeroSection() {
             <GitHubIcon className="h-5 w-5" />
           </a>
 
-          <a
-            href={`mailto:${SITE_PROFILE.email}`}
-            aria-label="Send Email"
-            title={SITE_PROFILE.email}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 text-[var(--muted)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
-          >
-            <Mail className="h-5 w-5" />
-          </a>
+          <CopyEmailButton variant="icon" />
 
           <Link
             href="/#projects"

@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SITE_PROFILE, SKILL_MATRIX, TOOL_GROUPS, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 
 function LevelBars({ level }: { level: number }) {
   return (
@@ -143,13 +144,7 @@ export default function AboutPage() {
             <span>GitHub (@{SITE_PROFILE.handle})</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          <a
-            href={`mailto:${SITE_PROFILE.email}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)]/75 px-4 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
-          >
-            <Mail className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>{SITE_PROFILE.email}</span>
-          </a>
+          <CopyEmailButton variant="pill" />
         </div>
       </section>
     </div>

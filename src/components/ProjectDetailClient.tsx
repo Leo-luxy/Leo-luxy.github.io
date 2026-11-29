@@ -97,17 +97,20 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
 
       {/* 关键指标栏 */}
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {project.metrics.map((m) => (
-          <div
-            key={m.value}
-            className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 p-4 backdrop-blur-sm"
-          >
-            <div className="text-[11px] text-[var(--muted)]">{t(m.label)}</div>
-            <div className="mt-1 font-mono text-base font-bold text-[var(--foreground)]">
-              {m.value}
+        {project.metrics.map((m) => {
+          const valText = typeof m.value === "string" ? m.value : t(m.value);
+          return (
+            <div
+              key={m.label.en}
+              className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 p-4 backdrop-blur-sm"
+            >
+              <div className="text-[11px] text-[var(--muted)]">{t(m.label)}</div>
+              <div className="mt-1 font-mono text-[13px] font-bold leading-snug text-[var(--foreground)] sm:text-[13.5px]">
+                {valText}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* 概述与技术栈 */}

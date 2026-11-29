@@ -32,7 +32,7 @@ export interface ProjectItem {
   architecture: LocalizedText[];
   metrics: {
     label: LocalizedText;
-    value: string;
+    value: string | LocalizedText;
   }[];
   gallery: ProjectGalleryItem[];
 }
@@ -70,8 +70,11 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: { en: "Release", zh: "当前版本" }, value: "v2.1.0" },
       { label: { en: "Data Capabilities", zh: "统一数据能力" }, value: "35 Routes" },
-      { label: { en: "AI Inference", zh: "大模型支持" }, value: "Cloud + Ollama" },
-      { label: { en: "Distribution", zh: "分发方式" }, value: "Desktop / Brew / npm" },
+      { label: { en: "AI Inference", zh: "大模型支持" }, value: "Cloud API+Ollama" },
+      {
+        label: { en: "Compatible OS", zh: "兼容版本" },
+        value: { en: "Windows / macOS / Linux", zh: "Windows、macOS、Linux" },
+      },
     ],
     highlights: [
       {
@@ -243,10 +246,10 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: "/images/projects/agy-quota-monitor/overview-light.png",
-        title: { en: "Light Mode · Overview & Telemetry", zh: "浅色模式 · 总览与实时遥测" },
+        title: { en: "Light Mode · Overview, Quotas & Colab GPU", zh: "浅色模式 · 总览、配额与 Colab 算力" },
         caption: {
-          en: "Compact telemetry card with context bar, cache hit ratio, and rolling model quota rings.",
-          zh: "展示实时上下文进度条、缓存命中率与模型配额环的紧凑总览视图。",
+          en: "Compact telemetry card with rolling model quota rings and live Google Colab Compute Units.",
+          zh: "展示实时上下文占用、模型配额环及 Google Colab 云端算力卡片的总览视图。",
         },
       },
       {
@@ -259,10 +262,10 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: "/images/projects/agy-quota-monitor/models-detail-light.png",
-        title: { en: "Per-Model Quotas & Colab GPU Card", zh: "分模型明细与 Colab 算力卡片" },
+        title: { en: "Per-Model Quotas & Thinking Tiers", zh: "分模型额度与思考档位明细" },
         caption: {
-          en: "Toggleable per-model breakdown alongside live Google Colab Compute Units and session controls.",
-          zh: "按模型与思考档位细分的额度卡片，以及 Google Colab 算力实时状态。",
+          en: "Toggleable per-model cards grouped across Gemini 4, Gemini 3.8 Flash, and Claude 5.5 thinking levels.",
+          zh: "按模型与思考档位细分的额度卡片，覆盖 Gemini 4、Gemini 3.8 Flash 与 Claude 5.5 系列。",
         },
       },
     ],
