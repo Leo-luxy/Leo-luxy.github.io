@@ -42,7 +42,7 @@ interface AsteroidGrain {
 interface EruptionSlot {
   active: boolean;
   angle: number;
-  kind: 0 | 1; // 0: 纤细喷流火鞭, 1: 低矮纤细磁弧
+  skew: number; // 磁力线弓拱轻度左右偏斜 (-0.12 ~ +0.12)
   reach: number;
   span: number;
   seed: number;
@@ -58,7 +58,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.195,
     size: 10.0,
     orbitSpeed: 0.036,
-    spinSpeed: 0.22,
+    spinSpeed: -0.15,
     trailRad: 0.58,
     initialFactor: -0.34,
     darkColor: "#cbd5e1",
@@ -73,7 +73,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.27,
     size: 14.2,
     orbitSpeed: 0.028,
-    spinSpeed: -0.18,
+    spinSpeed: 0.1,
     trailRad: 0.54,
     initialFactor: 0.42,
     darkColor: "#fde68a",
@@ -88,7 +88,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.355,
     size: 16.0,
     orbitSpeed: 0.022,
-    spinSpeed: 0.42,
+    spinSpeed: -0.44,
     trailRad: 0.5,
     initialFactor: -0.16,
     darkColor: "#38bdf8",
@@ -104,7 +104,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.44,
     size: 12.6,
     orbitSpeed: 0.0175,
-    spinSpeed: 0.38,
+    spinSpeed: -0.42,
     trailRad: 0.46,
     initialFactor: 0.56,
     darkColor: "#fb7185",
@@ -119,7 +119,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.605,
     size: 26.0,
     orbitSpeed: 0.0115,
-    spinSpeed: 0.58,
+    spinSpeed: -0.76,
     trailRad: 0.42,
     initialFactor: -0.44,
     darkColor: "#fdba74",
@@ -135,7 +135,7 @@ const PLANETS: PlanetDef[] = [
     size: 21.0,
     ringRadius: 43.0,
     orbitSpeed: 0.0088,
-    spinSpeed: 0.5,
+    spinSpeed: -0.64,
     trailRad: 0.38,
     initialFactor: 0.24,
     darkColor: "#fcd34d",
@@ -150,7 +150,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.85,
     size: 16.8,
     orbitSpeed: 0.0068,
-    spinSpeed: -0.32,
+    spinSpeed: 0.45,
     trailRad: 0.34,
     initialFactor: -0.6,
     darkColor: "#67e8f9",
@@ -165,7 +165,7 @@ const PLANETS: PlanetDef[] = [
     rRatio: 0.945,
     size: 16.2,
     orbitSpeed: 0.0054,
-    spinSpeed: 0.35,
+    spinSpeed: -0.5,
     trailRad: 0.32,
     initialFactor: 0.14,
     darkColor: "#818cf8",
@@ -259,92 +259,89 @@ vec2 rot2(vec2 v, float a) {
   return vec2(v.x * c - v.y * s, v.x * s + v.y * c);
 }
 
-vec2 evalBezier(vec2 p0, vec2 p1, vec2 p2, float t) {
+vec2 evalCubicBezier(vec2 p0, vec2 p1, vec2 p2, vec2 p3, float t) {
   float omt = 1.0 - t;
-  return omt * omt * p0 + 2.0 * omt * t * p1 + t * t * p2;
+  float omt2 = omt * omt;
+  float t2 = t * t;
+  return omt2 * omt * p0
+    + 3.0 * omt2 * t * p1
+    + 3.0 * omt * t2 * p2
+    + t2 * t * p3;
 }
 
-// 计算单道偶发纤细丝状火浪/日珥：返回 vec2(heatIntensity, alpha)
-vec2 evalFineEruption(vec2 p, vec2 warp, vec4 erupt, vec4 meta) {
+// 计算单道偶发双端锚定弓形日珥：两脚紧连日面、中段向外拱起再渐淡消散
+vec2 evalBowProminence(vec2 p, vec2 warp, vec4 erupt, vec4 meta) {
   if (meta.x < 0.5) return vec2(0.0);
 
   float angle = erupt.x;
   float progress = clamp(erupt.y, 0.0, 1.0);
   float reach = erupt.z;
   float span = erupt.w;
-  float kind = meta.y;
+  float skew = meta.y;
   float seed = meta.z;
 
-  float grow = smoothstep(0.0, 0.46, progress);
-  float tailCut = smoothstep(0.42, 0.98, progress);
-  float tStart = tailCut * 0.58;
-  float tEnd = max(tStart + 0.02, grow);
-  float fadeOut = 1.0 - smoothstep(0.58, 1.0, progress);
-  float lifeAlpha = smoothstep(0.0, 0.08, progress) * fadeOut;
+  float bulge = 1.0 - pow(1.0 - progress, 2.3);
+  float curH = reach * bulge;
+  float fadeOut = 1.0 - smoothstep(0.48, 1.0, progress);
+  float lifeAlpha = smoothstep(0.0, 0.06, progress) * fadeOut;
   if (lifeAlpha <= 0.002) return vec2(0.0);
 
-  vec2 p0;
-  vec2 p1;
-  vec2 p2;
-  if (kind < 0.5) {
-    // 形态 0：SDO 304A 纤细微弯等离子体火鞭/喷流
-    p0 = vec2(cos(angle), sin(angle)) * 0.990;
-    p1 = vec2(cos(angle + span * 0.34), sin(angle + span * 0.34)) * (1.0 + reach * 0.56);
-    p2 = vec2(cos(angle + span), sin(angle + span)) * (1.0 + reach);
-  } else {
-    // 形态 1：低矮纤细的磁力线拱弧日珥
-    p0 = vec2(cos(angle - span * 0.5), sin(angle - span * 0.5)) * 0.988;
-    p2 = vec2(cos(angle + span * 0.5), sin(angle + span * 0.5)) * 0.988;
-    p1 = vec2(cos(angle + span * 0.14), sin(angle + span * 0.14)) * (1.0 + reach * 1.48);
-  }
+  float a0 = angle - span * 0.5;
+  float a2 = angle + span * 0.5;
+  vec2 p0 = vec2(cos(a0), sin(a0)) * 0.984;
+  vec2 p3 = vec2(cos(a2), sin(a2)) * 0.984;
 
-  // 逐线段求最短距离，消除点采样断续，形成连贯丝滑细带
+  float rCtrl = ((0.994 + curH) - 0.25 * 0.984 * cos(span * 0.5)) / max(0.35, 0.75 * cos(span * 0.26));
+  float a1 = angle - span * 0.26 + skew;
+  float a3 = angle + span * 0.26 + skew;
+  vec2 p1 = vec2(cos(a1), sin(a1)) * rCtrl;
+  vec2 p2 = vec2(cos(a3), sin(a3)) * rCtrl;
+
+  // 逐线段求最短距离，保持弓形磁环连续丝滑且两端紧贴太阳边缘
   float minDist = 10.0;
   float bestT = 0.0;
-  float segSpan = tEnd - tStart;
-  vec2 prevPt = evalBezier(p0, p1, p2, tStart) + (warp - 0.5) * (0.028 * sin(tStart * 3.14159));
+  vec2 prevPt = p0;
 
-  for (int i = 1; i <= 14; i++) {
-    float frac = float(i) / 14.0;
-    float t = tStart + segSpan * frac;
-    vec2 curPt = evalBezier(p0, p1, p2, t) + (warp - 0.5) * (0.032 * sin(t * 3.14159));
+  for (int i = 1; i <= 16; i++) {
+    float t = float(i) / 16.0;
+    float archEnv = sin(t * 3.14159);
+    vec2 curPt = evalCubicBezier(p0, p1, p2, p3, t) + (warp - 0.5) * (0.026 * archEnv * bulge);
     vec2 ab = curPt - prevPt;
     float abLenSq = max(dot(ab, ab), 1e-6);
     float h = clamp(dot(p - prevPt, ab) / abLenSq, 0.0, 1.0);
     float dist = length(p - (prevPt + ab * h));
     if (dist < minDist) {
       minDist = dist;
-      bestT = tStart + segSpan * ((float(i - 1) + h) / 14.0);
+      bestT = (float(i - 1) + h) / 16.0;
     }
     prevPt = curPt;
   }
 
-  // 2~3 缕交织细丝噪声（仅沿火浪方向拉丝，绝不糊成粗团）
-  vec2 flowDir = normalize(p1 - p0 + 1e-4);
-  vec2 perpDir = vec2(-flowDir.y, flowDir.x);
-  vec2 localUv = vec2(dot(p - p0, flowDir), dot(p - p0, perpDir));
-  float strandTex = ridgedFbm(vec2(localUv.x * 7.5 - u_time * 0.55 + seed, localUv.y * 34.0 + warp.x * 2.2));
+  // 沿弓环弧线方向的等离子体拉丝纹理
+  vec2 chordDir = normalize(p3 - p0 + 1e-4);
+  vec2 radialDir = vec2(cos(angle), sin(angle));
+  vec2 localUv = vec2(dot(p - p0, chordDir), dot(p - p0, radialDir));
+  float strandTex = ridgedFbm(vec2(localUv.x * 8.5 + u_time * 0.22 + seed, localUv.y * 28.0 + warp.x * 2.0));
 
-  // 极细核心丝束 + 柔和边缘余晖
-  float taper = kind < 0.5 ? (1.0 - 0.58 * bestT) : (0.65 + 0.55 * sin(bestT * 3.14159));
-  float coreW = 0.0082 * taper * (0.65 + 0.55 * strandTex);
-  float haloW = 0.024 * taper;
+  // 中段饱满、两脚衔接日面；后期随消散逐渐变细化作轻丝
+  float midEnv = sin(bestT * 3.14159);
+  float thinOut = mix(1.0, 0.55, smoothstep(0.45, 1.0, progress));
+  float archProfile = (0.72 + 0.42 * midEnv) * thinOut;
+  float coreW = 0.0078 * archProfile * (0.68 + 0.52 * strandTex);
+  float haloW = 0.023 * archProfile;
 
-  float core = exp(-pow(minDist / max(coreW, 0.003), 1.65));
-  float wisp = exp(-pow(minDist / max(haloW, 0.008), 1.35)) * (0.35 + 0.65 * strandTex);
+  float core = exp(-pow(minDist / max(coreW, 0.0028), 1.65));
+  float wisp = exp(-pow(minDist / max(haloW, 0.0075), 1.35)) * (0.35 + 0.65 * strandTex);
 
-  // 根部边缘的针尖炽白小耀斑点火点
-  float flareLife = smoothstep(0.0, 0.12, progress) * (1.0 - smoothstep(0.32, 0.78, progress));
-  float footDist = length(p - p0);
-  float rootFlare = exp(-footDist * 28.0) * 1.15 * flareLife;
-  if (kind >= 0.5) {
-    rootFlare += exp(-length(p - p2) * 32.0) * 0.65 * flareLife;
-  }
+  // 两端磁脚点亮，使弓形日珥两头牢固衔接在日面上
+  float footLife = smoothstep(0.0, 0.10, progress) * (1.0 - smoothstep(0.38, 0.90, progress));
+  float footGlow0 = exp(-length(p - p0) * 28.0);
+  float footGlow1 = exp(-length(p - p3) * 28.0);
+  float footFlare = (footGlow0 + footGlow1) * 0.85 * footLife;
 
-  // 越靠近根部温度越高、尖端渐化作暗红轻烟
-  float tempAlong = (1.0 - 0.55 * bestT) * (0.55 + 0.45 * grow);
-  float heat = (core * 1.15 * tempAlong + wisp * 0.48 * tempAlong + rootFlare) * lifeAlpha;
-  float alpha = clamp((core * 0.92 + wisp * 0.55 + rootFlare * 0.85) * lifeAlpha, 0.0, 1.0);
+  float tempAlong = (0.72 + 0.30 * (1.0 - midEnv * 0.55)) * (1.0 - 0.35 * smoothstep(0.55, 1.0, progress));
+  float heat = (core * 1.15 * tempAlong + wisp * 0.48 * tempAlong + footFlare) * lifeAlpha;
+  float alpha = clamp((core * 0.92 + wisp * 0.55 + footFlare * 0.80) * lifeAlpha, 0.0, 1.0);
 
   return vec2(heat, alpha);
 }
@@ -415,9 +412,9 @@ void main() {
   float softCorona = exp(-outD * 3.8) * (u_isDark > 0.5 ? 0.16 : 0.10);
   float outerFade = 1.0 - smoothstep(1.55, 1.92, d);
 
-  // 3. 偶发局部细小火浪（0~1 道瞬态纤细火鞭或低矮磁弧）
-  vec2 e0 = evalFineEruption(p, warp, u_erupt0, u_erupt0Meta);
-  vec2 e1 = evalFineEruption(p, warp, u_erupt1, u_erupt1Meta);
+  // 3. 偶发局部双端弓形日珥（两脚锚定日面、中段拱起后原地淡出）
+  vec2 e0 = evalBowProminence(p, warp, u_erupt0, u_erupt0Meta);
+  vec2 e1 = evalBowProminence(p, warp, u_erupt1, u_erupt1Meta);
   float eruptHeat = e0.x + e1.x;
   float eruptAlpha = clamp(e0.y + e1.y, 0.0, 1.0);
 
@@ -551,9 +548,9 @@ function createSolarFireRenderer(): SolarFireRenderer | null {
       const s0 = slots[0];
       const s1 = slots[1];
       gl.uniform4f(uErupt0, s0.angle, s0.elapsed / s0.duration, s0.reach, s0.span);
-      gl.uniform4f(uErupt0Meta, s0.active ? 1.0 : 0.0, s0.kind, s0.seed, 0.0);
+      gl.uniform4f(uErupt0Meta, s0.active ? 1.0 : 0.0, s0.skew, s0.seed, 0.0);
       gl.uniform4f(uErupt1, s1.angle, s1.elapsed / s1.duration, s1.reach, s1.span);
-      gl.uniform4f(uErupt1Meta, s1.active ? 1.0 : 0.0, s1.kind, s1.seed, 0.0);
+      gl.uniform4f(uErupt1Meta, s1.active ? 1.0 : 0.0, s1.skew, s1.seed, 0.0);
 
       if (texUploaded && tex) {
         gl.activeTexture(gl.TEXTURE0);
@@ -585,20 +582,18 @@ function getVisibleHalfAngle(sunX: number, halfH: number, r: number): number {
 }
 
 function spawnEruption(slot: EruptionSlot, avoidAngle?: number): void {
-  let angle = (Math.random() - 0.5) * 2.15; // 覆盖右侧太阳可见圆弧 [-1.075, +1.075]
-  if (avoidAngle !== undefined && Math.abs(angle - avoidAngle) < 0.48) {
-    angle = angle > avoidAngle ? Math.min(1.08, angle + 0.52) : Math.max(-1.08, angle - 0.52);
+  let angle = (Math.random() - 0.5) * 2.05; // 覆盖右侧太阳可见圆弧 [-1.025, +1.025]
+  if (avoidAngle !== undefined && Math.abs(angle - avoidAngle) < 0.52) {
+    angle = angle > avoidAngle ? Math.min(1.04, angle + 0.56) : Math.max(-1.04, angle - 0.56);
   }
-  const kind: 0 | 1 = Math.random() < 0.62 ? 0 : 1;
   slot.active = true;
   slot.angle = angle;
-  slot.kind = kind;
-  slot.reach = kind === 0 ? 0.16 + Math.random() * 0.11 : 0.11 + Math.random() * 0.07;
-  const dirSign = Math.random() < 0.5 ? -1 : 1;
-  slot.span = kind === 0 ? dirSign * (0.14 + Math.random() * 0.14) : 0.16 + Math.random() * 0.12;
+  slot.reach = 0.10 + Math.random() * 0.10;
+  slot.span = 0.24 + Math.random() * 0.18;
+  slot.skew = (Math.random() - 0.5) * 0.20;
   slot.seed = Math.random() * 40;
   slot.elapsed = 0;
-  slot.duration = 4.0 + Math.random() * 1.4;
+  slot.duration = 4.2 + Math.random() * 1.2;
 }
 
 export function SolarSystemBackground() {
@@ -626,28 +621,28 @@ export function SolarSystemBackground() {
 
     const fireRenderer = createSolarFireRenderer();
 
-    // 两个偶发细火浪槽位：首屏即展示 1 道正在生长的细火浪，随后自然间歇、轮替冒出
+    // 两个偶发双端弓形日珥槽位：首屏即展示 1 道正在拱起的弓形日珥，随后自然间歇、轮替冒出
     const eruptionSlots: [EruptionSlot, EruptionSlot] = [
       {
         active: true,
-        angle: -0.46,
-        kind: 0,
-        reach: 0.22,
-        span: -0.22,
+        angle: -0.38,
+        skew: -0.05,
+        reach: 0.16,
+        span: 0.34,
         seed: 7.3,
-        elapsed: 1.35,
-        duration: 4.6,
+        elapsed: 1.2,
+        duration: 4.8,
         cooldown: 0,
       },
       {
         active: false,
-        angle: 0.58,
-        kind: 1,
-        reach: 0.15,
-        span: 0.22,
+        angle: 0.54,
+        skew: 0.06,
+        reach: 0.14,
+        span: 0.30,
         seed: 19.1,
         elapsed: 0,
-        duration: 4.4,
+        duration: 4.6,
         cooldown: 3.4,
       },
     ];
@@ -932,7 +927,7 @@ export function SolarSystemBackground() {
           if (ringsSprite && ringsSprite.complete && ringsSprite.naturalWidth > 0) {
             ctx.save();
             ctx.translate(px, py);
-            ctx.rotate(spinAngles[i] * 0.45);
+            ctx.rotate(spinAngles[i] * 0.55);
             ctx.globalAlpha = isDark ? 0.92 : 0.88;
             ctx.drawImage(
               ringsSprite,
