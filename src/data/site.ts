@@ -163,6 +163,8 @@ export const UI_COPY = {
       },
     ],
     skillsTitle: { en: "Technical Matrix", zh: "技术能力矩阵" },
+    educationTitle: { en: "Education", zh: "教育背景" },
+    awardsTitle: { en: "Honors & Awards", zh: "获奖与荣誉" },
     toolsTitle: { en: "Tools & Platforms", zh: "常用工具与运行环境" },
     contactTitle: { en: "Get in Touch", zh: "联系方式" },
     contactDesc: {
@@ -195,6 +197,74 @@ export const FRIENDS: FriendLink[] = [
   {
     name: { en: "Zhang Yi (张翼)", zh: "张翼" },
     url: "https://zhangyi.online/",
+  },
+];
+
+export const EDUCATION_LIST = [
+  {
+    school: {
+      en: "Sun Yat-sen University (SYSU)",
+      zh: "中山大学",
+    },
+    college: {
+      en: "School of Artificial Intelligence · Undergraduate",
+      zh: "人工智能学院 · 本科生",
+    },
+    period: {
+      en: "Class of 2025 (2025 – Present)",
+      zh: "2025 级在读",
+    },
+  },
+];
+
+export const AWARDS_LIST = [
+  {
+    title: {
+      en: "National Scholarship",
+      zh: "国家奖学金",
+    },
+    badge: { en: "National Honor", zh: "国家级" },
+    org: {
+      en: "Ministry of Education of P.R.C.",
+      zh: "教育部颁发 · 本科生国家奖学金",
+    },
+    year: "2026",
+  },
+  {
+    title: {
+      en: "SYSU First-Class Scholarship for Outstanding Students",
+      zh: "中山大学优秀学生奖学金一等奖",
+    },
+    badge: { en: "University 1st Class", zh: "校级一等" },
+    org: {
+      en: "Sun Yat-sen University",
+      zh: "中山大学",
+    },
+    year: "2026",
+  },
+  {
+    title: {
+      en: "16th MathorCup Mathematical Application Challenge · National Second Prize",
+      zh: "第十六届 MathorCup 数学应用挑战赛 · 全国二等奖",
+    },
+    badge: { en: "National 2nd Prize", zh: "全国二等奖" },
+    org: {
+      en: "Chinese Society of Optimization, Overall Planning and Economic Mathematics (Undergraduate Group)",
+      zh: "中国优选法统筹法与经济数学研究会 · 本科生组",
+    },
+    year: "2026.06",
+  },
+  {
+    title: {
+      en: "Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM) · Guangdong Second Prize",
+      zh: "全国大学生数学建模竞赛 · 广东赛区二等奖",
+    },
+    badge: { en: "Provincial 2nd Prize", zh: "省赛二等奖" },
+    org: {
+      en: "CSIAM · Guangdong Division (Undergraduate Group)",
+      zh: "全国大学生数学建模竞赛广东赛区组委会 · 本科组",
+    },
+    year: "2026",
   },
 ];
 

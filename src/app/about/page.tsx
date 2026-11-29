@@ -1,8 +1,15 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
-import { SITE_PROFILE, SKILL_MATRIX, TOOL_GROUPS, UI_COPY } from "@/data/site";
+import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
+import {
+  AWARDS_LIST,
+  EDUCATION_LIST,
+  SITE_PROFILE,
+  SKILL_MATRIX,
+  TOOL_GROUPS,
+  UI_COPY,
+} from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { CopyContactButton } from "@/components/CopyEmailButton";
 import { GitHubIcon, XIcon } from "@/components/SocialIcons";
@@ -43,6 +50,68 @@ export default function AboutPage() {
             {t(UI_COPY.about.title)}
           </h1>
           <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{t(UI_COPY.about.intro)}</p>
+        </div>
+      </section>
+
+      {/* 教育背景 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          {t(UI_COPY.about.educationTitle)}
+        </h2>
+        <div className="mt-4 space-y-3">
+          {EDUCATION_LIST.map((edu) => (
+            <div
+              key={edu.school.en}
+              className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--card-border)] bg-[var(--card)]/90 p-5 backdrop-blur-sm sm:flex-row sm:items-center"
+            >
+              <div className="flex items-start gap-3.5">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent-light)] text-[var(--accent)]">
+                  <GraduationCap className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-[var(--foreground)]">
+                    {t(edu.school)}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[var(--muted)] sm:text-sm">
+                    {t(edu.college)}
+                  </p>
+                </div>
+              </div>
+
+              <span className="self-start rounded-full border border-[var(--accent)]/30 bg-[var(--accent-light)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent)] sm:self-center">
+                {t(edu.period)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 获奖与荣誉 */}
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          {t(UI_COPY.about.awardsTitle)}
+        </h2>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {AWARDS_LIST.map((award) => (
+            <div
+              key={award.title.en}
+              className="flex flex-col justify-between rounded-2xl border border-[var(--card-border)] bg-[var(--card)]/90 p-5 backdrop-blur-sm transition-colors hover:border-[var(--accent)]/40"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-light)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+                    <Award className="h-3 w-3" />
+                    <span>{t(award.badge)}</span>
+                  </span>
+                  <span className="font-mono text-xs text-[var(--muted)]">{award.year}</span>
+                </div>
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-[var(--foreground)]">
+                  {t(award.title)}
+                </h3>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{t(award.org)}</p>
+            </div>
+          ))}
         </div>
       </section>
 
