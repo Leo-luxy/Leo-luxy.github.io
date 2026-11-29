@@ -2,9 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { SITE_PROFILE, UI_COPY } from "@/data/site";
+import { ArrowUpRight } from "lucide-react";
+import { FRIENDS, SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
-import { CopyEmailButton } from "./CopyEmailButton";
+import { CopyContactButton } from "./CopyEmailButton";
+import { GitHubIcon, XIcon } from "./SocialIcons";
 
 export function Footer() {
   const { t } = useLocale();
@@ -19,8 +21,8 @@ export function Footer() {
 
       <footer className="border-t border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-sm">
         <div className="mx-auto max-w-5xl px-4 py-12">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-3">
               <p className="text-sm font-semibold text-[var(--foreground)]">
                 {SITE_PROFILE.brand}
               </p>
@@ -29,7 +31,7 @@ export function Footer() {
               </p>
             </div>
 
-            <div>
+            <div className="lg:col-span-2">
               <p className="text-xs font-semibold tracking-wider uppercase text-[var(--foreground)]">
                 {t(UI_COPY.footer.navigate)}
               </p>
@@ -52,7 +54,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="lg:col-span-2">
               <p className="text-xs font-semibold tracking-wider uppercase text-[var(--foreground)]">
                 {t(UI_COPY.footer.categories)}
               </p>
@@ -84,23 +86,59 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="lg:col-span-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-[var(--foreground)]">
+                {t(UI_COPY.footer.friends)}
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-[var(--muted)]">
+                {FRIENDS.map((friend) => (
+                  <li key={friend.url}>
+                    <a
+                      href={friend.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent)]"
+                    >
+                      <span>{t(friend.name)}</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-75" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-3">
               <p className="text-xs font-semibold tracking-wider uppercase text-[var(--foreground)]">
                 {t(UI_COPY.footer.contact)}
               </p>
-              <ul className="mt-3 space-y-2 text-xs text-[var(--muted)]">
+              <ul className="mt-3 space-y-2.5 text-xs text-[var(--muted)]">
                 <li>
                   <a
                     href={SITE_PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-[var(--accent)]"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
                   >
-                    GitHub (@{SITE_PROFILE.handle})
+                    <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>GitHub (@{SITE_PROFILE.handle})</span>
                   </a>
                 </li>
                 <li>
-                  <CopyEmailButton variant="link" />
+                  <a
+                    href={SITE_PROFILE.xUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+                  >
+                    <XIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>X (@{SITE_PROFILE.xHandle})</span>
+                  </a>
+                </li>
+                <li>
+                  <CopyContactButton kind="wechat" variant="link" />
+                </li>
+                <li>
+                  <CopyContactButton kind="email" variant="link" />
                 </li>
               </ul>
             </div>

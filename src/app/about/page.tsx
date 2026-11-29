@@ -4,7 +4,8 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_PROFILE, SKILL_MATRIX, TOOL_GROUPS, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
-import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { CopyContactButton } from "@/components/CopyEmailButton";
+import { GitHubIcon, XIcon } from "@/components/SocialIcons";
 
 function LevelBars({ level }: { level: number }) {
   return (
@@ -141,10 +142,22 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)]/75 px-4 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
           >
+            <GitHubIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>GitHub (@{SITE_PROFILE.handle})</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          <CopyEmailButton variant="pill" />
+          <a
+            href={SITE_PROFILE.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)]/75 px-4 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+          >
+            <XIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>X (@{SITE_PROFILE.xHandle})</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <CopyContactButton kind="wechat" variant="pill" />
+          <CopyContactButton kind="email" variant="pill" />
         </div>
       </section>
     </div>

@@ -5,8 +5,12 @@ import { Check, Mail } from "lucide-react";
 import { SITE_PROFILE } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { dispatchToast } from "./GlobalToast";
+import { WeChatIcon } from "./SocialIcons";
 
-interface CopyEmailButtonProps {
+export type ContactCopyKind = "email" | "wechat";
+
+interface CopyContactButtonProps {
+  kind?: ContactCopyKind;
   variant?: "icon" | "pill" | "link";
   className?: string;
 }
@@ -35,7 +39,11 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailButtonProps) {
+export function CopyContactButton({
+  kind = "email",
+  variant = "icon",
+  className = "",
+}: CopyContactButtonProps) {
   const { locale } = useLocale();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -48,14 +56,37 @@ export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailB
     };
   }, []);
 
+  const value = kind === "wechat" ? SITE_PROFILE.wechat : SITE_PROFILE.email;
+
+  const toastMsg =
+    kind === "wechat"
+      ? locale === "zh"
+        ? `已复制微信号：${value}`
+        : `WeChat ID copied: ${value}`
+      : locale === "zh"
+        ? `已复制邮箱：${value}`
+        : `Email copied: ${value}`;
+
+  const titleText =
+    kind === "wechat"
+      ? locale === "zh"
+        ? `点击复制微信号：${value}`
+        : `Click to copy WeChat ID: ${value}`
+      : locale === "zh"
+        ? `点击复制邮箱：${value}`
+        : `Click to copy email: ${value}`;
+
+  const displayLabel =
+    kind === "wechat"
+      ? locale === "zh"
+        ? `微信: ${value}`
+        : `WeChat: ${value}`
+      : value;
+
   const handleCopy = async () => {
-    await copyToClipboard(SITE_PROFILE.email);
+    await copyToClipboard(value);
     setCopied(true);
-    dispatchToast(
-      locale === "zh"
-        ? `已复制邮箱：${SITE_PROFILE.email}`
-        : `Email copied: ${SITE_PROFILE.email}`
-    );
+    dispatchToast(toastMsg);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
@@ -65,10 +96,15 @@ export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailB
     }, 2000);
   };
 
-  const titleText =
-    locale === "zh"
-      ? `点击复制邮箱：${SITE_PROFILE.email}`
-      : `Click to copy email: ${SITE_PROFILE.email}`;
+  const renderIcon = (sizeClass: string, defaultColorClass = "") => {
+    if (copied) {
+      return <Check className={`${sizeClass} shrink-0 text-emerald-500`} />;
+    }
+    if (kind === "wechat") {
+      return <WeChatIcon className={`${sizeClass} shrink-0 ${defaultColorClass}`} />;
+    }
+    return <Mail className={`${sizeClass} shrink-0 ${defaultColorClass}`} />;
+  };
 
   if (variant === "link") {
     return (
@@ -76,10 +112,10 @@ export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailB
         type="button"
         onClick={handleCopy}
         title={titleText}
-        className={`inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors hover:text-[var(--accent)] ${className}`}
+        className={`inline-flex cursor-pointer items-center gap-2 text-left transition-colors hover:text-[var(--accent)] ${className}`}
       >
-        <span>{SITE_PROFILE.email}</span>
-        {copied && <Check className="h-3.5 w-3.5 text-emerald-500" />}
+        {renderIcon("h-3.5 w-3.5")}
+        <span>{displayLabel}</span>
       </button>
     );
   }
@@ -92,12 +128,8 @@ export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailB
         title={titleText}
         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)]/75 px-4 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)] ${className}`}
       >
-        {copied ? (
-          <Check className="h-3.5 w-3.5 text-emerald-500" />
-        ) : (
-          <Mail className="h-3.5 w-3.5 text-[var(--accent)]" />
-        )}
-        <span>{SITE_PROFILE.email}</span>
+        {renderIcon("h-3.5 w-3.5", "text-[var(--accent)]")}
+        <span>{displayLabel}</span>
       </button>
     );
   }
@@ -110,11 +142,11 @@ export function CopyEmailButton({ variant = "icon", className = "" }: CopyEmailB
       title={titleText}
       className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 text-[var(--muted)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)] ${className}`}
     >
-      {copied ? (
-        <Check className="h-5 w-5 text-emerald-500" />
-      ) : (
-        <Mail className="h-5 w-5" />
-      )}
+      {renderIcon("h-5 w-5")}
     </button>
   );
+}
+
+export function CopyEmailButton(props: Omit<CopyContactButtonProps, "kind">) {
+  return <CopyContactButton kind="email" {...props} />;
 }

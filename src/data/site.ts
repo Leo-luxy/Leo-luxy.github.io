@@ -4,6 +4,9 @@ export const SITE_PROFILE = {
   brand: "Leo Luxy",
   handle: "Leo-luxy",
   githubUrl: "https://github.com/Leo-luxy",
+  xUrl: "https://x.com/Leoluxy1016",
+  xHandle: "Leoluxy1016",
+  wechat: "L18974942790",
   email: "luleo856@gmail.com",
   avatar: "/images/avatar.png",
   eyebrow: {
@@ -174,6 +177,7 @@ export const UI_COPY = {
     },
     navigate: { en: "Navigate", zh: "页面导航" },
     categories: { en: "Collections", zh: "项目板块" },
+    friends: { en: "Friends", zh: "朋友" },
     contact: { en: "Contact", zh: "联系" },
     rights: {
       en: "© 2026 Leo Luxy. All rights reserved.",
@@ -181,6 +185,18 @@ export const UI_COPY = {
     },
   },
 };
+
+export interface FriendLink {
+  name: LocalizedText;
+  url: string;
+}
+
+export const FRIENDS: FriendLink[] = [
+  {
+    name: { en: "Zhang Yi (张翼)", zh: "张翼" },
+    url: "https://zhangyi.online/",
+  },
+];
 
 export interface SkillGroup {
   group: LocalizedText;
@@ -193,17 +209,17 @@ export const SKILL_MATRIX: SkillGroup[] = [
     items: [
       {
         name: "LLM Orchestration & Prompting",
-        level: 5,
+        level: 2,
         note: { en: "Multi-dimensional evaluation, Ollama & OpenAI APIs", zh: "多维研判引擎、Ollama 与云端双模调度" },
       },
       {
         name: "IDE Sidecars & Telemetry Hooks",
-        level: 4,
+        level: 2,
         note: { en: "Non-intrusive hooks, real-time token & quota tracking", zh: "低侵入钩子、毫秒级遥测与额度监控" },
       },
       {
         name: "Local-First AI Workflows",
-        level: 4,
+        level: 1,
         note: { en: "Offline rendering, JSON/CSV pipelines, privacy guard", zh: "本地离线渲染、安全沙箱与隐私隔离" },
       },
     ],
@@ -213,17 +229,17 @@ export const SKILL_MATRIX: SkillGroup[] = [
     items: [
       {
         name: "Python / Pandas / NumPy / SciPy",
-        level: 5,
+        level: 2,
         note: { en: "ETL pipelines, statistical tests, vectorized backtests", zh: "数据清洗、统计检验与向量化回测" },
       },
       {
         name: "Multi-Source Financial Data",
-        level: 4,
+        level: 2,
         note: { en: "Tushare, akshare, TA-Lib, snapshot fingerprint checks", zh: "多源行情聚合、TA-Lib 与快照指纹校验" },
       },
       {
         name: "Publication Visualization",
-        level: 4,
+        level: 1,
         note: { en: "Matplotlib, Seaborn, color-space & trend modeling", zh: "出版级图表绘制、色彩空间与趋势建模" },
       },
     ],
@@ -233,17 +249,17 @@ export const SKILL_MATRIX: SkillGroup[] = [
     items: [
       {
         name: "TypeScript / React / Next.js",
-        level: 4,
+        level: 1,
         note: { en: "App Router, Tailwind CSS, responsive web UIs", zh: "App Router、Tailwind CSS 与现代交互界面" },
       },
       {
         name: "Desktop & Cross-Platform Delivery",
-        level: 4,
+        level: 2,
         note: { en: "Native desktop packaging, Homebrew Tap, GitHub Actions", zh: "跨平台桌面端打包、Homebrew 与 CI/CD" },
       },
       {
         name: "Node.js / Local HTTP Services",
-        level: 4,
+        level: 1,
         note: { en: "Zero-dependency local servers, SSE/file watching", zh: "零依赖本地服务、文件监听与流式预览" },
       },
     ],

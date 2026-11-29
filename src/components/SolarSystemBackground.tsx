@@ -4,9 +4,11 @@ import React, { useEffect, useRef } from "react";
 import { useTheme } from "@/context/ThemeContext";
 
 interface PlanetDef {
+  key: string;
   name: string;
   rRatio: number;
   size: number;
+  spriteRadius: number;
   speed: number;
   trailRad: number;
   initialFactor: number;
@@ -16,7 +18,7 @@ interface PlanetDef {
   trailRgbLight: string;
   hasMoon?: boolean;
   hasRings?: boolean;
-  isJupiter?: boolean;
+  tiltBias?: number;
 }
 
 interface StarTrail {
@@ -39,10 +41,12 @@ interface AsteroidGrain {
 
 const PLANETS: PlanetDef[] = [
   {
+    key: "mercury",
     name: "Mercury",
-    rRatio: 0.14,
-    size: 3.0,
-    speed: 0.048,
+    rRatio: 0.145,
+    size: 6.8,
+    spriteRadius: 6.8 / 0.92,
+    speed: 0.044,
     trailRad: 0.62,
     initialFactor: -0.35,
     darkColor: "#cbd5e1",
@@ -51,10 +55,12 @@ const PLANETS: PlanetDef[] = [
     trailRgbLight: "100, 116, 139",
   },
   {
+    key: "venus",
     name: "Venus",
-    rRatio: 0.205,
-    size: 4.5,
-    speed: 0.036,
+    rRatio: 0.21,
+    size: 9.6,
+    spriteRadius: 9.6 / 0.92,
+    speed: 0.034,
     trailRad: 0.56,
     initialFactor: 0.42,
     darkColor: "#fde68a",
@@ -63,10 +69,12 @@ const PLANETS: PlanetDef[] = [
     trailRgbLight: "217, 119, 6",
   },
   {
+    key: "earth",
     name: "Earth",
-    rRatio: 0.28,
-    size: 5.0,
-    speed: 0.028,
+    rRatio: 0.285,
+    size: 10.6,
+    spriteRadius: 10.6 / 0.92,
+    speed: 0.026,
     trailRad: 0.54,
     initialFactor: -0.18,
     darkColor: "#38bdf8",
@@ -76,10 +84,12 @@ const PLANETS: PlanetDef[] = [
     hasMoon: true,
   },
   {
+    key: "mars",
     name: "Mars",
-    rRatio: 0.36,
-    size: 3.9,
-    speed: 0.022,
+    rRatio: 0.365,
+    size: 8.2,
+    spriteRadius: 8.2 / 0.92,
+    speed: 0.021,
     trailRad: 0.5,
     initialFactor: 0.58,
     darkColor: "#fb7185",
@@ -88,23 +98,27 @@ const PLANETS: PlanetDef[] = [
     trailRgbLight: "220, 38, 38",
   },
   {
+    key: "jupiter",
     name: "Jupiter",
-    rRatio: 0.54,
-    size: 9.0,
-    speed: 0.014,
+    rRatio: 0.545,
+    size: 17.5,
+    spriteRadius: 17.5 / 0.92,
+    speed: 0.0135,
     trailRad: 0.46,
     initialFactor: -0.45,
     darkColor: "#fdba74",
     lightColor: "#b45309",
     trailRgbDark: "253, 186, 116",
     trailRgbLight: "180, 83, 9",
-    isJupiter: true,
   },
   {
+    key: "saturn",
     name: "Saturn",
-    rRatio: 0.67,
-    size: 7.6,
-    speed: 0.011,
+    rRatio: 0.675,
+    size: 14.0,
+    // saturn.webp 中球体半径占画布 0.44，光环延伸至 0.94
+    spriteRadius: 28.0,
+    speed: 0.0105,
     trailRad: 0.42,
     initialFactor: 0.24,
     darkColor: "#fcd34d",
@@ -114,10 +128,12 @@ const PLANETS: PlanetDef[] = [
     hasRings: true,
   },
   {
+    key: "uranus",
     name: "Uranus",
-    rRatio: 0.79,
-    size: 5.7,
-    speed: 0.0085,
+    rRatio: 0.795,
+    size: 11.4,
+    spriteRadius: 11.4 / 0.92,
+    speed: 0.0082,
     trailRad: 0.38,
     initialFactor: -0.62,
     darkColor: "#67e8f9",
@@ -126,10 +142,12 @@ const PLANETS: PlanetDef[] = [
     trailRgbLight: "8, 145, 178",
   },
   {
+    key: "neptune",
     name: "Neptune",
     rRatio: 0.91,
-    size: 5.5,
-    speed: 0.0068,
+    size: 11.0,
+    spriteRadius: 11.0 / 0.92,
+    speed: 0.0066,
     trailRad: 0.35,
     initialFactor: 0.14,
     darkColor: "#818cf8",
@@ -138,6 +156,19 @@ const PLANETS: PlanetDef[] = [
     trailRgbLight: "79, 70, 229",
   },
 ];
+
+const SPRITE_KEYS = [
+  "sun",
+  "mercury",
+  "venus",
+  "earth",
+  "moon",
+  "mars",
+  "jupiter",
+  "saturn",
+  "uranus",
+  "neptune",
+] as const;
 
 function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v));
@@ -165,6 +196,13 @@ export function SolarSystemBackground() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const sprites: Partial<Record<string, HTMLImageElement>> = {};
+    for (const key of SPRITE_KEYS) {
+      const img = new window.Image();
+      img.src = `/images/planets/${key}.webp`;
+      sprites[key] = img;
+    }
+
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -181,17 +219,15 @@ export function SolarSystemBackground() {
     };
     resize();
 
-    const sunX = -16;
+    const sunX = -18;
     const initMaxR = Math.hypot(width * 0.95, height * 0.52);
 
-    // 各行星初始角度错落分布于右半幅可见区间
     const planetAngles = PLANETS.map((p) => {
       const r = p.rRatio * initMaxR;
       const vis = getVisibleHalfAngle(sunX, height * 0.5, r);
       return p.initialFactor * Math.max(0.28, vis * 0.85);
     });
 
-    // 深空背景星轨弧
     const starTrails: StarTrail[] = Array.from({ length: 48 }, (_, i) => ({
       rRatio: 0.12 + ((i * 0.019) % 0.96),
       theta: ((i * 0.618) % 1) * Math.PI - Math.PI * 0.5,
@@ -202,7 +238,6 @@ export function SolarSystemBackground() {
       tint: i % 5 === 0 ? "warm" : "cool",
     }));
 
-    // 火星与木星之间稀疏小行星带微粒
     const asteroids: AsteroidGrain[] = Array.from({ length: 110 }, (_, i) => ({
       rOffset: -0.028 + ((i * 0.0097) % 0.056),
       theta: (((i * 0.381966) % 1) - 0.5) * Math.PI * 0.92,
@@ -212,6 +247,7 @@ export function SolarSystemBackground() {
     }));
 
     let moonPhase = 0.6;
+    let sunSpin = 0;
     let lastTime = performance.now();
     let rafId = 0;
 
@@ -229,7 +265,6 @@ export function SolarSystemBackground() {
       for (let s = 0; s < segments; s += 1) {
         const t0 = s / segments;
         const t1 = (s + 1) / segments;
-        // 逆时针公转（theta 递减），星轨沿顺时针尾随在 [headTheta, headTheta + trailRad]
         const a0 = headTheta + t0 * trailRad;
         const a1 = headTheta + t1 * trailRad;
         const alpha = maxAlpha * Math.pow(1 - t0, 1.85);
@@ -251,9 +286,9 @@ export function SolarSystemBackground() {
 
       const isDark = themeRef.current === "dark";
       const cy = height * 0.5;
-      const cx = -16;
+      const cx = -18;
       const maxR = Math.hypot(width * 0.95, height * 0.52);
-      const sunRadius = clamp(Math.min(width, height) * 0.075, 42, 76);
+      const sunRadius = clamp(Math.min(width, height) * 0.088, 52, 86);
 
       // 1. 深空背景星轨弧
       for (let i = 0; i < starTrails.length; i += 1) {
@@ -284,8 +319,8 @@ export function SolarSystemBackground() {
         ctx.stroke();
       }
 
-      // 2. 小行星带（位于火星与木星轨道之间）
-      const beltBaseR = 0.445 * maxR;
+      // 2. 小行星带（火星与木星之间）
+      const beltBaseR = 0.448 * maxR;
       for (let i = 0; i < asteroids.length; i += 1) {
         const ast = asteroids[i];
         const r = beltBaseR + ast.rOffset * maxR;
@@ -308,16 +343,17 @@ export function SolarSystemBackground() {
         ctx.fill();
       }
 
-      // 3. 八大行星轨道线 + 渐变星轨 + 行星本体
+      // 3. 八大行星轨道线 + 星轨 + 拟真星球贴图
       if (!prefersReduced) {
         moonPhase -= 0.42 * dt;
+        sunSpin += 0.014 * dt;
       }
 
       for (let i = 0; i < PLANETS.length; i += 1) {
         const p = PLANETS[i];
         const r = p.rRatio * maxR;
         const vis = getVisibleHalfAngle(cx, cy, r);
-        const pad = p.trailRad + (p.size + 28) / Math.max(40, r);
+        const pad = p.trailRad + (p.spriteRadius + 28) / Math.max(40, r);
         const bound = Math.min(Math.PI * 0.55, vis + pad);
 
         if (!prefersReduced) {
@@ -329,7 +365,7 @@ export function SolarSystemBackground() {
 
         const theta = planetAngles[i];
 
-        // 纤细同心轨道圈（仅绘制右侧半幅）
+        // 纤细同心轨道圈（右半幅）
         ctx.beginPath();
         ctx.arc(cx, cy, r, -Math.min(Math.PI * 0.52, vis + 0.05), Math.min(Math.PI * 0.52, vis + 0.05));
         ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.085)" : "rgba(100, 116, 139, 0.11)";
@@ -344,91 +380,97 @@ export function SolarSystemBackground() {
           theta,
           p.trailRad,
           trailRgb,
-          isDark ? 0.52 : 0.36,
-          Math.max(1.5, p.size * 0.42)
+          isDark ? 0.5 : 0.34,
+          Math.max(1.5, p.size * 0.28)
         );
 
         const px = cx + r * Math.cos(theta);
         const py = cy + r * Math.sin(theta);
 
-        if (px < -40 || px > width + 40 || py < -40 || py > height + 40) {
+        if (px < -48 || px > width + 48 || py < -48 || py > height + 48) {
           continue;
         }
 
-        // 土星光环（俯视双环）
-        if (p.hasRings) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(px, py, p.size * 2.05, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? "rgba(253, 224, 71, 0.38)" : "rgba(202, 138, 4, 0.35)";
-          ctx.lineWidth = 2.1;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(px, py, p.size * 1.55, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? "rgba(253, 224, 71, 0.24)" : "rgba(202, 138, 4, 0.24)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // 行星外晕
-        const glow = ctx.createRadialGradient(px, py, p.size * 0.2, px, py, p.size * 2.6);
-        glow.addColorStop(0, `rgba(${trailRgb}, ${isDark ? 0.45 : 0.28})`);
+        // 柔和氛围光晕
+        const glow = ctx.createRadialGradient(px, py, p.size * 0.35, px, py, p.size * 2.1);
+        glow.addColorStop(0, `rgba(${trailRgb}, ${isDark ? 0.28 : 0.16})`);
         glow.addColorStop(1, `rgba(${trailRgb}, 0)`);
         ctx.beginPath();
-        ctx.arc(px, py, p.size * 2.6, 0, Math.PI * 2);
+        ctx.arc(px, py, p.size * 2.1, 0, Math.PI * 2);
         ctx.fillStyle = glow;
         ctx.fill();
 
-        // 行星本体
-        ctx.beginPath();
-        ctx.arc(px, py, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = isDark ? p.darkColor : p.lightColor;
-        ctx.fill();
+        const sprite = sprites[p.key];
+        const isReady = Boolean(sprite && sprite.complete && sprite.naturalWidth > 0);
 
-        // 木星云带细节
-        if (p.isJupiter) {
+        if (isReady && sprite) {
           ctx.save();
+          ctx.translate(px, py);
+          // 贴图默认左方受光，旋转 theta 后向阳面始终面向最左侧太阳
+          ctx.rotate(theta);
+          ctx.globalAlpha = isDark ? 0.94 : 0.9;
+          ctx.drawImage(
+            sprite,
+            -p.spriteRadius,
+            -p.spriteRadius,
+            p.spriteRadius * 2,
+            p.spriteRadius * 2
+          );
+          ctx.restore();
+        } else {
+          // 贴图未就绪时的平滑兜底圆球
+          if (p.hasRings) {
+            ctx.beginPath();
+            ctx.arc(px, py, p.size * 1.9, 0, Math.PI * 2);
+            ctx.strokeStyle = isDark ? "rgba(253, 224, 71, 0.35)" : "rgba(202, 138, 4, 0.35)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
           ctx.beginPath();
           ctx.arc(px, py, p.size, 0, Math.PI * 2);
-          ctx.clip();
-          ctx.fillStyle = isDark ? "rgba(180, 83, 9, 0.32)" : "rgba(120, 53, 15, 0.26)";
-          ctx.fillRect(px - p.size, py - 3.2, p.size * 2, 1.8);
-          ctx.fillRect(px - p.size, py + 1.5, p.size * 2, 1.5);
-          ctx.restore();
+          ctx.fillStyle = isDark ? p.darkColor : p.lightColor;
+          ctx.fill();
         }
 
         // 地球伴行月球
         if (p.hasMoon) {
-          const moonR = p.size + 6.5;
+          const moonOrbitR = p.size + 8.5;
           ctx.beginPath();
-          ctx.arc(px, py, moonR, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.18)" : "rgba(100, 116, 139, 0.2)";
+          ctx.arc(px, py, moonOrbitR, 0, Math.PI * 2);
+          ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.16)" : "rgba(100, 116, 139, 0.18)";
           ctx.lineWidth = 0.7;
           ctx.stroke();
 
-          const mx = px + moonR * Math.cos(moonPhase);
-          const my = py + moonR * Math.sin(moonPhase);
-          ctx.beginPath();
-          ctx.arc(mx, my, 1.6, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? "#e2e8f0" : "#475569";
-          ctx.fill();
+          const mx = px + moonOrbitR * Math.cos(moonPhase);
+          const my = py + moonOrbitR * Math.sin(moonPhase);
+          const moonSprite = sprites.moon;
+          if (moonSprite && moonSprite.complete && moonSprite.naturalWidth > 0) {
+            ctx.save();
+            ctx.translate(mx, my);
+            ctx.rotate(theta);
+            ctx.drawImage(moonSprite, -3.4, -3.4, 6.8, 6.8);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? "#e2e8f0" : "#475569";
+            ctx.fill();
+          }
         }
       }
 
-      // 4. 最左侧太阳与日冕辉光（整体仅露右半幅星系）
-      const coronaR = sunRadius * 4.4;
-      const corona = ctx.createRadialGradient(cx, cy, sunRadius * 0.25, cx, cy, coronaR);
+      // 4. 最左侧拟真太阳与日冕辉光（仅露右半颗太阳）
+      const coronaR = sunRadius * 3.8;
+      const corona = ctx.createRadialGradient(cx, cy, sunRadius * 0.35, cx, cy, coronaR);
       if (isDark) {
-        corona.addColorStop(0, "rgba(254, 240, 138, 0.55)");
-        corona.addColorStop(0.22, "rgba(251, 191, 36, 0.24)");
-        corona.addColorStop(0.52, "rgba(245, 158, 11, 0.08)");
+        corona.addColorStop(0, "rgba(254, 240, 138, 0.42)");
+        corona.addColorStop(0.28, "rgba(251, 191, 36, 0.18)");
+        corona.addColorStop(0.58, "rgba(245, 158, 11, 0.06)");
         corona.addColorStop(1, "rgba(245, 158, 11, 0)");
       } else {
-        corona.addColorStop(0, "rgba(251, 191, 36, 0.34)");
-        corona.addColorStop(0.25, "rgba(245, 158, 11, 0.14)");
-        corona.addColorStop(0.55, "rgba(217, 119, 6, 0.04)");
+        corona.addColorStop(0, "rgba(251, 191, 36, 0.28)");
+        corona.addColorStop(0.3, "rgba(245, 158, 11, 0.11)");
+        corona.addColorStop(0.6, "rgba(217, 119, 6, 0.03)");
         corona.addColorStop(1, "rgba(217, 119, 6, 0)");
       }
       ctx.beginPath();
@@ -436,20 +478,22 @@ export function SolarSystemBackground() {
       ctx.fillStyle = corona;
       ctx.fill();
 
-      const sunCore = ctx.createRadialGradient(cx + sunRadius * 0.15, cy, 4, cx, cy, sunRadius);
-      if (isDark) {
-        sunCore.addColorStop(0, "#fef9c3");
-        sunCore.addColorStop(0.6, "#fbbf24");
-        sunCore.addColorStop(1, "#f59e0b");
+      const sunSprite = sprites.sun;
+      if (sunSprite && sunSprite.complete && sunSprite.naturalWidth > 0) {
+        // sun.webp 太阳本体占画布 0.62，因此整图绘制半径约为 sunRadius / 0.62
+        const sunDrawR = sunRadius / 0.62;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(sunSpin);
+        ctx.globalAlpha = isDark ? 0.96 : 0.92;
+        ctx.drawImage(sunSprite, -sunDrawR, -sunDrawR, sunDrawR * 2, sunDrawR * 2);
+        ctx.restore();
       } else {
-        sunCore.addColorStop(0, "#fef08a");
-        sunCore.addColorStop(0.65, "#f59e0b");
-        sunCore.addColorStop(1, "#d97706");
+        ctx.beginPath();
+        ctx.arc(cx, cy, sunRadius, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fill();
       }
-      ctx.beginPath();
-      ctx.arc(cx, cy, sunRadius, -Math.PI * 0.5, Math.PI * 0.5);
-      ctx.fillStyle = sunCore;
-      ctx.fill();
 
       if (!prefersReduced) {
         rafId = window.requestAnimationFrame(drawFrame);
