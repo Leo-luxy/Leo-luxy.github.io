@@ -11,7 +11,7 @@ export const SITE_PROFILE = {
   avatar: "/images/avatar.png",
   eyebrow: {
     en: "PLAIN TECH · PRACTICAL TOOLS · HUMAN-FIRST",
-    zh: "去魅科技 · 实用工具 · 人话优先",
+    zh: "祛魅科技 · 实用工具 · 人话优先",
   } satisfies LocalizedText,
   headline: "Leo Luxy",
   persona: {
