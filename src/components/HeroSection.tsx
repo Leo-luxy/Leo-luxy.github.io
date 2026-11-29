@@ -110,16 +110,6 @@ export function HeroSection() {
           <CopyContactButton kind="email" variant="icon" />
 
           <Link
-            href="/#projects"
-            aria-label={t(UI_COPY.hero.viewProjects)}
-            title={t(UI_COPY.hero.viewProjects)}
-            className="flex h-11 items-center gap-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 text-sm font-medium text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
-          >
-            <ArrowDown className="h-4 w-4 text-[var(--accent)]" />
-            <span>{t(UI_COPY.hero.viewProjects)}</span>
-          </Link>
-
-          <Link
             href="/about/"
             aria-label={t(UI_COPY.hero.aboutMe)}
             title={t(UI_COPY.hero.aboutMe)}
@@ -128,12 +118,27 @@ export function HeroSection() {
             <UserRound className="h-5 w-5" />
           </Link>
         </div>
+
+        <div
+          className="animate-fade-up mt-4 flex justify-center"
+          style={{ animationDelay: "380ms" }}
+        >
+          <Link
+            href="/#projects"
+            aria-label={t(UI_COPY.hero.viewProjects)}
+            title={t(UI_COPY.hero.viewProjects)}
+            className="flex h-11 items-center gap-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-5 text-sm font-medium text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+          >
+            <ArrowDown className="h-4 w-4 text-[var(--accent)]" />
+            <span>{t(UI_COPY.hero.viewProjects)}</span>
+          </Link>
+        </div>
       </div>
 
       <a
         href="#github"
         aria-label="Scroll to content"
-        className="mt-10 flex flex-col items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--accent)] sm:mt-14"
+        className="mt-8 flex flex-col items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--accent)] sm:mt-11"
       >
         <span className="text-[10px] font-medium tracking-[0.25em] uppercase">
           {UI_COPY.hero.scroll}
