@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root,
+html.light {
+  --background: #ffffff;
+  --card: #f8fafc;
+  --card-elevated: #ffffff;
+  --card-border: #e2e8f0;
+  --foreground: #1e293b;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --accent-ring: rgba(37, 99, 235, 0.25);
+  --shadow-card: 0 16px 40px -24px rgba(15, 23, 42, 0.28);
+  --particle-rgb: 37, 99, 235;
+  --particle-line-alpha: 0.14;
+  --particle-dot-alpha: 0.38;
+}
+
+html.dark {
+  --background: #0f172a;
+  --card: #1e293b;
+  --card-elevated: #172033;
+  --card-border: #334155;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --accent-ring: rgba(96, 165, 250, 0.28);
+  --shadow-card: 0 20px 44px -22px rgba(0, 0, 0, 0.72);
+  --particle-rgb: 96, 165, 250;
+  --particle-line-alpha: 0.16;
+  --particle-dot-alpha: 0.45;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 粒子画布层透传，保证鼠标移动可触发连线，交互元素保持可点击 */
+.particles-passthrough {
+  pointer-events: none;
+}
+
+.particles-passthrough a,
+.particles-passthrough button,
+.particles-passthrough input,
+.particles-passthrough select,
+.particles-passthrough textarea,
+.particles-passthrough [role="button"],
+.particles-passthrough .pointer-events-auto {
+  pointer-events: auto;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceY {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+.animate-scroll-dot {
+  animation: bounceY 1.8s ease-in-out infinite;
+}
+
+.project-card-shadow {
+  transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.project-card-shadow:hover {
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scroll-dot {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,259 @@
+import type { LocalizedText } from "@/context/LocaleContext";
+
+export const SITE_PROFILE = {
+  brand: "Leo Luxy",
+  handle: "Leo-luxy",
+  githubUrl: "https://github.com/Leo-luxy",
+  email: "luleo856@gmail.com",
+  avatar: "/images/avatar.png",
+  eyebrow: "AI BUILDER · QUANT EXPLORER · TOOLMAKER",
+  headline: "Leo Luxy",
+  subline: {
+    en: "Building disciplined AI tools, agentic IDE plugins, and empirical quant research.",
+    zh: "专注打造严谨的 AI 应用、智能体 IDE 插件与实证量化研究工具。",
+  } satisfies LocalizedText,
+  pills: [
+    { en: "AI Applications", zh: "AI 应用工程" },
+    { en: "Agent Tooling", zh: "智能体插件" },
+    { en: "Quantitative Research", zh: "量化与实证研究" },
+  ] satisfies LocalizedText[],
+  stats: [
+    {
+      value: "3",
+      label: { en: "Focus Domains", zh: "核心方向" },
+    },
+    {
+      value: "4+",
+      label: { en: "Featured Works", zh: "精选公开项目" },
+    },
+    {
+      value: "Leo-luxy",
+      label: { en: "GitHub", zh: "GitHub 主页" },
+    },
+  ],
+  quote: {
+    en: "“Make complex workflows quiet, verifiable, and effortless to run.”",
+    zh: "“让复杂的研究与工程流程，沉淀为安静、可验证、顺手的工具。”",
+  } satisfies LocalizedText,
+};
+
+export const UI_COPY = {
+  nav: {
+    home: { en: "Home", zh: "首页" },
+    projects: { en: "Projects", zh: "项目" },
+    about: { en: "About", zh: "关于" },
+  },
+  hero: {
+    scroll: "SCROLL",
+    viewProjects: { en: "Explore Projects", zh: "浏览项目" },
+    aboutMe: { en: "About & Skills", zh: "技能与关于" },
+  },
+  github: {
+    title: { en: "GitHub Activity", zh: "GitHub 活跃记录" },
+    subtitle: {
+      en: "Consistent shipping across desktop software, IDE plugins, and empirical data pipelines.",
+      zh: "持续交付跨平台桌面软件、IDE 侧边栏插件与实证数据分析流水线。",
+    },
+    viewProfile: { en: "View GitHub", zh: "访问 GitHub" },
+    fallbackNote: {
+      en: "Contribution chart loads from ghchart.rshah.org — click below to inspect live repositories on GitHub.",
+      zh: "贡献热力图由 ghchart.rshah.org 实时生成，点击下方按钮可直接查看 GitHub 仓库。",
+    },
+  },
+  projectsSection: {
+    title: { en: "Selected Projects", zh: "精选项目" },
+    subtitle: {
+      en: "Organized into Open Source Software, Plugin Tools, and Academic Research.",
+      zh: "按「开源软件」「插件工具」「学术研究」三大板块持续收录与展示。",
+    },
+    allRepos: { en: "All repositories", zh: "全部仓库" },
+    filters: {
+      all: { en: "All", zh: "全部" },
+      software: { en: "Open Source Software", zh: "开源软件" },
+      plugin: { en: "Plugin Tools", zh: "插件工具" },
+      research: { en: "Academic Research", zh: "学术研究" },
+    },
+    sections: {
+      software: {
+        index: "01",
+        title: { en: "Open Source Software", zh: "开源软件" },
+        desc: {
+          en: "Standalone cross-platform desktop applications engineered for real daily workflows.",
+          zh: "面向真实高频工作流打造的独立跨平台桌面软件。",
+        },
+      },
+      plugin: {
+        index: "02",
+        title: { en: "Plugin Tools", zh: "插件工具" },
+        desc: {
+          en: "Lightweight, zero-bloat sidecar extensions built for the Google Antigravity 2.0 IDE.",
+          zh: "专为 Google Antigravity 2.0 打造的轻量化、低侵入 Sidecar 扩展插件。",
+        },
+      },
+      research: {
+        index: "03",
+        title: { en: "Academic Research", zh: "学术研究" },
+        desc: {
+          en: "Reproducible empirical studies with auditable datasets, statistical tests, and publication charts.",
+          zh: "具备可复现数据基线、严谨统计检验与出版级图表的实证研究项目。",
+        },
+      },
+    },
+    card: {
+      details: { en: "View details", zh: "查看详情" },
+      source: { en: "Source", zh: "源码" },
+      visitSite: { en: "Visit site", zh: "访问官网" },
+      viewRepo: { en: "View repo", zh: "查看仓库" },
+    },
+  },
+  detail: {
+    backToProjects: { en: "Back to Projects", zh: "返回项目列表" },
+    overview: { en: "Overview", zh: "项目概述" },
+    highlights: { en: "Key Capabilities", zh: "核心特性" },
+    architecture: { en: "Engineering & Methodology", zh: "工程架构与方法" },
+    gallery: { en: "Visual Showcase", zh: "图文与界面展示" },
+    galleryHint: {
+      en: "Click any figure or screenshot to inspect in full resolution.",
+      zh: "点击任意截图或研究图表，可放大查看高清细节。",
+    },
+    techStack: { en: "Tech Stack", zh: "技术栈" },
+    links: { en: "Resources", zh: "相关链接" },
+    previous: { en: "Previous", zh: "上一个" },
+    next: { en: "Next", zh: "下一个" },
+  },
+  about: {
+    eyebrow: "PROFILE & CAPABILITIES",
+    title: { en: "About Leo Luxy", zh: "关于 Leo Luxy" },
+    intro: {
+      en: "Independent builder working at the intersection of AI-assisted software engineering, quantitative A-share market tooling, and reproducible empirical research. I care about deterministic data pipelines, fast local-first interfaces, and clear visual evidence.",
+      zh: "独立开发者与研究者，长期深耕 AI 应用工程、A 股量化工作台及可复现的实证数据分析。重视确定性的数据校验流水线、本地优先的高响应交互，以及清晰可信的可视化呈现。",
+    },
+    focusTitle: { en: "Current Focus", zh: "当前研究与开发方向" },
+    focusItems: [
+      {
+        title: { en: "Quantitative Decision Systems", zh: "量化选股与决策工作台" },
+        desc: {
+          en: "Building closed-loop screening, backtesting, and multi-dimensional AI cross-verification tools with strict point-in-time hygiene.",
+          zh: "围绕全市场扫描、回测校验与多维大模型交叉研判，构建具备严格时间隔离的量化闭环系统。",
+        },
+      },
+      {
+        title: { en: "Agentic IDE Tooling", zh: "AI IDE 生态扩展工具" },
+        desc: {
+          en: "Designing local-first sidecars for conversation telemetry, quota tracking, multi-format document rendering, and workspace navigation.",
+          zh: "聚焦本地化 Sidecar 架构，实现会话遥测、额度监控、多格式文档即时预览与工作区效率增强。",
+        },
+      },
+      {
+        title: { en: "Empirical Data Pipelines", zh: "大规模实证数据与可视化" },
+        desc: {
+          en: "Turning messy cross-decade datasets into auditable, bias-controlled statistical findings and reproducible report artifacts.",
+          zh: "从跨年代大规模原始数据出发，通过抗偏误采样与统计建模产出可一键复核的实证结论与图件。",
+        },
+      },
+    ],
+    skillsTitle: { en: "Technical Matrix", zh: "技术能力矩阵" },
+    toolsTitle: { en: "Tools & Platforms", zh: "常用工具与运行环境" },
+    contactTitle: { en: "Get in Touch", zh: "联系方式" },
+    contactDesc: {
+      en: "Open to technical discussions, open-source collaboration, and research exchanges.",
+      zh: "欢迎围绕 AI 工程、量化工具与实证研究展开技术交流与开源协作。",
+    },
+  },
+  footer: {
+    blurb: {
+      en: "Building disciplined AI tools, agentic plugins, and reproducible research.",
+      zh: "持续打磨严谨的 AI 工具、智能体插件与可复现研究。",
+    },
+    navigate: { en: "Navigate", zh: "页面导航" },
+    categories: { en: "Collections", zh: "项目板块" },
+    contact: { en: "Contact", zh: "联系" },
+    rights: {
+      en: "© 2026 Leo Luxy. All rights reserved.",
+      zh: "© 2026 Leo Luxy. 保留所有权利。",
+    },
+  },
+};
+
+export interface SkillGroup {
+  group: LocalizedText;
+  items: { name: string; level: number; note: LocalizedText }[];
+}
+
+export const SKILL_MATRIX: SkillGroup[] = [
+  {
+    group: { en: "AI & Agent Engineering", zh: "AI 与智能体工程" },
+    items: [
+      {
+        name: "LLM Orchestration & Prompting",
+        level: 5,
+        note: { en: "Multi-dimensional evaluation, Ollama & OpenAI APIs", zh: "多维研判引擎、Ollama 与云端双模调度" },
+      },
+      {
+        name: "IDE Sidecars & Telemetry Hooks",
+        level: 4,
+        note: { en: "Non-intrusive hooks, real-time token & quota tracking", zh: "低侵入钩子、毫秒级遥测与额度监控" },
+      },
+      {
+        name: "Local-First AI Workflows",
+        level: 4,
+        note: { en: "Offline rendering, JSON/CSV pipelines, privacy guard", zh: "本地离线渲染、安全沙箱与隐私隔离" },
+      },
+    ],
+  },
+  {
+    group: { en: "Quantitative & Data Science", zh: "量化分析与数据科学" },
+    items: [
+      {
+        name: "Python / Pandas / NumPy / SciPy",
+        level: 5,
+        note: { en: "ETL pipelines, statistical tests, vectorized backtests", zh: "数据清洗、统计检验与向量化回测" },
+      },
+      {
+        name: "Multi-Source Financial Data",
+        level: 4,
+        note: { en: "Tushare, akshare, TA-Lib, snapshot fingerprint checks", zh: "多源行情聚合、TA-Lib 与快照指纹校验" },
+      },
+      {
+        name: "Publication Visualization",
+        level: 4,
+        note: { en: "Matplotlib, Seaborn, color-space & trend modeling", zh: "出版级图表绘制、色彩空间与趋势建模" },
+      },
+    ],
+  },
+  {
+    group: { en: "Full-Stack & Desktop", zh: "全栈与桌面客户端" },
+    items: [
+      {
+        name: "TypeScript / React / Next.js",
+        level: 4,
+        note: { en: "App Router, Tailwind CSS, responsive web UIs", zh: "App Router、Tailwind CSS 与现代交互界面" },
+      },
+      {
+        name: "Desktop & Cross-Platform Delivery",
+        level: 4,
+        note: { en: "Native desktop packaging, Homebrew Tap, GitHub Actions", zh: "跨平台桌面端打包、Homebrew 与 CI/CD" },
+      },
+      {
+        name: "Node.js / Local HTTP Services",
+        level: 4,
+        note: { en: "Zero-dependency local servers, SSE/file watching", zh: "零依赖本地服务、文件监听与流式预览" },
+      },
+    ],
+  },
+];
+
+export const TOOL_GROUPS = [
+  {
+    category: { en: "Languages & Runtimes", zh: "语言与运行时" },
+    items: ["Python", "TypeScript", "JavaScript", "Node.js", "SQL", "Bash"],
+  },
+  {
+    category: { en: "Frameworks & Libraries", zh: "框架与核心库" },
+    items: ["Next.js", "React", "Tailwind CSS", "Pandas", "TA-Lib", "KaTeX", "PyMuPDF"],
+  },
+  {
+    category: { en: "AI & Infrastructure", zh: "AI 与工程基建" },
+    items: ["DeepSeek / OpenAI", "Ollama", "Antigravity 2.0", "GitHub Actions", "Homebrew", "Git"],
+  },
+];
