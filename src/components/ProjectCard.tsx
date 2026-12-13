@@ -41,7 +41,7 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
           loading="lazy"
         />
         {project.version && (
-          <span className="absolute top-3 left-3 rounded-full border border-[var(--card-border)] bg-[var(--background)]/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)] backdrop-blur-md">
+          <span className="absolute top-3 left-3 rounded-full border border-[var(--card-border)] bg-[var(--background)]/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)] shadow-sm">
             {project.version}
           </span>
         )}

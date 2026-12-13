@@ -202,7 +202,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     summary: {
       en: "Co-built with rainbow across Android (Jetpack Compose + Glasmio AGSL Liquid Glass) and Windows desktop (Electron + AMLL lyrics), bundling QQ Music, NetEase Cloud Music, and custom LX/MeiloX sources.",
-      zh: "与 rainbow 共同打造的跨端开源音乐播放器：Android 端基于 Jetpack Compose + Glasmio AGSL 渲染液态玻璃折射与逐字伴唱，Windows 端内置 AMLL 逐字桌面歌词；开箱预装 QQ 音乐与网易云双音源。",
+      zh: "与 rainbow 共同打造的跨端开源音乐播放器：Android 端基于 Jetpack Compose + Glasmio AGSL 渲染液态玻璃折射与逐字伴唱，Windows 端内置 AMLL 逐字桌面歌词；开箱预装 QQ 音乐与网易云双音源，并支持 .meisource 与洛雪自定义音源扩展。",
     },
     overview: {
       en: "Qore Music brings iOS 26 Apple Music-grade fluid visuals and lyric precision to both Android and Windows. The native Android client (v1.1.0, based on MeiloX GPLv3) renders real-time AGSL Liquid Glass refraction, spring-physics collapsible bottom bars, 30fps/60fps/unlimited native high-refresh switching, independent backing-vocal word-by-word rendering, and -0.3s lyric baseline calibration. The Windows desktop edition (v0.1.0, Electron + React) pairs QQ Music library sync and QRC 3DES decryption with an AMLL WebGL background, floating desktop lyrics, SMTC controls, and a sandboxed LX Music script engine.",
