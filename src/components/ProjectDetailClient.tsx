@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Expand } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Download, Expand } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { ImageLightbox } from "./ImageLightbox";
+import { BilibiliIcon, GitHubIcon } from "./SocialIcons";
 
 interface ProjectDetailClientProps {
   project: ProjectItem;
@@ -70,7 +71,42 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
             >
-              <span>{t(project.primaryCtaLabel)}</span>
+              {project.primaryIsDownload ? (
+                <>
+                  <Download className="h-4 w-4" />
+                  <span>{t(project.primaryCtaLabel)}</span>
+                </>
+              ) : (
+                <>
+                  <span>{t(project.primaryCtaLabel)}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </>
+              )}
+            </a>
+          )}
+          {project.extraLinks
+            ?.filter((link) => link.kind === "download")
+            .map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-light)] px-4 py-2 text-xs font-semibold text-[var(--accent)] transition-opacity hover:opacity-90"
+              >
+                <Download className="h-4 w-4" />
+                <span>{t(link.label)}</span>
+              </a>
+            ))}
+          {project.bilibiliUrl && (
+            <a
+              href={project.bilibiliUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+            >
+              <BilibiliIcon className="h-4 w-4 text-[var(--accent)]" />
+              <span>{t(UI_COPY.detail.bilibiliVideo)}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
@@ -80,9 +116,25 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
           >
+            <GitHubIcon className="h-4 w-4 text-[var(--accent)]" />
             <span>GitHub Repository</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
+          {project.extraLinks
+            ?.filter((link) => link.kind !== "download")
+            .map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+              >
+                <GitHubIcon className="h-4 w-4 text-[var(--accent)]" />
+                <span>{t(link.label)}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            ))}
         </div>
       </header>
 

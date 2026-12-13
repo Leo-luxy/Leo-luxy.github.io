@@ -6,6 +6,8 @@ export const SITE_PROFILE = {
   githubUrl: "https://github.com/Leo-luxy",
   xUrl: "https://x.com/Leoluxy1016",
   xHandle: "Leoluxy1016",
+  bilibiliUrl: "https://space.bilibili.com/3493116627650571",
+  bilibiliHandle: "AI 救生员",
   wechat: "L18974942790",
   email: "luleo856@gmail.com",
   avatar: "/images/avatar.png",
@@ -33,7 +35,7 @@ export const SITE_PROFILE = {
       label: { en: "Focus Domains", zh: "核心方向" },
     },
     {
-      value: "4+",
+      value: "5+",
       label: { en: "Featured Works", zh: "精选公开项目" },
     },
     {
@@ -61,8 +63,8 @@ export const UI_COPY = {
   github: {
     title: { en: "GitHub Activity", zh: "GitHub 活跃记录" },
     subtitle: {
-      en: "Consistent shipping across desktop software, IDE plugins, and empirical data pipelines.",
-      zh: "持续交付跨平台桌面软件、IDE 侧边栏插件与实证数据分析流水线。",
+      en: "Consistent shipping across cross-platform apps, IDE plugins, and empirical data pipelines.",
+      zh: "持续交付跨平台桌面/移动应用、IDE 侧边栏插件与实证数据分析流水线。",
     },
     viewProfile: { en: "View GitHub", zh: "访问 GitHub" },
     fallbackNote: {
@@ -88,8 +90,8 @@ export const UI_COPY = {
         index: "01",
         title: { en: "Open Source Software", zh: "开源软件" },
         desc: {
-          en: "Standalone cross-platform desktop applications engineered for real daily workflows.",
-          zh: "面向真实高频工作流打造的独立跨平台桌面软件。",
+          en: "Standalone cross-platform desktop and native mobile applications engineered for real daily workflows.",
+          zh: "面向真实高频工作流与日常体验打造的独立跨平台桌面及原生移动软件。",
         },
       },
       plugin: {
@@ -113,6 +115,8 @@ export const UI_COPY = {
       details: { en: "View details", zh: "查看详情" },
       source: { en: "Source", zh: "源码" },
       visitSite: { en: "Visit site", zh: "访问官网" },
+      download: { en: "Download", zh: "下载软件" },
+      bilibili: { en: "Bilibili", zh: "B 站视频" },
       viewRepo: { en: "View repo", zh: "查看仓库" },
     },
   },
@@ -128,6 +132,7 @@ export const UI_COPY = {
     },
     techStack: { en: "Tech Stack", zh: "技术栈" },
     links: { en: "Resources", zh: "相关链接" },
+    bilibiliVideo: { en: "Bilibili Video", zh: "B 站演示视频" },
     previous: { en: "Previous", zh: "上一个" },
     next: { en: "Next", zh: "下一个" },
   },
@@ -197,6 +202,10 @@ export const FRIENDS: FriendLink[] = [
   {
     name: { en: "Zhang Yi (张翼)", zh: "张翼" },
     url: "https://zhangyi.online/",
+  },
+  {
+    name: { en: "rainbow", zh: "rainbow" },
+    url: "https://github.com/liupoxiao",
   },
 ];
 

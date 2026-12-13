@@ -8,6 +8,12 @@ export interface ProjectGalleryItem {
   caption: LocalizedText;
 }
 
+export interface ProjectExtraLink {
+  label: LocalizedText;
+  url: string;
+  kind?: "download" | "repo" | "external";
+}
+
 export interface ProjectItem {
   slug: string;
   category: ProjectCategory;
@@ -24,6 +30,15 @@ export interface ProjectItem {
   iconImage?: string;
   primaryCtaLabel: LocalizedText;
   primaryUrl: string;
+  primaryIsDownload?: boolean;
+  cardPrimaryUrl?: string;
+  cardPrimaryLabel?: LocalizedText;
+  bilibiliUrl?: string;
+  coAuthor?: {
+    label: LocalizedText;
+    url: string;
+  };
+  extraLinks?: ProjectExtraLink[];
   githubUrl: string;
   highlights: {
     title: LocalizedText;
@@ -51,24 +66,25 @@ export const PROJECTS: ProjectItem[] = [
       zh: "跨平台 A 股量化选股与多维 AI 决策工作台",
     },
     summary: {
-      en: "Aggregates Tushare, akshare, Eastmoney, and Sina data with TA-Lib indicators, trend backtesting, dual-mode Cloud/Ollama AI analysis, and FIFO portfolio planning in a native desktop app.",
-      zh: "聚合 Tushare / akshare / 东财 / 新浪多源数据，集成 TA-Lib 指标与趋势回测，支持云端 API 与本地 Ollama 双模五维研判及 FIFO 持仓交易计划。",
+      en: "Aggregates Tushare, akshare, Eastmoney, and Sina data with TA-Lib indicators, 15m intraday signals, dual-mode Cloud/Ollama AI analysis, FIFO portfolio planning, and one-click in-app auto-updates.",
+      zh: "聚合 Tushare / akshare / 东财 / 新浪多源数据，集成 TA-Lib 指标、15m 盘中抢跑备选与趋势回测，支持云端/Ollama 双模五维研判、FIFO 持仓计划与跨平台应用内自动热更新。",
     },
     overview: {
-      en: "Floe turns fragmented market research—daily 5,000+ stock screening, adjusted K-line inspection, financial fundamentals, capital flows, margin trading, and research reports—into one disciplined three-step desktop workflow: Market Screener → Watchlist Pool → Strategy Backtest & Monitoring. Every data fetch enforces freshness and fingerprint verification, while a five-dimensional AI engine resolves conflicting signals alongside real FIFO cost-basis tracking.",
-      zh: "Floe 将原本分散在十几个网页与研报中的分析动作——全市场 5000+ 标的扫描、前复权行情、财报质量、主力资金流、融资融券与机构研报——收敛为「市场选股 → 关注股票池 → 策略回测与监控」三步桌面闭环。系统对多源数据实施严格时效与指纹校验，并由五维 AI 引擎与两层冲突推理结合真实 FIFO 持仓成本生成可执行交易计划。",
+      en: "Floe turns fragmented market research—daily 5,000+ stock screening, 15m intraday momentum tracking, adjusted K-line inspection (with suspended zero-value candle filtering), fundamentals, capital flows, and research reports—into one disciplined three-step desktop workflow: Market Screener → Watchlist Pool → Strategy Backtest & Monitoring. As of v2.4.0, it ships cross-platform in-app hot updates with dual-mirror SHA256 verification, AST-safe config parsing, offline XSS sanitization, and 398 regression unit tests.",
+      zh: "Floe 将全市场 5000+ 标的日线扫描、15m 盘中细粒度行情、前复权图表（含停牌零值伪 K 线过滤与本地历史自愈）、财报质量、主力资金与研报分析收敛为「市场选股 → 关注股票池 → 策略回测与监控」三步桌面闭环。截至 v2.4.0，已补齐跨平台应用内一键热更新（双镜像 SHA256 与原生架构头校验）、全链路 AST 安全配置解析、离线 DOMPurify 级 XSS 净化与 398 项回归单元测试。",
     },
     period: "2026",
-    version: "v2.1.0",
+    version: "v2.4.0",
     featured: true,
     techStack: ["Python", "Desktop App", "TA-Lib", "Tushare / akshare", "DeepSeek / Ollama", "Homebrew"],
     coverImage: "/images/projects/floe/cover.webp",
     iconImage: "/images/projects/floe/icon.png",
     primaryCtaLabel: { en: "Visit website", zh: "访问官网" },
     primaryUrl: "https://myfloeapp.com",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1rDkpzRENb/",
     githubUrl: "https://github.com/Leo-luxy/Floe",
     metrics: [
-      { label: { en: "Release", zh: "当前版本" }, value: "v2.1.0" },
+      { label: { en: "Release", zh: "当前版本" }, value: "v2.4.0" },
       { label: { en: "Data Capabilities", zh: "统一数据能力" }, value: "35 Routes" },
       { label: { en: "AI Inference", zh: "大模型支持" }, value: "Cloud API+Ollama" },
       {
@@ -78,39 +94,39 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       {
-        title: { en: "Three-Step Quantitative Loop", zh: "三步主线量化闭环" },
+        title: { en: "Three-Step Loop & 15m Intraday Rail", zh: "三步闭环与 15m 盘中蓄势轨" },
         desc: {
-          en: "Freeze single-trading-day screening snapshots, sync real-time backtest badges in the watchlist pool, and verify MA/trend exit discipline with 3-day cooldown.",
-          zh: "选股整批冻结唯一交易日快照，关注池实时同步回测徽章，回测模块内置对称入离场与冷却期纪律验证。",
+          en: "Freeze single-trading-day screening snapshots, track 15m intraday pre-breakout candidates, filter suspended zero-value candles, and enforce symmetric MA exit discipline.",
+          zh: "选股冻结唯一交易日快照，新增 15m 盘中抢跑备选侧轨与永久股票名称映射，自动过滤停牌零值伪 K 线并严格校验对称离场纪律。",
         },
       },
       {
-        title: { en: "5D AI Cross-Verification", zh: "五维研判与冲突推理" },
+        title: { en: "5D AI Cross-Verification & FIFO", zh: "五维两层研判与 FIFO 账本" },
         desc: {
-          en: "Combines technicals, fundamentals, capital flow, sentiment, and macro/sector context through a two-tier conflict resolution layer using Cloud APIs or local Ollama.",
-          zh: "围绕技术面、基本面、资金流、情绪与板块共振进行五维评估，并通过两层冲突决策输出情景化应对方案。",
+          en: "Combines technicals, fundamentals, capital flow, sentiment, and sector context through two-tier conflict reasoning linked with 0.001-precision FIFO position tracking.",
+          zh: "围绕技术、财务、资金、情绪与研报进行五维评估，通过两层冲突推理并联动三位小数 FIFO 实盘台账生成情景交易计划。",
         },
       },
       {
-        title: { en: "Unified Data Hub & FIFO Ledger", zh: "统一数据中心与 FIFO 账本" },
+        title: { en: "In-App Hot Update & Hardened Core", zh: "跨平台热更新与全链路安全加固" },
         desc: {
-          en: "35 routed capabilities across multiple financial sources with root-certificate hardening and FIFO position ledger integration.",
-          zh: "内置 35 项能力级多源路由与时效校验，并联动先进先出（FIFO）真实持仓账本管理仓位与盈亏。",
+          en: "v2.4.0 adds dual-mirror SHA256 and native binary header verification for macOS/Windows/Linux updates, AST-literal config parsing, and 398 unit tests.",
+          zh: "v2.4.0 新增双镜像 SHA256 与 Mach-O/PE/ELF 原生架构头核验的自动热更新、AST 安全配置解析、前端 XSS 净化与 398 项回归测试。",
         },
       },
     ],
     architecture: [
       {
-        en: "Data Hub routes 35 market capabilities across Tushare, akshare, Eastmoney, and Sina with snapshot isolation.",
-        zh: "Data Hub 聚合 35 项市场数据能力，支持能力级多源降级与快照参数指纹隔离。",
+        en: "Data Hub routes 35 market capabilities with on-demand gating, fingerprint isolation, and local history self-healing.",
+        zh: "Data Hub 聚合 35 项市场数据能力，结合按需采集门禁、快照参数指纹隔离与本地历史数据自愈。",
       },
       {
-        en: "Global single-task mutex lock prevents concurrent conflicting backtest or screening jobs across frontend and backend.",
-        zh: "前后端全局单任务互斥保护机制，避免并发选股或回测产生脏状态。",
+        en: "Cross-platform auto-updater auto-detects macOS .app (correcting Rosetta 2 arch), Windows .zip, Linux .AppImage, Homebrew, and npm CLI.",
+        zh: "跨平台更新引擎自动识别 .app（自动纠偏 Apple Silicon 原生 arm64）、.zip、.AppImage、Homebrew 与 npm 部署模式并原子替换重启。",
       },
       {
-        en: "Packaged as standalone cross-platform desktop installers alongside Homebrew Tap and npm distribution.",
-        zh: "提供跨平台独立桌面安装包，并同步维护官方 Homebrew Tap 与 npm 快捷启动通道。",
+        en: "All unsafe eval/exec calls removed in favor of AST literal parsing, RLock atomic writes, subprocess tree timeouts, and offline HTML sanitization.",
+        zh: "全仓移除 eval/exec，统一改用 AST 字面量解析与 RLock 原子写盘，补齐子进程树超时清理与离线 DOMParser XSS 净化。",
       },
     ],
     gallery: [
@@ -173,6 +189,135 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    slug: "qore-music",
+    category: "software",
+    eyebrow: {
+      en: "OPEN SOURCE SOFTWARE · CROSS-PLATFORM MUSIC",
+      zh: "开源软件 · 液态玻璃多音源音乐客户端",
+    },
+    title: "Qore Music",
+    subtitle: {
+      en: "Liquid Glass multi-source Android native client & AMLL word-by-word lyrics desktop player",
+      zh: "Liquid Glass 液态玻璃原生 Android 客户端与 AMLL 逐字歌词桌面音乐播放器",
+    },
+    summary: {
+      en: "Co-built with rainbow across Android (Jetpack Compose + Glasmio AGSL Liquid Glass) and Windows desktop (Electron + AMLL lyrics), bundling QQ Music, NetEase Cloud Music, and custom LX/MeiloX sources.",
+      zh: "与 rainbow 共同打造的跨端开源音乐播放器：Android 端基于 Jetpack Compose + Glasmio AGSL 渲染液态玻璃折射与逐字伴唱，Windows 端内置 AMLL 逐字桌面歌词；开箱预装 QQ 音乐与网易云双音源。",
+    },
+    overview: {
+      en: "Qore Music brings iOS 26 Apple Music-grade fluid visuals and lyric precision to both Android and Windows. The native Android client (v1.1.0, based on MeiloX GPLv3) renders real-time AGSL Liquid Glass refraction, spring-physics collapsible bottom bars, 30fps/60fps/unlimited native high-refresh switching, independent backing-vocal word-by-word rendering, and -0.3s lyric baseline calibration. The Windows desktop edition (v0.1.0, Electron + React) pairs QQ Music library sync and QRC 3DES decryption with an AMLL WebGL background, floating desktop lyrics, SMTC controls, and a sandboxed LX Music script engine.",
+      zh: "Qore Music 将 iOS 26 Apple Music 级别的液态玻璃流体质感与逐字歌词精度带到 Android 与 Windows 双端。Android 原生端（v1.1.0，基于 MeiloX GPLv3）依托 Jetpack Compose + Glasmio AGSL 着色器实现实时液态玻璃折射、三档刷新率（30fps / 60fps / 原生高刷无限制）、独立伴唱逐字行与 -0.3s 基准时间校准，并支持 Lyricon / SuperLyricApi / ColorOS 歌词共享；Windows 桌面端（v0.1.0，Electron + React）提供 QQ/微信扫码同步、TTML+QRC 三级歌词管线、桌面悬浮歌词与 LX 洛雪自定义音源沙箱。",
+    },
+    period: "2026",
+    version: "Android v1.1.0 · Win v0.1.0",
+    featured: true,
+    techStack: ["Kotlin", "Jetpack Compose", "AGSL Shader", "Electron", "TypeScript", "AMLL Lyrics"],
+    coverImage: "/images/projects/qore-music/cover.webp",
+    iconImage: "/images/projects/qore-music/icon.png",
+    primaryCtaLabel: { en: "Download Android APK (v1.1.0)", zh: "下载 Android 版 (v1.1.0 APK)" },
+    primaryUrl: "https://github.com/liupoxiao/qore-music/releases/download/v1.1.0/Qore-Music-v1.1.0-release.apk",
+    primaryIsDownload: true,
+    cardPrimaryUrl: "https://github.com/liupoxiao/qore-music/releases",
+    cardPrimaryLabel: { en: "Download", zh: "下载软件" },
+    coAuthor: {
+      label: { en: "Upstream Repo (Co-author: rainbow)", zh: "主仓源码（合作者 rainbow）" },
+      url: "https://github.com/liupoxiao/qore-music",
+    },
+    extraLinks: [
+      {
+        kind: "download",
+        label: { en: "Download Windows Setup (v0.1.0 EXE)", zh: "下载 Windows 版 (v0.1.0 EXE)" },
+        url: "https://github.com/liupoxiao/qore-music/releases/download/v0.1.0/Qore.Music.Setup.0.1.0.exe",
+      },
+      {
+        kind: "repo",
+        label: { en: "Upstream Repo (Co-author: rainbow)", zh: "主仓源码（合作者 rainbow）" },
+        url: "https://github.com/liupoxiao/qore-music",
+      },
+    ],
+    githubUrl: "https://github.com/Leo-luxy/qore-music",
+    metrics: [
+      { label: { en: "Latest Builds", zh: "最新发布版本" }, value: "v1.1.0 / v0.1.0" },
+      { label: { en: "Visual & Lyrics", zh: "渲染与歌词引擎" }, value: "AGSL + AMLL" },
+      { label: { en: "Music Sources", zh: "预装与扩展音源" }, value: "QQ / NCM / LX" },
+      {
+        label: { en: "Platforms", zh: "支持平台" },
+        value: { en: "Android 12+ / Windows", zh: "Android 12+ · Windows" },
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "AGSL Liquid Glass & Native High-FPS", zh: "AGSL 实时液态玻璃与高刷调控" },
+        desc: {
+          en: "Android 12+ AGSL refraction, dynamic album fluid backdrops, and live 30fps / 60fps / unlimited refresh switching (90/120/144Hz) without restart.",
+          zh: "Android 12+ 原生 AGSL 着色器实时渲染液态玻璃折射与物理阻尼，支持节能 30fps / 标准 60fps / 高性能原生高刷三档热切换。",
+        },
+      },
+      {
+        title: { en: "Word-by-Word Lyrics & Backing Vocals", zh: "逐字辉光、独立伴唱与基准校准" },
+        desc: {
+          en: "v1.1.0 refines QRC literal bracket parsing, independent backing-vocal word highlighting, -0.3s default baseline offset, and system live-lyrics bridges.",
+          zh: "v1.1.0 修复 QRC 括号截断并恢复独立伴唱逐字行，内置 -0.3s 基准校准、首字提前浮起与 Lyricon/SuperLyricApi/ColorOS 系统歌词共享。",
+        },
+      },
+      {
+        title: { en: "Dual Sources & Windows Floating Lyrics", zh: "双音源开箱即用与桌面悬浮词" },
+        desc: {
+          en: "Preloads QQ Music and NetEase Cloud Music with custom .meisource plugins; Windows edition adds AMLL desktop lyrics, mini player, SMTC, and LX script sandbox.",
+          zh: "开箱预装 QQ 音乐与网易云双音源并支持 .meisource 扩展；Windows 端提供 AMLL 桌面悬浮歌词、迷你窗、SMTC 与洛雪脚本沙箱。",
+        },
+      },
+    ],
+    architecture: [
+      {
+        en: "Android branch (`android`, package `com.qoremusic.app`) uses Jetpack Compose + Glasmio R8-optimized builds for smooth high-refresh playback and tablet/phone adaptive layouts.",
+        zh: "Android 分支（包名 com.qoremusic.app）基于 Jetpack Compose + Glasmio 与 R8 优化构建，内置手机与平板自适应液态玻璃导航布局。",
+      },
+      {
+        en: "Desktop branch (`main`) isolates platform-agnostic QQ Music protocol, QRC 3DES decryption, and TTML/QRC/LRC three-stage lyric fusion inside pure TypeScript core.",
+        zh: "桌面端（main 分支）将 QQ 音乐协议、QRC 3DES 解密与 TTML+QRC+LRC 三级融合管线抽离至零 Electron 依赖的纯 TypeScript 核心层。",
+      },
+      {
+        en: "Isolated source plugin sandboxes support both `.meisource` Android extensions and LX Music `lx.*` fallback scripts on desktop.",
+        zh: "多协议音源扩展架构兼顾 Android 端 `.meisource` 插件与桌面端洛雪音乐 `lx.*` 脚本兜底调度。",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/qore-music/01-liquid-glass-home.webp",
+        title: { en: "01 · Liquid Glass Home & Artist View", zh: "01 · 液态玻璃首页与歌手主页" },
+        caption: {
+          en: "AGSL floating glass navigation pill, mini-player bar, and translucent artist controls.",
+          zh: "AGSL 实时折射的液态玻璃悬浮底栏、迷你播放条与半透明歌手详情界面。",
+        },
+      },
+      {
+        src: "/images/projects/qore-music/02-fluid-player-lyrics.webp",
+        title: { en: "02 · Fluid Player & Word-by-Word Lyrics", zh: "02 · 全屏流体播放器与逐字伴唱歌词" },
+        caption: {
+          en: "Dynamic album fluid backdrop paired with glowing word-by-word lyrics and independent backing-vocal lines.",
+          zh: "动态专辑流体背景与逐字辉光渲染，支持独立伴唱逐字行与双语翻译对照。",
+        },
+      },
+      {
+        src: "/images/projects/qore-music/03-queue-and-sheet.webp",
+        title: { en: "03 · Playback Queue & Glass Action Sheet", zh: "03 · 播放队列、罗马音与玻璃抽屉" },
+        caption: {
+          en: "Queue reordering over blurred backdrops, romaji annotations, and frosted glass bottom sheets.",
+          zh: "流体背景上的播放队列管理、日语罗马音注音显示与毛玻璃操作菜单。",
+        },
+      },
+      {
+        src: "/images/projects/qore-music/04-adaptive-wide-ui.webp",
+        title: { en: "04 · Adaptive Tablet & Wide-Screen Layout", zh: "04 · 平板宽屏自适应液态玻璃布局" },
+        caption: {
+          en: "Responsive split-pane playlist layout with top floating glass navigation and bottom playback capsule.",
+          zh: "适配平板与大屏设备的分栏歌单视图，顶部与底部均呈现独立悬浮液态玻璃胶囊。",
+        },
+      },
+    ],
+  },
+  {
     slug: "agy-quota-monitor",
     category: "plugin",
     eyebrow: {
@@ -185,12 +330,12 @@ export const PROJECTS: ProjectItem[] = [
       zh: "Google Antigravity 2.0 实时会话遥测、模型额度与 Colab GPU 监控插件",
     },
     summary: {
-      en: "Tracks active context occupancy, prefix cache hit rate, millisecond token speed (t/s), 15-day token trends, monthly activity heatmaps, and Google Colab Compute Units with zero npm dependencies.",
-      zh: "实时追踪上下文占用率、前缀缓存命中率、毫秒级输出速度（t/s）、15 日用量趋势、月度活跃热力图及 Google Colab 算力卡片，零 npm 依赖开箱即用。",
+      en: "Tracks active context occupancy aligned with Antigravity Language Server metrics, prefix cache hit rate, millisecond token speed (t/s), 15-day trends, cross-month heatmaps, and Colab GPU units with zero npm deps.",
+      zh: "直连 Antigravity 语言服务对齐官方上下文窗口占用与子分类拆解，实时追踪缓存命中率、毫秒级输出速度（t/s）、15 日趋势、可持久化跨月活跃热力图及 Colab 算力，零 npm 依赖。",
     },
     overview: {
-      en: "Built for the Google Antigravity 2.0 Auxiliary Pane, Quota Monitor provides immediate visibility into agent execution cost and model capacity without disrupting workflows. Non-intrusive lifecycle hooks measure end-to-end generation speed, while local transcript LRU caching powers a live telemetry card, 5-hour/weekly quota rings, and optional google-colab-cli GPU monitoring.",
-      zh: "专为 Google Antigravity 2.0 辅助侧边栏设计，无需安装任何第三方 npm 包即可在 Node.js 环境下直接运行。插件通过非侵入式生命周期钩子统计端到端输出速度，结合本地日志增量缓存实时呈现上下文窗口占用、模型分组剩余额度倒计时及 Google Colab 计算单元消耗。",
+      en: "Built for the Google Antigravity 2.0 Auxiliary Pane, Quota Monitor provides immediate visibility into agent execution cost and model capacity without disrupting workflows. It queries GetCascadeTrajectoryGeneratorMetadata directly for official compaction-ceiling parity (e.g. 512K excluding thinking tokens) with Instructions & Tools / Conversation / Free breakdown, persists a local activity token ledger with month-to-month heatmap navigation, and pairs 5-hour/weekly quota rings with optional google-colab-cli GPU monitoring.",
+      zh: "专为 Google Antigravity 2.0 辅助侧边栏设计，零第三方 npm 依赖即可运行。插件直连本地 Language Server（GetCascadeTrajectoryGeneratorMetadata）对齐官方上下文压缩上限（如 512K、剔除思考 Token）及 Instructions & Tools / Conversation / Free 构成拆解；同时持久化本地活动 Token 台账并支持月度热力图跨月翻页，结合 5 小时/每周配额环与 Colab GPU 算力卡片，让上下文与算力消耗一目了然。",
     },
     period: "2026",
     featured: true,
@@ -199,6 +344,7 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-quota-monitor/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1z5kpznES9/",
     githubUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
     metrics: [
       { label: { en: "Runtime Deps", zh: "第三方依赖" }, value: "Zero npm" },
@@ -208,35 +354,35 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       {
-        title: { en: "Real-Time Conversation Telemetry", zh: "实时会话与混合调度遥测" },
+        title: { en: "Official-Parity Context Telemetry", zh: "官方对齐的上下文与混合调度遥测" },
         desc: {
-          en: "Detects hybrid planner/executor model dispatches, active context occupancy with ≥75% /compact alerts, and prefix cache hit rates.",
-          zh: "自动识别 Plan/Execute 混合模型调度、计算上下文占用率（≥75% 提醒压缩）并展示前缀缓存命中率。",
+          en: "Queries GetCascadeTrajectoryGeneratorMetadata for effective compaction ceilings, Instructions/Conversation/Free breakdowns, hybrid dispatch detection, and ≥75% /compact alerts.",
+          zh: "直连语言服务对齐有效压缩上限与剔除思考 Token 的原生占比，展开展示指令/对话/空闲构成、Plan/Execute 混合调度与 ≥75% 压缩提醒。",
         },
       },
       {
-        title: { en: "15-Day Trends & Monthly Heatmap", zh: "15 日趋势与月度活跃热力图" },
+        title: { en: "Persistent Ledger & Monthly Heatmap", zh: "持久化台账与跨月活跃热力图" },
         desc: {
-          en: "Expands into stacked token I/O bars, smooth spline charts, GitHub-style activity heatmaps, and per-step telemetry tables.",
-          zh: "支持展开查看累计输入/输出比、缓存节省量、15 日堆叠柱状趋势、月度活跃热力图与逐步骤明细表。",
+          en: "Persists an activity token ledger across sessions, rendering 15-day stacked I/O trends, month-navigable GitHub-style activity heatmaps, and per-step tables.",
+          zh: "本地持久化活动 Token 台账，展开即可查看 15 日堆叠柱状趋势、支持跨月翻页的 GitHub 风格活跃热力图及逐步骤耗材明细。",
         },
       },
       {
         title: { en: "Colab GPU & Model Quota Rings", zh: "模型配额环与 Colab GPU 监控" },
         desc: {
-          en: "Queries local Language Server quotas for 5-hour and weekly rolling resets, plus optional live Colab Compute Units & burn rate.",
-          zh: "读取本地语言服务配额与重置倒计时，并可选接入 google-colab-cli 展示剩余计算单元（CU）与活跃 GPU 状态。",
+          en: "Queries local Language Server quotas for 5-hour and weekly rolling resets, plus optional live Google Colab Compute Units, burn rate, and active GPU sessions.",
+          zh: "读取本地语言服务配额与重置倒计时，并可选接入 google-colab-cli 展示剩余计算单元（CU）、消耗速率与活跃 GPU 实例。",
         },
       },
     ],
     architecture: [
       {
-        en: "Zero-dependency Node.js sidecar reading exclusively from local Antigravity Language Server and transcript logs.",
-        zh: "纯本地 Node.js Sidecar，仅读取本地 Antigravity 语言服务与会话转录日志，零外部上报。",
+        en: "Zero-dependency Node.js sidecar reading exclusively from local Antigravity Language Server, transcript logs, and persistent local activity ledgers.",
+        zh: "纯本地 Node.js Sidecar，仅读取本地 Antigravity 语言服务、会话转录与持久化台账，零外部上报。",
       },
       {
-        en: "Fail-silent PreInvocation / PostInvocation / Stop timing hooks guarantee zero impact on agent tool execution.",
-        zh: "静默容错的生命周期计时钩子，绝不阻塞或中断智能体工具调用。",
+        en: "Fail-silent PreInvocation / PostInvocation / Stop hooks with hardened tail-scan fallback guarantee zero impact on agent tool execution.",
+        zh: "静默容错的生命周期计时钩子与尾部扫描兜底策略，绝不阻塞或中断智能体工具调用。",
       },
       {
         en: "Email masking built into the UI by default with click-to-toggle reveal.",
@@ -279,16 +425,16 @@ export const PROJECTS: ProjectItem[] = [
     },
     title: "Better Sidebar",
     subtitle: {
-      en: "Workspace file tree, Git status & multi-format live preview/editor for Antigravity 2.0",
-      zh: "支持 Git 状态与多格式实时预览/编辑的 Antigravity 2.0 侧边栏工作台",
+      en: "Multi-tab workspace explorer, Git branch/diff viewer & multi-format live preview/editor for Antigravity 2.0",
+      zh: "支持多标签页预览、Git 分支与 Diff 对比及多格式实时编辑的 Antigravity 2.0 侧边栏工作台",
     },
     summary: {
-      en: "Brings a persistent workspace tree, live Git status badges, 4 split layouts, and offline previews for code, Markdown/KaTeX/SVG, HTML, CSV, 16/32-bit scientific images, PDF, and Office files.",
-      zh: "为辅助侧边栏提供持久化文件树、UTF-8 Git 状态标记、4 种可调分栏布局，以及代码编辑、Markdown/KaTeX/SVG、HTML、CSV、科研图像（TIFF/HDR/RAW）、PDF 与 Office 文档的原生级实时预览。",
+      en: "Brings a persistent tree with inline search, multi-tab previews, Git branch & file-level diff view, clipboard support, default horizontal split, and offline previews for code, Markdown/KaTeX/SVG, HTML, CSV, scientific images, PDF, and Office files.",
+      zh: "为辅助侧边栏提供带内嵌搜索的文件树、多标签页并行预览、Git 分支与文件级 Diff 对比、剪贴板支持及默认左右分栏，支持代码、Markdown/KaTeX/SVG、科研图像、PDF 与 Office 原生级实时预览。",
     },
     overview: {
-      en: "Better Sidebar transforms the Antigravity 2.0 Auxiliary Pane into a full multi-format workspace explorer. Users can browse directories, inspect live Git diffs, reference files into chat prompts with one click (@relative/path), edit code or Markdown inline, and render complex scientific or office formats locally without leaving the conversation.",
-      zh: "Better Sidebar 将 Antigravity 2.0 辅助侧边栏升级为全能工作区浏览与预览工作台。支持目录树记忆、实时 Git 变更标识、一键复制 @relative/path 路径用于对话引用，并实现从纯文本、富公式 Markdown 到高动态科研影像及 Office 文档的本地即时预览。",
+      en: "Better Sidebar transforms the Antigravity 2.0 Auxiliary Pane into a full multi-tab workspace explorer. Users can browse directories with an inline tree search box, inspect live Git branch and per-file diff views, copy @relative/path prompts or paste clipboard content, edit code or Markdown inline, and render complex scientific or office formats locally without leaving the conversation.",
+      zh: "Better Sidebar 将 Antigravity 2.0 辅助侧边栏升级为多标签页全能工作区工作台。支持树内快速检索、实时 Git 分支状态与文件级 Diff 视图、剪贴板操作以及一键复制 @relative/path 引用，默认采用高效左右横向分栏，实现从源码编辑、富公式 Markdown 到高动态科研影像及 Office 文档的本地即时预览。",
     },
     period: "2026",
     featured: true,
@@ -297,6 +443,7 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-better-sidebar/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1fGkpzDERE/",
     githubUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
     metrics: [
       { label: { en: "Layouts", zh: "自适应布局" }, value: "4 Modes" },
@@ -306,10 +453,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       {
-        title: { en: "4 Adaptive Split Layouts & Git Sync", zh: "4 种分栏布局与 Git 实时状态" },
+        title: { en: "Multi-Tab Preview, Inline Search & Git Diff", zh: "多标签页、树内搜索与 Git Diff" },
         desc: {
-          en: "Switch between vertical split, horizontal split, tree-only, or preview-only with draggable dividers and full UTF-8 Git status markers.",
-          zh: "支持上下分栏、左右分栏、纯文件树与纯预览四种模式，无缝集成 M/A/U/D 等 UTF-8 Git 变更高亮。",
+          en: "Open multiple files across tabs with default horizontal split, filter via the tree-pane search box, inspect Git branch & diff views, and use clipboard shortcuts.",
+          zh: "支持多文件标签页并行切换与默认左右横向分栏，文件树内嵌实时搜索框，集成 Git 分支与文件 Diff 对比视图及剪贴板操作。",
         },
       },
       {

@@ -6,7 +6,7 @@ import { ArrowDown, Code2, FolderGit2, Layers3, UserRound } from "lucide-react";
 import { SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { CopyContactButton } from "./CopyEmailButton";
-import { GitHubIcon, XIcon } from "./SocialIcons";
+import { BilibiliIcon, GitHubIcon, XIcon } from "./SocialIcons";
 
 export function HeroSection() {
   const { t } = useLocale();
@@ -103,6 +103,17 @@ export function HeroSection() {
             className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 text-[var(--muted)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
           >
             <XIcon className="h-4 w-4" />
+          </a>
+
+          <a
+            href={SITE_PROFILE.bilibiliUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bilibili Profile"
+            title={`Bilibili (@${SITE_PROFILE.bilibiliHandle})`}
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 text-[var(--muted)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+          >
+            <BilibiliIcon className="h-5 w-5" />
           </a>
 
           <CopyContactButton kind="wechat" variant="icon" />
