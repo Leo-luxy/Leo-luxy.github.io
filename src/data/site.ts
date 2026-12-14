@@ -35,7 +35,7 @@ export const SITE_PROFILE = {
       label: { en: "Focus Domains", zh: "核心方向" },
     },
     {
-      value: "5+",
+      value: "7+",
       label: { en: "Featured Works", zh: "精选公开项目" },
     },
     {
@@ -98,8 +98,8 @@ export const UI_COPY = {
         index: "02",
         title: { en: "Plugin Tools", zh: "插件工具" },
         desc: {
-          en: "Lightweight, zero-bloat sidecar extensions built for the Google Antigravity 2.0 IDE.",
-          zh: "专为 Google Antigravity 2.0 打造的轻量化、低侵入 Sidecar 扩展插件。",
+          en: "Lightweight, zero-bloat Sidecar and MCP App extensions built for the Google Antigravity 2.0 IDE.",
+          zh: "专为 Google Antigravity 2.0 打造的轻量化、低侵入 Sidecar 与 MCP App 扩展插件。",
         },
       },
       research: {

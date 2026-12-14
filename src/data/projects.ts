@@ -318,6 +318,204 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    slug: "agy-colab-studio",
+    category: "plugin",
+    eyebrow: {
+      en: "PLUGIN TOOL · CLOUD GPU & VRAM",
+      zh: "插件工具 · 云端 GPU 与显存控制台",
+    },
+    title: "Colab Studio",
+    subtitle: {
+      en: "Official google-colab-cli MCP App for Antigravity 2.0 with GPU/VRAM telemetry & async training console",
+      zh: "面向 Antigravity 2.0 的官方 Colab CLI 合规 MCP App，提供实时显存监控与异步训练控制台",
+    },
+    summary: {
+      en: "Wraps official google-colab-cli into a standalone stdio MCP server to bypass terminal WebSocket 403 restrictions without disabling other plugins, paired with CU preflight safeguards, 3-tier nvidia-smi telemetry, and rotating working-state glow.",
+      zh: "将官方 google-colab-cli 封装为独立 stdio MCP Server，彻底绕开终端代理 WebSocket 403 拦截（无需禁用其他插件）；提供先问后开 CU 护栏、三层渐进式 nvidia-smi 显存遥测、异步日志解析与运行态动态流光。",
+    },
+    overview: {
+      en: "Colab Studio brings official Google Colab GPU and TPU orchestration directly into the Google Antigravity 2.0 Auxiliary Pane as a native MCP App. Running as a standalone stdio server prevents sandboxed terminal proxy WebSocket 403 errors while coexisting with every other plugin. Before provisioning compute, colab_preflight reads real Compute Units (CU) balance, hourly burn rate, and eligible GPUs (T4/L4/G4/A100/H100) for explicit user approval. During training, a 3-tier GPU probe (REST runtime API, concurrent colab ssh nvidia-smi, and idle kernel fallback) renders VRAM, core load, memory bandwidth, temperature, power draw, processes, and async Epoch/Loss terminal tails with dynamic liquid glow.",
+      zh: "Colab Studio 以 Antigravity 2.0 原生 MCP App 形式将 Google Colab GPU/TPU 算力调度直接嵌入右侧辅助面板。作为独立 stdio MCP 进程运行，从根源上规避沙盒终端代理导致的 WebSocket 403 握手失败，与科研检索等其他插件完全和平共存。内置「先问后开」审批护栏：申请实例前先通过 colab_preflight 读取 CU 余额、实时耗速与可用卡型供用户确认；训练期间通过 REST 接口、并发 colab ssh nvidia-smi 与空闲内核三层探针持续采集 VRAM、核心利用率、带宽、温度功耗、进程表及 Epoch/Loss 实时日志。",
+    },
+    period: "2026",
+    version: "v1.0.0",
+    featured: true,
+    techStack: ["TypeScript", "MCP App", "Node.js", "google-colab-cli", "nvidia-smi"],
+    coverImage: "/images/projects/agy-colab-studio/cover.webp",
+    iconImage: "/images/projects/agy-colab-studio/logo.svg",
+    primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
+    primaryUrl: "https://github.com/Leo-luxy/agy-colab-studio",
+    githubUrl: "https://github.com/Leo-luxy/agy-colab-studio",
+    metrics: [
+      { label: { en: "Architecture", zh: "扩展形态" }, value: "MCP App" },
+      { label: { en: "GPU Probe", zh: "显存探测" }, value: "3-Tier SSH" },
+      { label: { en: "Runtime Deps", zh: "外部依赖" }, value: "Zero npm" },
+      { label: { en: "Policy", zh: "合规边界" }, value: "Official CLI" },
+    ],
+    highlights: [
+      {
+        title: { en: "Clean WebSocket 403 Bypass & CU Guard", zh: "绕开终端 403 拦截与先问后开护栏" },
+        desc: {
+          en: "Executes official google-colab-cli inside a dedicated stdio MCP Server and requires preflight CU inspection and approval before launching paid VMs.",
+          zh: "在独立 stdio MCP Server 中调用官方 google-colab-cli，彻底绕开终端代理限制；申请显卡前先做 CU 余量与耗速预检并等待用户授权。",
+        },
+      },
+      {
+        title: { en: "3-Tier Progressive GPU/VRAM Telemetry", zh: "三层渐进式 GPU 与显存监控" },
+        desc: {
+          en: "Combines /api/resources REST probing, concurrent SSH nvidia-smi telemetry even when kernels are BUSY, and idle kernel checks for full VRAM, temp, power, and process visibility.",
+          zh: "融合 REST 运行时探针、BUSY 状态下并发 colab ssh nvidia-smi 采集与空闲内核兜底，直观展示显存、温度功耗与占用进程。",
+        },
+      },
+      {
+        title: { en: "Async Log Tails & Liquid Working Glow", zh: "异步日志追踪与运行态流光" },
+        desc: {
+          en: "Automatically parses Epoch/Step/%/Loss from background jobs, lets users inspect dark terminal tails or forward errors back to the agent, and activates rotating border glow only while busy.",
+          zh: "自动解析后台训练 Epoch/Step/%/Loss 并支持深色终端实时日志与报错一键回传；仅在实际运行、传输或实例 BUSY 时点亮动态流光。",
+        },
+      },
+    ],
+    architecture: [
+      {
+        en: "Bundled as zero-dependency dist/server.cjs and inline MCP UI app.html communicating bidirectionally via Antigravity ext-apps.",
+        zh: "采用零运行时外部依赖的 dist/server.cjs + 单文件 app.html 打包，与 Antigravity 原生 MCP App 宿主双向通信。",
+      },
+      {
+        en: "Enforces official google-colab-cli authentication and keypair management (~/.ssh/colab_cli_key) without proxy-bypass hacks.",
+        zh: "全程沿用官方 google-colab-cli 凭证与 SSH 密钥体系，不修改宿主环境或绕过网络策略。",
+      },
+      {
+        en: "Supports two-step safety confirmation for terminating active VMs alongside upload/download queue tracking.",
+        zh: "提供上传/下载传输队列追踪与带二次确认的一键紧急停机释放按钮，防止云端算力误扣费。",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/agy-colab-studio/overview-light.png",
+        title: { en: "Light Mode · CU Overview & Lifecycle", zh: "浅色模式 · CU 配额总览与 7 阶段生命周期" },
+        caption: {
+          en: "Displays live Compute Units, hourly burn rate, eligible accelerators, working glow, and lifecycle pipeline.",
+          zh: "展示 CU 余额、实时耗速、账号可用 GPU/TPU 列表、运行态流光边框与 7 阶段算力生命周期。",
+        },
+      },
+      {
+        src: "/images/projects/agy-colab-studio/gpu-telemetry-light.png",
+        title: { en: "Light Mode · L4 GPU & VRAM Telemetry", zh: "浅色模式 · L4 显卡显存与进程遥测" },
+        caption: {
+          en: "Full VRAM bar, core/memory utilization, temperature, wattage, RAM/disk bars, and active nvidia-smi processes.",
+          zh: "完整呈现 L4 VRAM 进度条、核心与显存带宽利用率、温度功耗、系统内存磁盘及 nvidia-smi 显存占用进程。",
+        },
+      },
+      {
+        src: "/images/projects/agy-colab-studio/console-dark.png",
+        title: { en: "Dark Mode · Async Training Terminal", zh: "深色模式 · 异步训练进度与终端日志" },
+        caption: {
+          en: "Dark console tracking background LoRA SFT training steps, shimmer progress bar, and live log tails.",
+          zh: "暗色主题下追踪 LoRA 微调异步任务进度条、Epoch/Loss 指标与深色终端实时日志输出。",
+        },
+      },
+    ],
+  },
+  {
+    slug: "agy-flow-studio",
+    category: "plugin",
+    eyebrow: {
+      en: "PLUGIN TOOL · AI VIDEO DIRECTOR",
+      zh: "插件工具 · Google Flow 导演工作台",
+    },
+    title: "Flow Studio",
+    subtitle: {
+      en: "Policy-compliant Google Flow & Gemini API MCP App director with preview-first gating & Nano Banana 3 annotator",
+      zh: "100% 合规对接 flow.google 与官方 API 的 AI 视频导演台与香蕉 3 选区审片 MCP App",
+    },
+    summary: {
+      en: "Operates flow.google strictly via Antigravity's built-in browser subagent (zero reverse-engineered CLIs) while syncing live stage progress, Flow credits, multi-take online previews, native Finder batch imports, and Nano Banana 3 region editing.",
+      zh: "严格通过 Antigravity 官方内置浏览器子代理或官方 Gemini API 驱动 Google Flow 创作（零逆向抓包/Cookie 劫持），在右侧栏提供实时监工横幅、先在线预览确认后再下载、系统多选批量导入及香蕉 3 视觉选区改图。",
+    },
+    overview: {
+      en: "Flow Studio turns multi-step Google Flow video and image creation into a transparent, agent-driven studio workflow inside the Antigravity 2.0 Auxiliary Pane. Every run uses the built-in browser subagent (pausing cleanly at waiting_user whenever login or reCAPTCHA appears) or optional official Gemini APIs. Generated candidates register as remote_preview first so nothing touches your workspace until you review them on stage, draw Point/Box/Brush Nano Banana 3 edit masks (exporting annotated.png and mask.png back to the agent), or click Confirm & Download. Each conversation automatically starts from a clean session-scoped view with the task switcher pinned to the top-right corner.",
+      zh: "Flow Studio 将繁琐的 Google Flow 分镜策划、出图与视频制作流程收敛为右侧辅助面板中的自动化导演台。执行严格走 Antigravity 内置 browser 子代理（遇登录或人机验证即刻暂停提示手动操作）或可选官方 Gemini API；生成的候选图/视频均先以 remote_preview 形式呈现在审片舞台与画廊中，确认满意后再正式下载落盘；内置 HTML5 画布支持点选、框选、涂抹三种香蕉 3 选区改图，且支持系统原生批量导入与按会话隔离的右上角任务切换。",
+    },
+    period: "2026",
+    version: "v1.0.0",
+    featured: true,
+    techStack: ["TypeScript", "MCP App", "Google Flow", "Nano Banana 3", "HTML5 Canvas"],
+    coverImage: "/images/projects/agy-flow-studio/cover.webp",
+    iconImage: "/images/projects/agy-flow-studio/logo.svg",
+    primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
+    primaryUrl: "https://github.com/Leo-luxy/agy-flow-studio",
+    githubUrl: "https://github.com/Leo-luxy/agy-flow-studio",
+    metrics: [
+      { label: { en: "Compliance", zh: "合规机制" }, value: "Official Only" },
+      { label: { en: "Download Gate", zh: "下载机制" }, value: "Preview First" },
+      { label: { en: "Annotator", zh: "视觉改图" }, value: "Banana 3" },
+      { label: { en: "Isolation", zh: "会话隔离" }, value: "Per-Session" },
+    ],
+    highlights: [
+      {
+        title: { en: "Preview-Before-Download Two-State Gate", zh: "先在线预览、确认可用后再下载" },
+        desc: {
+          en: "Streams remote_preview candidates via chunked MCP tools with before/after split sliders and multi-speed video frame capture before writing final files to disk.",
+          zh: "生成的候选素材先以 remote_preview 分片推送到舞台对比审片与视频截帧，只有用户点击确认后才正式下载至工作区并升级为 downloaded。",
+        },
+      },
+      {
+        title: { en: "Nano Banana 3 Canvas Region Editor", zh: "香蕉 3 纯画布视觉选区改图" },
+        desc: {
+          en: "Draw Point pins, Bounding boxes, or Brush strokes right on the preview stage and export numbered annotated.png + B&W mask.png back to the agent with one click.",
+          zh: "直接在审片舞台上进行点选物体、框选区域与涂抹蒙版标注，自动导出带编号的 annotated.png 与黑白 mask.png 一键回传 Agent 精准局部编辑。",
+        },
+      },
+      {
+        title: { en: "Native Batch Picker & Session Scoping", zh: "原生多选导入与会话级任务隔离" },
+        desc: {
+          en: "Opens macOS Finder multi-selection natively, tracks live Flow credits snapshots, isolates active tasks per chat session, and pins the task switcher to the top-right corner.",
+          zh: "一键呼出系统原生 Finder 多选批量导入，记录 Flow 积分快照，并在切换会话时自动回归干净初始态，仅在最右上角切换当前会话任务。",
+        },
+      },
+    ],
+    architecture: [
+      {
+        en: "Strict policy boundary rules prohibit unofficial CLIs, cookie extraction, or CAPTCHA bypassing, auto-pausing in waiting_user state.",
+        zh: "通过规则文件强约束仅允许官方内置浏览器或官方 API 通道，遇到人机校验立即切换 waiting_user 交由用户操作。",
+      },
+      {
+        en: "Hybrid chunked media transport (app_get_asset_chunk) streams large previews cleanly inside the sandboxed MCP App iframe.",
+        zh: "采用分片媒体传输协议（app_get_asset_chunk），在受限 MCP App 沙盒内流畅加载高清图片与视频流预览。",
+      },
+      {
+        en: "Independent credits ledger snapshots observed browser credits to shared JSON without background scraping.",
+        zh: "独立记录浏览器观察到的 Flow 积分快照供用户或其余插件只读读取，零后台轮询或 Cookie 抓取。",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/agy-flow-studio/director-light.png",
+        title: { en: "Light Mode · Live Director & Pipeline", zh: "浅色模式 · 实时监工横幅与流水线" },
+        caption: {
+          en: "Top-right session task selector, single-row batch controls, Flow credits counter, dynamic glow, and 5-stage pipeline.",
+          zh: "最右上角本会话任务选择器、单行素材与积分控制栏、动态流光监工条与 5 阶段流水线进度。",
+        },
+      },
+      {
+        src: "/images/projects/agy-flow-studio/stage-banana3-light.png",
+        title: { en: "Nano Banana 3 · Real Flow Generation & Regions", zh: "香蕉 3 · 真实 Flow 生图与物体选区修改" },
+        caption: {
+          en: "Real 16:9 Flow generation on stage with bounding-box and point pins targeting distinct objects for localized revision.",
+          zh: "在审片舞台展示真实 Google Flow 生成的 16:9 产品图，通过框选 1 与点选 2 精确标注音箱机身与氛围灯球局部修改意图。",
+        },
+      },
+      {
+        src: "/images/projects/agy-flow-studio/storyboard-dark.png",
+        title: { en: "Dark Mode · Multi-Take Storyboard Gallery", zh: "深色模式 · 双列分镜故事板画廊" },
+        caption: {
+          en: "Side-by-side storyboard gallery clearly distinguishing remote_preview candidates from locally downloaded assets.",
+          zh: "暗色分镜画廊并排呈现多镜头真实生成图，明确区分「☁️ 在线预览」与「💾 已下载」两态资产。",
+        },
+      },
+    ],
+  },
+  {
     slug: "agy-quota-monitor",
     category: "plugin",
     eyebrow: {
@@ -326,20 +524,21 @@ export const PROJECTS: ProjectItem[] = [
     },
     title: "Quota Monitor",
     subtitle: {
-      en: "Real-time conversation telemetry, model quota dashboard & Colab GPU card for Antigravity 2.0",
-      zh: "Google Antigravity 2.0 实时会话遥测、模型额度与 Colab GPU 监控插件",
+      en: "Real-time conversation telemetry, model quota dashboard, Colab GPU & Flow credits card for Antigravity 2.0",
+      zh: "Google Antigravity 2.0 实时会话遥测、模型额度、Colab GPU 与 Flow 积分监控插件",
     },
     summary: {
-      en: "Tracks active context occupancy aligned with Antigravity Language Server metrics, prefix cache hit rate, millisecond token speed (t/s), 15-day trends, cross-month heatmaps, and Colab GPU units with zero npm deps.",
-      zh: "直连 Antigravity 语言服务对齐官方上下文窗口占用与子分类拆解，实时追踪缓存命中率、毫秒级输出速度（t/s）、15 日趋势、可持久化跨月活跃热力图及 Colab 算力，零 npm 依赖。",
+      en: "Tracks active context occupancy aligned with Antigravity Language Server metrics, prefix cache hit rate, millisecond token speed (t/s), 15-day trends, cross-month heatmaps, Colab GPU units, and Google Flow credits snapshots with zero npm deps.",
+      zh: "直连 Antigravity 语言服务对齐官方上下文窗口占用与子分类拆解，实时追踪缓存命中率、毫秒级输出速度（t/s）、15 日趋势、跨月活跃热力图，并集成 Colab 算力与 Google Flow 积分快照卡片，零 npm 依赖。",
     },
     overview: {
-      en: "Built for the Google Antigravity 2.0 Auxiliary Pane, Quota Monitor provides immediate visibility into agent execution cost and model capacity without disrupting workflows. It queries GetCascadeTrajectoryGeneratorMetadata directly for official compaction-ceiling parity (e.g. 512K excluding thinking tokens) with Instructions & Tools / Conversation / Free breakdown, persists a local activity token ledger with month-to-month heatmap navigation, and pairs 5-hour/weekly quota rings with optional google-colab-cli GPU monitoring.",
-      zh: "专为 Google Antigravity 2.0 辅助侧边栏设计，零第三方 npm 依赖即可运行。插件直连本地 Language Server（GetCascadeTrajectoryGeneratorMetadata）对齐官方上下文压缩上限（如 512K、剔除思考 Token）及 Instructions & Tools / Conversation / Free 构成拆解；同时持久化本地活动 Token 台账并支持月度热力图跨月翻页，结合 5 小时/每周配额环与 Colab GPU 算力卡片，让上下文与算力消耗一目了然。",
+      en: "Built for the Google Antigravity 2.0 Auxiliary Pane, Quota Monitor provides immediate visibility into agent execution cost and model capacity without disrupting workflows. It queries GetCascadeTrajectoryGeneratorMetadata directly for official compaction-ceiling parity (e.g. 512K excluding thinking tokens) with Instructions & Tools / Conversation / Free breakdown, persists a local activity token ledger with month-to-month heatmap navigation, pairs 5-hour/weekly quota rings with optional google-colab-cli GPU monitoring, and in v1.3.0 adds a policy-compliant Google Flow credits snapshot card synced strictly from local Flow Studio observations.",
+      zh: "专为 Google Antigravity 2.0 辅助侧边栏设计，零第三方 npm 依赖即可运行。插件直连本地 Language Server 对齐官方上下文压缩上限（如 512K、剔除思考 Token）及构成拆解；持久化本地活动 Token 台账并支持月度热力图翻页；同时提供 5 小时/每周配额环与 Colab GPU 算力卡片，并在 v1.3.0 合规接入 Google Flow 创作积分快照卡片（纯本地只读同步 Flow Studio 观察结果，绝不抓包或劫持 Cookie）。",
     },
     period: "2026",
+    version: "v1.3.0",
     featured: true,
-    techStack: ["JavaScript", "Node.js", "Antigravity Sidecar", "Lifecycle Hooks", "Colab CLI"],
+    techStack: ["JavaScript", "Node.js", "Antigravity Sidecar", "Lifecycle Hooks", "Colab CLI", "Flow Credits"],
     coverImage: "/images/projects/agy-quota-monitor/cover.webp",
     iconImage: "/images/projects/agy-quota-monitor/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
@@ -347,8 +546,8 @@ export const PROJECTS: ProjectItem[] = [
     bilibiliUrl: "https://www.bilibili.com/video/BV1z5kpznES9/",
     githubUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
     metrics: [
+      { label: { en: "Release", zh: "当前版本" }, value: "v1.3.0" },
       { label: { en: "Runtime Deps", zh: "第三方依赖" }, value: "Zero npm" },
-      { label: { en: "Sync Cadence", zh: "增量同步" }, value: "2s LRU" },
       { label: { en: "Context Alert", zh: "上下文预警" }, value: "≥ 75%" },
       { label: { en: "Privacy", zh: "隐私策略" }, value: "100% Local" },
     ],
@@ -368,17 +567,17 @@ export const PROJECTS: ProjectItem[] = [
         },
       },
       {
-        title: { en: "Colab GPU & Model Quota Rings", zh: "模型配额环与 Colab GPU 监控" },
+        title: { en: "Colab GPU, Model Quotas & Flow Credits", zh: "模型配额、Colab 算力与 Flow 积分" },
         desc: {
-          en: "Queries local Language Server quotas for 5-hour and weekly rolling resets, plus optional live Google Colab Compute Units, burn rate, and active GPU sessions.",
-          zh: "读取本地语言服务配额与重置倒计时，并可选接入 google-colab-cli 展示剩余计算单元（CU）、消耗速率与活跃 GPU 实例。",
+          en: "Queries local Language Server quotas for 5h/weekly rolling resets, integrates live Google Colab CU/GPU telemetry, and reads policy-compliant Google Flow credit snapshots synced via Flow Studio.",
+          zh: "读取本地语言服务模型配额与重置倒计时，集成 Google Colab 剩余计算单元（CU）与活跃 GPU 卡片，并支持纯本地只读同步 Flow Studio 记录的 Google Flow 积分余额与重置日。",
         },
       },
     ],
     architecture: [
       {
-        en: "Zero-dependency Node.js sidecar reading exclusively from local Antigravity Language Server, transcript logs, and persistent local activity ledgers.",
-        zh: "纯本地 Node.js Sidecar，仅读取本地 Antigravity 语言服务、会话转录与持久化台账，零外部上报。",
+        en: "Zero-dependency Node.js sidecar reading exclusively from local Antigravity Language Server, transcript logs, persistent activity ledgers, and Flow credits snapshots.",
+        zh: "纯本地 Node.js Sidecar，仅读取本地 Antigravity 语言服务、会话转录、持久化台账与只读 Flow 积分快照，零外部上报或 Cookie 抓取。",
       },
       {
         en: "Fail-silent PreInvocation / PostInvocation / Stop hooks with hardened tail-scan fallback guarantee zero impact on agent tool execution.",
