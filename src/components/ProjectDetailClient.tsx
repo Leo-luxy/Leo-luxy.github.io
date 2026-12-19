@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Download, Expand } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Download, Expand, Play } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
@@ -122,19 +122,30 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
           </a>
           {project.extraLinks
             ?.filter((link) => link.kind !== "download")
-            .map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
-              >
-                <GitHubIcon className="h-4 w-4 text-[var(--accent)]" />
-                <span>{t(link.label)}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            ))}
+            .map((link) =>
+              link.url.startsWith("/") ? (
+                <Link
+                  key={link.url}
+                  href={link.url}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>{t(link.label)}</span>
+                </Link>
+              ) : (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+                >
+                  <GitHubIcon className="h-4 w-4 text-[var(--accent)]" />
+                  <span>{t(link.label)}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )
+            )}
         </div>
       </header>
 

@@ -345,11 +345,19 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-colab-studio/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-colab-studio",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-colab-studio",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1fXUjzDERH/",
     githubUrl: "https://github.com/Leo-luxy/agy-colab-studio",
     metrics: [
       { label: { en: "Architecture", zh: "扩展形态" }, value: "MCP App" },
       { label: { en: "GPU Probe", zh: "显存探测" }, value: "3-Tier SSH" },
-      { label: { en: "Runtime Deps", zh: "外部依赖" }, value: "Zero npm" },
+      { label: { en: "Unit Tests", zh: "自动化测试" }, value: "11 Node + 5 Py" },
       { label: { en: "Policy", zh: "合规边界" }, value: "Official CLI" },
     ],
     highlights: [
@@ -385,33 +393,33 @@ export const PROJECTS: ProjectItem[] = [
         zh: "全程沿用官方 google-colab-cli 凭证与 SSH 密钥体系，不修改宿主环境或绕过网络策略。",
       },
       {
-        en: "Supports two-step safety confirmation for terminating active VMs alongside upload/download queue tracking.",
-        zh: "提供上传/下载传输队列追踪与带二次确认的一键紧急停机释放按钮，防止云端算力误扣费。",
+        en: "Hardened persistence with unique-temp atomic writes, cross-process hot reload, bounded 256KB tail reads for large training logs, and 11 Node + 5 Python unit tests.",
+        zh: "持久化层采用唯一临时文件原子写盘、跨进程状态热重载与 256KB 大日志有界读取，配备 11 项 Node + 5 项 Python 自动化单元测试。",
       },
     ],
     gallery: [
       {
-        src: "/images/projects/agy-colab-studio/overview-light.png",
-        title: { en: "Light Mode · CU Overview & Lifecycle", zh: "浅色模式 · CU 配额总览与 7 阶段生命周期" },
+        src: "/images/projects/agy-colab-studio/01-agy-host-preflight.webp",
+        title: { en: "Antigravity 2.0 Host · Preflight & CU Guard", zh: "Antigravity 2.0 三栏宿主 · 先问后开预检" },
         caption: {
-          en: "Displays live Compute Units, hourly burn rate, eligible accelerators, working glow, and lifecycle pipeline.",
-          zh: "展示 CU 余额、实时耗速、账号可用 GPU/TPU 列表、运行态流光边框与 7 阶段算力生命周期。",
+          en: "Shows Colab Studio mounted in the Auxiliary Pane beside session navigation and agent chat during preflight CU approval.",
+          zh: "展示 Colab Studio 在 Antigravity 2.0 三栏界面的相对位置，左侧会话、中间协同对话、右侧先问后开预检审批卡片。",
         },
       },
       {
-        src: "/images/projects/agy-colab-studio/gpu-telemetry-light.png",
+        src: "/images/projects/agy-colab-studio/02-l4-vram-telemetry-light.webp",
         title: { en: "Light Mode · L4 GPU & VRAM Telemetry", zh: "浅色模式 · L4 显卡显存与进程遥测" },
         caption: {
-          en: "Full VRAM bar, core/memory utilization, temperature, wattage, RAM/disk bars, and active nvidia-smi processes.",
-          zh: "完整呈现 L4 VRAM 进度条、核心与显存带宽利用率、温度功耗、系统内存磁盘及 nvidia-smi 显存占用进程。",
+          en: "Full VRAM bar (17.84 / 22.49 GiB), core/bandwidth load, temperature, power draw, RAM/disk bars, and lifecycle status.",
+          zh: "完整呈现 L4 VRAM 进度条、核心与显存带宽利用率、温度功耗、系统内存磁盘及活跃实例状态。",
         },
       },
       {
-        src: "/images/projects/agy-colab-studio/console-dark.png",
-        title: { en: "Dark Mode · Async Training Terminal", zh: "深色模式 · 异步训练进度与终端日志" },
+        src: "/images/projects/agy-colab-studio/03-async-lora-console-dark.webp",
+        title: { en: "Dark Mode · Async LoRA Console & Logs", zh: "深色模式 · 异步 LoRA 训练与终端日志" },
         caption: {
-          en: "Dark console tracking background LoRA SFT training steps, shimmer progress bar, and live log tails.",
-          zh: "暗色主题下追踪 LoRA 微调异步任务进度条、Epoch/Loss 指标与深色终端实时日志输出。",
+          en: "Tracks nvidia-smi processes, Epoch/Step/Loss shimmer progress bars, and bounded dark terminal tails with one-click error feedback.",
+          zh: "暗色控制台追踪 nvidia-smi 显存占用进程、Epoch/Step/Loss 进度流光与有界深色终端日志输出。",
         },
       },
     ],
@@ -444,12 +452,20 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-flow-studio/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-flow-studio",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-flow-studio",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1JXUjzQET8/",
     githubUrl: "https://github.com/Leo-luxy/agy-flow-studio",
     metrics: [
       { label: { en: "Compliance", zh: "合规机制" }, value: "Official Only" },
       { label: { en: "Download Gate", zh: "下载机制" }, value: "Preview First" },
       { label: { en: "Annotator", zh: "视觉改图" }, value: "Banana 3" },
-      { label: { en: "Isolation", zh: "会话隔离" }, value: "Per-Session" },
+      { label: { en: "Unit Tests", zh: "自动化测试" }, value: "9 Tests" },
     ],
     highlights: [
       {
@@ -484,33 +500,33 @@ export const PROJECTS: ProjectItem[] = [
         zh: "采用分片媒体传输协议（app_get_asset_chunk），在受限 MCP App 沙盒内流畅加载高清图片与视频流预览。",
       },
       {
-        en: "Independent credits ledger snapshots observed browser credits to shared JSON without background scraping.",
-        zh: "独立记录浏览器观察到的 Flow 积分快照供用户或其余插件只读读取，零后台轮询或 Cookie 抓取。",
+        en: "Enforces Base64 payload size caps, automatic Blob URL revocation to prevent iframe memory leaks, and 9 regression unit tests.",
+        zh: "内置 Base64 传输体积上限校验与 Blob URL 自动回收机制以防 iframe 内存泄漏，并配备 9 项回归单元测试。",
       },
     ],
     gallery: [
       {
-        src: "/images/projects/agy-flow-studio/director-light.png",
-        title: { en: "Light Mode · Live Director & Pipeline", zh: "浅色模式 · 实时监工横幅与流水线" },
+        src: "/images/projects/agy-flow-studio/01-agy-host-director.webp",
+        title: { en: "Antigravity 2.0 Host · Director & Pipeline", zh: "Antigravity 2.0 三栏宿主 · 导演台与流水线" },
         caption: {
-          en: "Top-right session task selector, single-row batch controls, Flow credits counter, dynamic glow, and 5-stage pipeline.",
-          zh: "最右上角本会话任务选择器、单行素材与积分控制栏、动态流光监工条与 5 阶段流水线进度。",
+          en: "Flow Studio docked in the Auxiliary Pane alongside session threads and agent progress during remote_preview review.",
+          zh: "展示 Flow Studio 在 Antigravity 2.0 三栏界面的相对位置，联动中间对话进度与右侧在线审片舞台。",
         },
       },
       {
-        src: "/images/projects/agy-flow-studio/stage-banana3-light.png",
-        title: { en: "Nano Banana 3 · Real Flow Generation & Regions", zh: "香蕉 3 · 真实 Flow 生图与物体选区修改" },
+        src: "/images/projects/agy-flow-studio/02-banana3-stage-light.webp",
+        title: { en: "Nano Banana 3 · Canvas Box #1 & Point #2", zh: "香蕉 3 · 纯画布框选 #1 与点选 #2" },
         caption: {
-          en: "Real 16:9 Flow generation on stage with bounding-box and point pins targeting distinct objects for localized revision.",
-          zh: "在审片舞台展示真实 Google Flow 生成的 16:9 产品图，通过框选 1 与点选 2 精确标注音箱机身与氛围灯球局部修改意图。",
+          en: "Annotate speaker housing and frosted globe light right on the 16:9 Flow preview to export annotated.png and mask.png.",
+          zh: "直接在 16:9 候选图上框选音箱机身并点选氛围灯球，一键导出 annotated.png 与黑白 mask.png 回传 Agent 精准局部编辑。",
         },
       },
       {
-        src: "/images/projects/agy-flow-studio/storyboard-dark.png",
-        title: { en: "Dark Mode · Multi-Take Storyboard Gallery", zh: "深色模式 · 双列分镜故事板画廊" },
+        src: "/images/projects/agy-flow-studio/03-storyboard-compare-dark.webp",
+        title: { en: "Dark Mode · Multi-Take Storyboard & Gate", zh: "深色模式 · 多 Take 分镜画廊与两态门禁" },
         caption: {
-          en: "Side-by-side storyboard gallery clearly distinguishing remote_preview candidates from locally downloaded assets.",
-          zh: "暗色分镜画廊并排呈现多镜头真实生成图，明确区分「☁️ 在线预览」与「💾 已下载」两态资产。",
+          en: "Side-by-side storyboard gallery clearly separating remote_preview candidates (Take 2) from downloaded finals.",
+          zh: "暗色双列分镜故事板清晰区分「☁️ 在线预览」候选图与「💾 已下载」定稿资产，支持多版本切换对比。",
         },
       },
     ],
@@ -543,12 +559,19 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-quota-monitor/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
-    bilibiliUrl: "https://www.bilibili.com/video/BV1z5kpznES9/",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-quota-monitor",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1RwU7zyEvJ/",
     githubUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
     metrics: [
       { label: { en: "Release", zh: "当前版本" }, value: "v1.3.0" },
       { label: { en: "Runtime Deps", zh: "第三方依赖" }, value: "Zero npm" },
-      { label: { en: "Context Alert", zh: "上下文预警" }, value: "≥ 75%" },
+      { label: { en: "Unit Tests", zh: "自动化测试" }, value: "20 Tests" },
       { label: { en: "Privacy", zh: "隐私策略" }, value: "100% Local" },
     ],
     highlights: [
@@ -584,33 +607,33 @@ export const PROJECTS: ProjectItem[] = [
         zh: "静默容错的生命周期计时钩子与尾部扫描兜底策略，绝不阻塞或中断智能体工具调用。",
       },
       {
-        en: "Email masking built into the UI by default with click-to-toggle reveal.",
-        zh: "账号邮箱默认脱敏显示，兼顾日常使用与截图分享安全。",
+        en: "v1.3.0 adds strict numeric sanitization, safe RPC response parsing, masked emails by default, and 20 automated unit tests.",
+        zh: "v1.3.0 引入全链路数值净化与安全响应解析、账号邮箱默认脱敏展示，并配套 20 项自动化单元测试。",
       },
     ],
     gallery: [
       {
-        src: "/images/projects/agy-quota-monitor/overview-light.png",
-        title: { en: "Light Mode · Overview, Quotas & Colab GPU", zh: "浅色模式 · 总览、配额与 Colab 算力" },
+        src: "/images/projects/agy-quota-monitor/01-agy-host-v13.webp",
+        title: { en: "Antigravity 2.0 Host · v1.3.0 Quota Overview", zh: "Antigravity 2.0 三栏宿主 · v1.3.0 额度总览" },
         caption: {
-          en: "Compact telemetry card with rolling model quota rings and live Google Colab Compute Units.",
-          zh: "展示实时上下文占用、模型配额环及 Google Colab 云端算力卡片的总览视图。",
+          en: "Quota Monitor pinned inside the Auxiliary Pane showing real-time 512K context alerts and 5h/weekly quota rings.",
+          zh: "展示 Quota Monitor v1.3.0 在 Antigravity 2.0 三栏界面的相对位置，实时对齐 512K 上下文预警与滚动配额环。",
         },
       },
       {
-        src: "/images/projects/agy-quota-monitor/telemetry-dark.png",
-        title: { en: "Dark Mode · Expanded Analytics", zh: "深色模式 · 展开统计面板" },
+        src: "/images/projects/agy-quota-monitor/02-context-heatmap-dark.webp",
+        title: { en: "Dark Mode · 512K Breakdown & Cross-Month Heatmap", zh: "深色模式 · 512K 构成拆解与跨月热力图" },
         caption: {
-          en: "Expanded view featuring 15-day token trend chart, monthly activity heatmap, and step breakdown.",
-          zh: "展开后的 15 日 Token 趋势图、月度活跃热力图与逐步骤耗材明细。",
+          en: "Three-segment context bar (52K / 343.6K / 116.4K), 15-day stacked trend, and persistent Nov/Dec heatmap pagination.",
+          zh: "三段式上下文构成条与子分类胶囊、15 日堆叠趋势及支持 11 月/12 月跨月翻页回溯的持久化热力图。",
         },
       },
       {
-        src: "/images/projects/agy-quota-monitor/models-detail-light.png",
-        title: { en: "Per-Model Quotas & Thinking Tiers", zh: "分模型额度与思考档位明细" },
+        src: "/images/projects/agy-quota-monitor/03-flow-colab-models-light.webp",
+        title: { en: "Light Mode · Colab GPU, Flow Credits & Models", zh: "浅色模式 · Colab 算力、Flow 积分与模型网格" },
         caption: {
-          en: "Toggleable per-model cards grouped across Gemini 4, Gemini 3.8 Flash, and Claude 5.5 thinking levels.",
-          zh: "按模型与思考档位细分的额度卡片，覆盖 Gemini 4、Gemini 3.8 Flash 与 Claude 5.5 系列。",
+          en: "Combines active L4 runtime status, Flow credit consumption logs, and grouped thinking-tier model quota cards.",
+          zh: "同屏汇总 Colab 活跃实例与 CU 耗速、Google Flow 积分流水明细，以及可合并思考档位的分模型配额网格。",
         },
       },
     ],
@@ -642,13 +665,20 @@ export const PROJECTS: ProjectItem[] = [
     iconImage: "/images/projects/agy-better-sidebar/logo.svg",
     primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
     primaryUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
-    bilibiliUrl: "https://www.bilibili.com/video/BV1fGkpzDERE/",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-better-sidebar",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1zRUjznE1g/",
     githubUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
     metrics: [
       { label: { en: "Layouts", zh: "自适应布局" }, value: "4 Modes" },
       { label: { en: "Formats", zh: "支持格式" }, value: "10+ Types" },
-      { label: { en: "Math & Diagrams", zh: "公式与图表" }, value: "KaTeX + SVG" },
-      { label: { en: "Security", zh: "安全防护" }, value: "Sandbox Guard" },
+      { label: { en: "Unit Tests", zh: "自动化测试" }, value: "12 Tests" },
+      { label: { en: "Security", zh: "安全防护" }, value: "Symlink Guard" },
     ],
     highlights: [
       {
@@ -675,8 +705,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     architecture: [
       {
-        en: "Every read/write endpoint canonicalizes real paths via realpathSync and blocks traversal outside registered workspace roots or sensitive directories.",
-        zh: "所有读写与媒体接口均通过 realpathSync 校验真实路径，严格拦截越权目录遍历与敏感密钥目录访问。",
+        en: "Every read/write endpoint canonicalizes real paths to block symlink write escapes, applies UTF-8 safe 200KB truncation without garbled Chinese characters, persists via atomic writes, and passes 12 unit tests.",
+        zh: "全接口防御软链接写入逃逸，文本预览采用无中文乱码的 200KB 安全截断与原子写盘落盘策略，并配备 12 项回归单元测试。",
       },
       {
         en: "Offline-bundled frontend assets ensure Markdown and LaTeX math render reliably with zero external CDN dependencies.",
@@ -689,19 +719,27 @@ export const PROJECTS: ProjectItem[] = [
     ],
     gallery: [
       {
-        src: "/images/projects/agy-better-sidebar/preview-split-dark.png",
-        title: { en: "Dark Mode · Horizontal Split & Inline Editor", zh: "深色模式 · 横向分栏与行内编辑" },
+        src: "/images/projects/agy-better-sidebar/01-agy-host-workbench.webp",
+        title: { en: "Antigravity 2.0 Host · Multi-Tab Workbench", zh: "Antigravity 2.0 三栏宿主 · 多标签工作台" },
         caption: {
-          en: "Workspace tree with Git status indicators paired with line-numbered code editing.",
-          zh: "集成 Git 状态指示器的文件树与带行号的实时源码编辑视图。",
+          en: "Better Sidebar inside the Auxiliary Pane showing KaTeX equations, inline optical SVG diagram, and GFM tables.",
+          zh: "展示 Better Sidebar 在 Antigravity 2.0 三栏界面的相对位置，默认左右分栏实时预览 KaTeX 公式、光路 SVG 与表格。",
         },
       },
       {
-        src: "/images/projects/agy-better-sidebar/preview-markdown-light.png",
-        title: { en: "Light Mode · Markdown & Math Preview", zh: "浅色模式 · Markdown 与公式渲染" },
+        src: "/images/projects/agy-better-sidebar/02-git-diff-branches-dark.webp",
+        title: { en: "Dark Mode · Git Branch Switch & Unified Diff", zh: "深色模式 · Git 分支切换与红绿 Diff" },
         caption: {
-          en: "Vertical split rendering offline Markdown tables, KaTeX equations, and code blocks.",
-          zh: "纵向分栏模式下流畅渲染离线 Markdown 表格、KaTeX 公式与代码块。",
+          en: "Inspect modified files sorted by recency, line addition/deletion counts, branch switching, and unified diffs.",
+          zh: "顶栏分支切换与 Git · 5 变更模式，按修改时间排序展示增删行数统计与红绿 Unified Diff 对比。",
+        },
+      },
+      {
+        src: "/images/projects/agy-better-sidebar/03-multiformat-science-light.webp",
+        title: { en: "Light Mode · Paginated PDF & 16-bit TIFF", zh: "浅色模式 · 分页科研 PDF 与 16-bit TIFF" },
+        caption: {
+          en: "PyMuPDF paginated calibration report preview alongside automatic normalization for 16-bit interferogram TIFF assets.",
+          zh: "PyMuPDF 高清分页 PDF 报告预览与 16-bit 科研干涉条纹 TIFF 自动归一化原地审阅。",
         },
       },
     ],

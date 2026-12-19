@@ -16,11 +16,13 @@ export function Navbar() {
 
   const isHome = pathname === "/";
   const isProjects = pathname.startsWith("/projects");
+  const isPlugins = pathname.startsWith("/plugins");
   const isAbout = pathname.startsWith("/about");
 
   const navItems = [
     { href: "/", label: t(UI_COPY.nav.home), active: isHome },
     { href: "/#projects", label: t(UI_COPY.nav.projects), active: isProjects },
+    { href: "/plugins/", label: t(UI_COPY.nav.plugins), active: isPlugins },
     { href: "/about/", label: t(UI_COPY.nav.about), active: isAbout },
   ];
 

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Play } from "lucide-react";
 import { PROJECTS, type ProjectCategory } from "@/data/projects";
 import { SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
@@ -80,16 +81,27 @@ export function ProjectsSection() {
 
           return (
             <div key={cat} id={`section-${cat}`} className="scroll-mt-24">
-              <div className="mb-4 flex flex-col gap-1 border-b border-[var(--card-border)] pb-3 sm:flex-row sm:items-baseline sm:justify-between">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    {sectionMeta.index}
-                  </span>
-                  <h3 className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
-                    {t(sectionMeta.title)}
-                  </h3>
+              <div className="mb-4 flex flex-col gap-2 border-b border-[var(--card-border)] pb-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                      {sectionMeta.index}
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
+                      {t(sectionMeta.title)}
+                    </h3>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--muted)]">{t(sectionMeta.desc)}</p>
                 </div>
-                <p className="text-xs text-[var(--muted)]">{t(sectionMeta.desc)}</p>
+                {cat === "plugin" && (
+                  <Link
+                    href="/plugins/"
+                    className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[var(--accent)]/40 bg-[var(--accent-light)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] shadow-sm transition-all hover:bg-[var(--accent)] hover:text-white sm:self-center"
+                  >
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>{t(UI_COPY.projectsSection.sections.plugin.tryLab)}</span>
+                  </Link>
+                )}
               </div>
 
               {items.length === 1 ? (

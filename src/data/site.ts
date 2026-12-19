@@ -53,6 +53,7 @@ export const UI_COPY = {
   nav: {
     home: { en: "Home", zh: "首页" },
     projects: { en: "Projects", zh: "项目" },
+    plugins: { en: "Plugins Lab", zh: "插件体验台" },
     about: { en: "About", zh: "关于" },
   },
   hero: {
@@ -101,6 +102,10 @@ export const UI_COPY = {
           en: "Lightweight, zero-bloat Sidecar and MCP App extensions built for the Google Antigravity 2.0 IDE.",
           zh: "专为 Google Antigravity 2.0 打造的轻量化、低侵入 Sidecar 与 MCP App 扩展插件。",
         },
+        tryLab: {
+          en: "Try Live Antigravity Workbench →",
+          zh: "在线交互体验 4 款插件工作台 →",
+        },
       },
       research: {
         index: "03",
@@ -135,6 +140,40 @@ export const UI_COPY = {
     bilibiliVideo: { en: "Bilibili Video", zh: "B 站演示视频" },
     previous: { en: "Previous", zh: "上一个" },
     next: { en: "Next", zh: "下一个" },
+  },
+  pluginsLab: {
+    eyebrow: {
+      en: "ANTIGRAVITY 2.0 · LIVE INTERACTIVE PLAYGROUND",
+      zh: "ANTIGRAVITY 2.0 · 纯前端高保真交互体验台",
+    },
+    title: {
+      en: "Antigravity Plugin Suite Workbench",
+      zh: "Antigravity Plugin Suite 在线交互体验台",
+    },
+    subtitle: {
+      en: "Explore all four Auxiliary Pane plugins inside an interactive 3-column Antigravity 2.0 desktop shell — approve cloud GPUs, annotate real Flow previews on HTML5 Canvas, flip cross-month quota heatmaps, and edit workspace tabs with live Git diff.",
+      zh: "在浏览器中直接体验 4 款嵌入 Antigravity 2.0 三栏桌面壳的右侧辅助面板插件——模拟云端 GPU 先问后开审批、在真实 HTML5 Canvas 上圈选香蕉 3 选区对比 Take 1/2、跨月翻页查看 512K 上下文遥测热力图，以及体验多标签 Git Diff 与科研 TIFF 预览。",
+    },
+    disclaimer: {
+      en: "100% client-side sandbox using desensitized sample data (/workspace/quantum-optics-lab, /workspace/lora-qwen, al***@example.com).",
+      zh: "纯前端交互沙盒，所有路径与账号均为脱敏演示数据（/workspace/quantum-optics-lab、/workspace/lora-qwen、al***@example.com）。",
+    },
+    tryPlugin: {
+      en: "Try Live Demo",
+      zh: "在线交互体验",
+    },
+    viewDetails: {
+      en: "Project Details",
+      zh: "查看项目详情",
+    },
+    viewRepo: {
+      en: "GitHub Repo",
+      zh: "GitHub 仓库",
+    },
+    copyInstall: {
+      en: "Copy install command",
+      zh: "复制安装命令",
+    },
   },
   about: {
     eyebrow: "PROFILE & CAPABILITIES",

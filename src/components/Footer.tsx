@@ -47,6 +47,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/plugins/" className="transition-colors hover:text-[var(--accent)]">
+                    {t(UI_COPY.nav.plugins)}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about/" className="transition-colors hover:text-[var(--accent)]">
                     {t(UI_COPY.nav.about)}
                   </Link>
