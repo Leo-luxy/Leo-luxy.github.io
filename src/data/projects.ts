@@ -659,6 +659,7 @@ export const PROJECTS: ProjectItem[] = [
       zh: "Better Sidebar 将 Antigravity 2.0 辅助侧边栏升级为多标签页全能工作区工作台。支持树内快速检索、实时 Git 分支状态与文件级 Diff 视图、剪贴板操作以及一键复制 @relative/path 引用，默认采用高效左右横向分栏，实现从源码编辑、富公式 Markdown 到高动态科研影像及 Office 文档的本地即时预览。",
     },
     period: "2026",
+    version: "v2.0.0",
     featured: true,
     techStack: ["JavaScript", "Node.js", "marked + KaTeX", "DOMPurify", "PyMuPDF", "Shadow DOM"],
     coverImage: "/images/projects/agy-better-sidebar/cover.webp",
