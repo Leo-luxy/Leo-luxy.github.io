@@ -34,6 +34,7 @@ export interface ProjectItem {
   cardPrimaryUrl?: string;
   cardPrimaryLabel?: LocalizedText;
   bilibiliUrl?: string;
+  agensiUrl?: string;
   coAuthor?: {
     label: LocalizedText;
     url: string;
@@ -353,6 +354,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     bilibiliUrl: "https://www.bilibili.com/video/BV1fXUjzDERH/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/cloud-gpu-training-conductor-preflight-vram-teardown&utm_source=portfolio",
     githubUrl: "https://github.com/Leo-luxy/agy-colab-studio",
     metrics: [
       { label: { en: "Architecture", zh: "扩展形态" }, value: "MCP App" },
@@ -460,6 +462,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     bilibiliUrl: "https://www.bilibili.com/video/BV1JXUjzQET8/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/ai-video-storyboard-director-continuity-gated-pipeline&utm_source=portfolio",
     githubUrl: "https://github.com/Leo-luxy/agy-flow-studio",
     metrics: [
       { label: { en: "Compliance", zh: "合规机制" }, value: "Official Only" },
@@ -567,6 +570,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     bilibiliUrl: "https://www.bilibili.com/video/BV1RwU7zyEvJ/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/agent-context-cost-optimizer-cache-hits-token-audits&utm_source=portfolio",
     githubUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
     metrics: [
       { label: { en: "Release", zh: "当前版本" }, value: "v1.3.0" },
@@ -674,6 +678,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     bilibiliUrl: "https://www.bilibili.com/video/BV1zRUjznE1g/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/workspace-multiformat-inspector-office-csv-md-tiff&utm_source=portfolio",
     githubUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
     metrics: [
       { label: { en: "Layouts", zh: "自适应布局" }, value: "4 Modes" },

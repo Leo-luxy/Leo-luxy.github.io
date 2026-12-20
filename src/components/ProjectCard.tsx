@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
-import { BilibiliIcon, GitHubIcon } from "./SocialIcons";
+import { AgensiIcon, BilibiliIcon, GitHubIcon } from "./SocialIcons";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -128,6 +128,17 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
               >
                 <BilibiliIcon className="h-3.5 w-3.5" />
                 <span>{t(UI_COPY.projectsSection.card.bilibili)}</span>
+              </a>
+            )}
+            {project.agensiUrl && (
+              <a
+                href={project.agensiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+              >
+                <AgensiIcon className="h-3.5 w-3.5" />
+                <span>{t(UI_COPY.projectsSection.card.agensi)}</span>
               </a>
             )}
             <a

@@ -7,7 +7,7 @@ import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { ImageLightbox } from "./ImageLightbox";
-import { BilibiliIcon, GitHubIcon } from "./SocialIcons";
+import { AgensiIcon, BilibiliIcon, GitHubIcon } from "./SocialIcons";
 
 interface ProjectDetailClientProps {
   project: ProjectItem;
@@ -107,6 +107,18 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
             >
               <BilibiliIcon className="h-4 w-4 text-[var(--accent)]" />
               <span>{t(UI_COPY.detail.bilibiliVideo)}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
+          {project.agensiUrl && (
+            <a
+              href={project.agensiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+            >
+              <AgensiIcon className="h-4 w-4 text-[var(--accent)]" />
+              <span>{t(UI_COPY.detail.agensiSkill)}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}

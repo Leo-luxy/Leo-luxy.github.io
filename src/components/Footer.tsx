@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FRIENDS, SITE_PROFILE, UI_COPY } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { CopyContactButton } from "./CopyEmailButton";
-import { BilibiliIcon, GitHubIcon, XIcon } from "./SocialIcons";
+import { AgensiIcon, BilibiliIcon, GitHubIcon, XIcon } from "./SocialIcons";
 
 export function Footer() {
   const { t } = useLocale();
@@ -148,6 +148,17 @@ export function Footer() {
                   >
                     <BilibiliIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>Bilibili (@{SITE_PROFILE.bilibiliHandle})</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE_PROFILE.agensiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+                  >
+                    <AgensiIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>Agensi (@{SITE_PROFILE.agensiHandle})</span>
                   </a>
                 </li>
                 <li>

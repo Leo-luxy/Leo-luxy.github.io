@@ -8,6 +8,9 @@ export const SITE_PROFILE = {
   xHandle: "Leoluxy1016",
   bilibiliUrl: "https://space.bilibili.com/3493116627650571",
   bilibiliHandle: "AI 救生员",
+  agensiUrl: "https://www.agensi.io/r/LEOLU?to=/creators/leo-lu&utm_source=portfolio",
+  agensiShort: "agensi.io/r/LEOLU",
+  agensiHandle: "leo-lu",
   wechat: "L18974942790",
   email: "luleo856@gmail.com",
   avatar: "/images/avatar.png",
@@ -122,6 +125,7 @@ export const UI_COPY = {
       visitSite: { en: "Visit site", zh: "访问官网" },
       download: { en: "Download", zh: "下载软件" },
       bilibili: { en: "Bilibili", zh: "B 站视频" },
+      agensi: { en: "Agensi", zh: "Agensi" },
       viewRepo: { en: "View repo", zh: "查看仓库" },
     },
   },
@@ -138,6 +142,7 @@ export const UI_COPY = {
     techStack: { en: "Tech Stack", zh: "技术栈" },
     links: { en: "Resources", zh: "相关链接" },
     bilibiliVideo: { en: "Bilibili Video", zh: "B 站演示视频" },
+    agensiSkill: { en: "Agensi Skill", zh: "Agensi 技能" },
     previous: { en: "Previous", zh: "上一个" },
     next: { en: "Next", zh: "下一个" },
   },
@@ -169,6 +174,10 @@ export const UI_COPY = {
     viewRepo: {
       en: "GitHub Repo",
       zh: "GitHub 仓库",
+    },
+    viewAgensi: {
+      en: "Agensi Skill",
+      zh: "Agensi 技能",
     },
     copyInstall: {
       en: "Copy install command",

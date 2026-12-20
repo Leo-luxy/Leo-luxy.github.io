@@ -31,3 +31,22 @@ export function WeChatIcon({ className = "h-4 w-4" }: { className?: string }) {
     </svg>
   );
 }
+
+export function AgensiIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="7.5" cy="12" r="4.5" />
+      <circle cx="16.5" cy="12" r="4.5" />
+      <path d="M10.8 9.2a4.5 4.5 0 0 1 2.4 0" />
+    </svg>
+  );
+}

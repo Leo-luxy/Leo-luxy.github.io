@@ -12,7 +12,7 @@ import {
 } from "@/data/site";
 import { useLocale } from "@/context/LocaleContext";
 import { CopyContactButton } from "@/components/CopyEmailButton";
-import { BilibiliIcon, GitHubIcon, XIcon } from "@/components/SocialIcons";
+import { AgensiIcon, BilibiliIcon, GitHubIcon, XIcon } from "@/components/SocialIcons";
 
 function LevelBars({ level }: { level: number }) {
   return (
@@ -233,6 +233,16 @@ export default function AboutPage() {
           >
             <BilibiliIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Bilibili (@{SITE_PROFILE.bilibiliHandle})</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={SITE_PROFILE.agensiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)]/75 px-4 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+          >
+            <AgensiIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>Agensi (@{SITE_PROFILE.agensiHandle})</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <CopyContactButton kind="wechat" variant="pill" />

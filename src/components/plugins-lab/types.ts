@@ -33,6 +33,7 @@ export interface PluginTabMeta {
   installCmd: string;
   repoUrl: string;
   bilibiliUrl: string;
+  agensiUrl: string;
   detailUrl: string;
   initialMessages: SimChatMessage[];
 }
@@ -53,6 +54,7 @@ export const PLUGIN_TABS: PluginTabMeta[] = [
     installCmd: "git clone https://github.com/Leo-luxy/agy-colab-studio.git",
     repoUrl: "https://github.com/Leo-luxy/agy-colab-studio",
     bilibiliUrl: "https://www.bilibili.com/video/BV1fXUjzDERH/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/cloud-gpu-training-conductor-preflight-vram-teardown&utm_source=portfolio",
     detailUrl: "/projects/agy-colab-studio/",
     initialMessages: [
       {
@@ -101,6 +103,7 @@ export const PLUGIN_TABS: PluginTabMeta[] = [
     installCmd: "git clone https://github.com/Leo-luxy/agy-flow-studio.git",
     repoUrl: "https://github.com/Leo-luxy/agy-flow-studio",
     bilibiliUrl: "https://www.bilibili.com/video/BV1JXUjzQET8/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/ai-video-storyboard-director-continuity-gated-pipeline&utm_source=portfolio",
     detailUrl: "/projects/agy-flow-studio/",
     initialMessages: [
       {
@@ -149,6 +152,7 @@ export const PLUGIN_TABS: PluginTabMeta[] = [
     installCmd: "git clone https://github.com/Leo-luxy/agy-quota-monitor.git",
     repoUrl: "https://github.com/Leo-luxy/agy-quota-monitor",
     bilibiliUrl: "https://www.bilibili.com/video/BV1RwU7zyEvJ/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/agent-context-cost-optimizer-cache-hits-token-audits&utm_source=portfolio",
     detailUrl: "/projects/agy-quota-monitor/",
     initialMessages: [
       {
@@ -197,6 +201,7 @@ export const PLUGIN_TABS: PluginTabMeta[] = [
     installCmd: "git clone https://github.com/Leo-luxy/agy-better-sidebar.git",
     repoUrl: "https://github.com/Leo-luxy/agy-better-sidebar",
     bilibiliUrl: "https://www.bilibili.com/video/BV1zRUjznE1g/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/workspace-multiformat-inspector-office-csv-md-tiff&utm_source=portfolio",
     detailUrl: "/projects/agy-better-sidebar/",
     initialMessages: [
       {
