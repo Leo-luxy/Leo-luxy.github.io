@@ -30,6 +30,8 @@ import {
   type SimChatMessage,
   type SimTheme,
 } from "./plugins-lab/types";
+import { MissionControlDemo } from "./plugins-lab/MissionControlDemo";
+import { PaperArenaDemo } from "./plugins-lab/PaperArenaDemo";
 import { ColabStudioDemo } from "./plugins-lab/ColabStudioDemo";
 import { FlowStudioDemo } from "./plugins-lab/FlowStudioDemo";
 import { QuotaMonitorDemo } from "./plugins-lab/QuotaMonitorDemo";
@@ -46,19 +48,17 @@ export function PluginSuitePlayground() {
 
   const initialParam = searchParams.get("tab");
   const [activeSlug, setActiveSlug] = useState<PluginTabSlug>(
-    isValidSlug(initialParam) ? initialParam : "agy-colab-studio"
+    isValidSlug(initialParam) ? initialParam : "agy-mission-control"
   );
   const [simTheme, setSimTheme] = useState<SimTheme>(siteTheme === "light" ? "light" : "dark");
   const [focusSidebar, setFocusSidebar] = useState(false);
 
-  // 为每个插件单独保留联动对话记录
+  // 为全部 6 款插件单独保留联动对话记录
   const [messagesBySlug, setMessagesBySlug] = useState<Record<PluginTabSlug, SimChatMessage[]>>(
-    () => ({
-      "agy-colab-studio": PLUGIN_TABS[0].initialMessages,
-      "agy-flow-studio": PLUGIN_TABS[1].initialMessages,
-      "agy-quota-monitor": PLUGIN_TABS[2].initialMessages,
-      "agy-better-sidebar": PLUGIN_TABS[3].initialMessages,
-    })
+    () =>
+      Object.fromEntries(
+        PLUGIN_TABS.map((tab) => [tab.slug, tab.initialMessages])
+      ) as Record<PluginTabSlug, SimChatMessage[]>
   );
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -142,7 +142,7 @@ export function PluginSuitePlayground() {
         </div>
       </header>
 
-      {/* 4 款插件快速切换 Tabs */}
+      {/* 6 款插件快速切换 Tabs */}
       <div
         className="mt-6 flex flex-wrap items-center gap-2"
         role="tablist"
@@ -363,7 +363,7 @@ export function PluginSuitePlayground() {
             </div>
           )}
 
-          {/* 右栏：Auxiliary Pane 宿主 + 4 套互动沙盒 */}
+          {/* 右栏：Auxiliary Pane 宿主 + 6 套互动沙盒 */}
           <div className={`flex flex-col ${focusSidebar ? "col-span-1" : "lg:col-span-6"}`}>
             <div
               className={`flex items-center justify-between border-b px-3 py-2 text-[11px] ${p.divider} ${
@@ -386,6 +386,12 @@ export function PluginSuitePlayground() {
             </div>
 
             <div className="lab-scroll flex-1 overflow-y-auto p-3 sm:p-4">
+              {activeSlug === "agy-mission-control" && (
+                <MissionControlDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
+              )}
+              {activeSlug === "agy-paper-arena" && (
+                <PaperArenaDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
+              )}
               {activeSlug === "agy-colab-studio" && (
                 <ColabStudioDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
               )}

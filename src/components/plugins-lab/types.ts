@@ -1,6 +1,8 @@
 import type { LocalizedText } from "@/context/LocaleContext";
 
 export type PluginTabSlug =
+  | "agy-mission-control"
+  | "agy-paper-arena"
   | "agy-colab-studio"
   | "agy-flow-studio"
   | "agy-quota-monitor"
@@ -39,6 +41,104 @@ export interface PluginTabMeta {
 }
 
 export const PLUGIN_TABS: PluginTabMeta[] = [
+  {
+    slug: "agy-mission-control",
+    shortName: "Mission Control",
+    paneTitle: { en: "Mission Control", zh: "Mission Control" },
+    paneBadge: "MC",
+    accentColor: "#6366f1",
+    workspaceName: "vision-defect-pipeline",
+    sessions: [
+      { id: "m1", title: "Multi-Agent DAG", time: "now", active: true },
+      { id: "m2", title: "Parallel Benchmark", time: "2h" },
+      { id: "m3", title: "Session Audit", time: "1d" },
+    ],
+    installCmd: "git clone https://github.com/Leo-luxy/agy-mission-control.git",
+    repoUrl: "https://github.com/Leo-luxy/agy-mission-control",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1PoUpzVEKa/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/workflow-skill-distiller-session-logs-to-clean-skill-md&utm_source=portfolio",
+    detailUrl: "/projects/agy-mission-control/",
+    initialMessages: [
+      {
+        id: "mc-u1",
+        role: "user",
+        text: {
+          en: "Refactor the vision defect training pipeline in parallel, track background jobs, and distill the clean flow into SKILL.md.",
+          zh: "并行重构视觉缺陷检测训练流水线，盯盘后台训练进度，跑通后一键蒸馏成 SKILL.md。",
+        },
+        time: "16:20",
+      },
+      {
+        id: "mc-a1",
+        role: "agent",
+        toolBadge: "mission_open · 7 Agents DAG · 280.9K Tokens · 0 API Cost",
+        text: {
+          en: "Parsed local transcript.jsonl at zero external API cost and synced a 7-node agent tree:",
+          zh: "已零成本解析本地 transcript.jsonl，跨目录拼装 7 节点父子代理树并同步右侧看板：",
+        },
+        bullets: [
+          {
+            en: "Try folding the 3 completed subagents or toggling Topology / Tree views and the 6-phase shimmer legend.",
+            zh: "可在右侧一键折叠 3 个已完成子代理、切换拓扑/层级树或预览 6 种差异化流光。",
+          },
+          {
+            en: "Open Terminal to inspect Epoch 3/4 logs or switch to Distill to save a retry-free SKILL.md.",
+            zh: "可切至「终端」展开 Epoch 3/4 深色日志，或进入「蒸馏」一键沉淀标准 SKILL.md。",
+          },
+        ],
+        time: "16:20",
+      },
+    ],
+  },
+  {
+    slug: "agy-paper-arena",
+    shortName: "Paper Arena",
+    paneTitle: { en: "Paper Arena", zh: "Paper Arena" },
+    paneBadge: "PA",
+    accentColor: "#14b8a6",
+    workspaceName: "fault-diagnosis-eswa",
+    sessions: [
+      { id: "p1", title: "ESWA Self-Check", time: "now", active: true },
+      { id: "p2", title: "IEEE Trans Rebuttal", time: "3h" },
+      { id: "p3", title: "Optics Letters Trim", time: "1d" },
+    ],
+    installCmd: "git clone https://github.com/Leo-luxy/agy-paper-arena.git",
+    repoUrl: "https://github.com/Leo-luxy/agy-paper-arena",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1WRUpzyEqd/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=portfolio",
+    detailUrl: "/projects/agy-paper-arena/",
+    initialMessages: [
+      {
+        id: "pa-u1",
+        role: "user",
+        text: {
+          en: "Audit my multi-file LaTeX manuscript against ESWA / Elsevier standards without bloating the paper.",
+          zh: "按 ESWA / Elsevier 标准对我这篇多文件 LaTeX 手稿做投稿前防膨胀自查。",
+        },
+        time: "16:35",
+      },
+      {
+        id: "pa-a1",
+        role: "agent",
+        toolBadge: "arena_publish_review · ESWA / Elsevier · Major 2/3 · Polish 1/3",
+        text: {
+          en: "L0→L3 anti-bloat review ready with 100% verified verbatim .tex quote anchoring:",
+          zh: "已完成 L0→L3 四层分级防膨胀自查与多文件 .tex 递归展开预检：",
+        },
+        bullets: [
+          {
+            en: "Switch venue lenses (ESWA / IEEE / NeurIPS / Optics Letters) to see live 0-Token preflight checks.",
+            zh: "可在右侧切换 ESWA / IEEE / AI 顶会 / Optics Letters 透镜，实时刷新 0-Token 预检规则。",
+          },
+          {
+            en: "Click 1–4 on each card to triage, toggle \\textcolor{blue} mode, and push diffs back to chat.",
+            zh: "点击 1–4 拍板或切换标蓝/纯净模式，点击「推送原生 Diff」或「导出 Rebuttal」联动对话区。",
+          },
+        ],
+        time: "16:35",
+      },
+    ],
+  },
   {
     slug: "agy-colab-studio",
     shortName: "Colab Studio",

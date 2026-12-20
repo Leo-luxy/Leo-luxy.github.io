@@ -38,7 +38,7 @@ export const SITE_PROFILE = {
       label: { en: "Focus Domains", zh: "核心方向" },
     },
     {
-      value: "7+",
+      value: "9+",
       label: { en: "Featured Works", zh: "精选公开项目" },
     },
     {
@@ -106,8 +106,8 @@ export const UI_COPY = {
           zh: "专为 Google Antigravity 2.0 打造的轻量化、低侵入 Sidecar 与 MCP App 扩展插件。",
         },
         tryLab: {
-          en: "Try Live Antigravity Workbench →",
-          zh: "在线交互体验 4 款插件工作台 →",
+          en: "Try Live Antigravity Workbench (6 Plugins) →",
+          zh: "在线交互体验 6 款插件工作台 →",
         },
       },
       research: {
@@ -156,12 +156,12 @@ export const UI_COPY = {
       zh: "Antigravity Plugin Suite 在线交互体验台",
     },
     subtitle: {
-      en: "Explore all four Auxiliary Pane plugins inside an interactive 3-column Antigravity 2.0 desktop shell — approve cloud GPUs, annotate real Flow previews on HTML5 Canvas, flip cross-month quota heatmaps, and edit workspace tabs with live Git diff.",
-      zh: "在浏览器中直接体验 4 款嵌入 Antigravity 2.0 三栏桌面壳的右侧辅助面板插件——模拟云端 GPU 先问后开审批、在真实 HTML5 Canvas 上圈选香蕉 3 选区对比 Take 1/2、跨月翻页查看 512K 上下文遥测热力图，以及体验多标签 Git Diff 与科研 TIFF 预览。",
+      en: "Explore all six Auxiliary Pane plugins inside an interactive 3-column Antigravity 2.0 desktop shell — monitor multi-agent DAGs & distill SKILL.md, triage anti-bloat academic peer reviews, approve cloud GPUs, annotate Flow previews, flip quota heatmaps, and edit workspace tabs with live Git diff.",
+      zh: "在浏览器中直接体验 6 款嵌入 Antigravity 2.0 三栏桌面壳的右侧辅助面板插件——追踪多代理拓扑与一键蒸馏 SKILL.md、按 8 大顶刊透镜做防膨胀拍板审稿、模拟云端 GPU 先问后开审批、在 Canvas 圈选香蕉 3 选区改图、跨月翻页查看 512K 遥测热力图，以及体验多标签 Git Diff 与科研 TIFF 预览。",
     },
     disclaimer: {
-      en: "100% client-side sandbox using desensitized sample data (/workspace/quantum-optics-lab, /workspace/lora-qwen, al***@example.com).",
-      zh: "纯前端交互沙盒，所有路径与账号均为脱敏演示数据（/workspace/quantum-optics-lab、/workspace/lora-qwen、al***@example.com）。",
+      en: "100% client-side sandbox using desensitized sample data (/workspace/vision-defect-pipeline, /workspace/fault-diagnosis-eswa, /workspace/quantum-optics-lab, /workspace/lora-qwen, al***@example.com).",
+      zh: "纯前端交互沙盒，所有路径与账号均为脱敏演示数据（/workspace/vision-defect-pipeline、/workspace/fault-diagnosis-eswa、/workspace/quantum-optics-lab、/workspace/lora-qwen、al***@example.com）。",
     },
     tryPlugin: {
       en: "Try Live Demo",

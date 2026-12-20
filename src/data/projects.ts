@@ -319,6 +319,222 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    slug: "agy-mission-control",
+    category: "plugin",
+    eyebrow: {
+      en: "PLUGIN TOOL · MULTI-AGENT CONTROL",
+      zh: "插件工具 · 多代理任务总控台",
+    },
+    title: "Mission Control",
+    subtitle: {
+      en: "Zero-API-cost multi-agent DAG monitor, live background terminal tracker & retry-free SKILL.md distiller for Antigravity 2.0",
+      zh: "0 外部 API 成本的多代理拓扑看板、后台任务实时盯盘与去试错 SKILL.md 蒸馏台 MCP App",
+    },
+    summary: {
+      en: "Reads local transcript.jsonl directly to stitch parent/child subagent DAGs, distinguish 6 live work phases with instant 0ms stillness on completion, track background PID/Epoch progress, and distill clean workflows into reusable SKILL.md skills.",
+      zh: "零成本直接解析本地 transcript.jsonl，跨目录拼装父子代理拓扑树，以 6 种差异化流光精准区分工作环节（完成即刻 0ms 静止），实时追踪后台 Epoch/PID 日志并一键洗净试错蒸馏标准 SKILL.md。",
+    },
+    overview: {
+      en: "Mission Control brings full observability to multi-agent orchestration inside the Google Antigravity 2.0 Auxiliary Pane at zero external API cost. Instead of guessing whether a subagent is still working or stuck, it runs a deterministic 8-state phase detector straight from local transcript.jsonl logs, pairing six distinct shimmer animations with instant 0ms stillness on done or error states. Its compact drawer reconciles append-only background run_command tasks against completion receipts, native task logs, and read-only ps PID/CPU/memory metrics — and the built-in golden-trace distiller strips failed retries, recovers truncated write_file payloads from disk or transcript_full.jsonl, preserves existing skill dependencies, and writes clean SKILL.md packages.",
+      zh: "Mission Control 以零外部 API 成本为 Google Antigravity 2.0 带来完整的多智能体可观测性。插件直接解析本地 transcript.jsonl，用确定性 8 态环节检测替代旧版超时瞎猜：6 种差异化流光分别对应思考、调研、编码、终端、协同与待确认，一旦完成或报错 0ms 立即熄灭静止。底部抽屉将后台任务日志与完成回执、PID/CPU/内存探针精准对齐；内置蒸馏台自动剔除报错重试并双回源防截断恢复脚本，一键沉淀标准 SKILL.md。",
+    },
+    period: "2026",
+    version: "v1.0.0",
+    featured: true,
+    techStack: ["TypeScript", "MCP App", "Node.js", "SVG DAG", "transcript.jsonl"],
+    coverImage: "/images/projects/agy-mission-control/cover.webp",
+    iconImage: "/images/projects/agy-mission-control/logo.svg",
+    primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
+    primaryUrl: "https://github.com/Leo-luxy/agy-mission-control",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-mission-control",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1PoUpzVEKa/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/workflow-skill-distiller-session-logs-to-clean-skill-md&utm_source=portfolio",
+    githubUrl: "https://github.com/Leo-luxy/agy-mission-control",
+    metrics: [
+      { label: { en: "Architecture", zh: "扩展形态" }, value: "MCP App" },
+      { label: { en: "Phase Engine", zh: "状态识别" }, value: "8 Phases (0ms)" },
+      { label: { en: "External Cost", zh: "外部开销" }, value: "0 API Cost" },
+      { label: { en: "Unit Tests", zh: "核心单测" }, value: "6 Unit Tests" },
+    ],
+    highlights: [
+      {
+        title: { en: "Multi-Agent DAG & Hairline Tree Views", zh: "父子代理拓扑画布与层级树双视图" },
+        desc: {
+          en: "Zoomable, pannable dot-grid topology canvas with smooth settled-node folding plus a compact elbow-line tree toggle aggregating token and cache-read share.",
+          zh: "可拖拽缩放的点阵拓扑画布支持已完成节点一键折叠与平滑布局动画，可切换紧凑层级树直看全树 Token 与缓存读取占比。",
+        },
+      },
+      {
+        title: { en: "6-Phase Shimmer & Live Terminal Tracking", zh: "6 态差异化流光与后台终端追踪" },
+        desc: {
+          en: "Renders distinct shimmer styles per phase (0ms stillness when settled) and parses Epoch/Step/%, PID, CPU, RAM, and dark tail logs for background jobs.",
+          zh: "按工作环节呈现 6 种独立流光（完成/异常 0ms 熄灭），精准匹配后台 task-id 追踪 Epoch/Step/%、PID、CPU/内存与深色实时日志。",
+        },
+      },
+      {
+        title: { en: "Dual-Source Retry-Free SKILL.md Distiller", zh: "防截断双回源去试错蒸馏台" },
+        desc: {
+          en: "Automatically prunes failed retries, recovers truncated files from disk or transcript_full.jsonl, detects existing skill dependencies, and supports 0-Token writes.",
+          zh: "自动洗净报错重试与盲搜噪声，优先回源磁盘文件与 transcript_full.jsonl 防截断，自动保留已有 Skill 依赖并支持 0-Token 一键安装。",
+        },
+      },
+    ],
+    architecture: [
+      {
+        en: "Zero-dependency bundled dist/server.cjs and self-contained dist/app.html communicating via official Antigravity ext-apps.",
+        zh: "仓库已内联零依赖 dist/server.cjs 与单文件 dist/app.html，免构建单行克隆即可启用。",
+      },
+      {
+        en: "Scroll-stable UI preserves scroll anchors across live polling and defers re-renders while dropdowns or trackpad gestures are active.",
+        zh: "内置滚动防回弹机制，在轮询刷新时保持滚动位置，展开下拉菜单或触控板滑动期间自动延缓重绘。",
+      },
+      {
+        en: "Backed by 6 automated tests covering DAG parsing, 8-state phase detection, terminal reconciliation, distillation, and MCP e2e.",
+        zh: "配备 6 项核心自动化测试，覆盖 DAG 解析、8 态环节检测、终端回执对齐、去试错蒸馏与 MCP 端到端链路。",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/agy-mission-control/01-agy-host-dag.webp",
+        title: { en: "Antigravity 2.0 Host · Topology & Terminal", zh: "Antigravity 2.0 三栏宿主 · 多代理拓扑与终端" },
+        caption: {
+          en: "Shows Mission Control mounted in the Auxiliary Pane with live parent/child subagent topology and dark terminal training tail.",
+          zh: "展示 Mission Control 在 Antigravity 2.0 三栏界面中的位置，实时呈现父子代理拓扑树与底部深色训练日志。",
+        },
+      },
+      {
+        src: "/images/projects/agy-mission-control/02-shimmer-timeline-light.webp",
+        title: { en: "Light Mode · 6-Phase Shimmer & Timeline", zh: "浅色模式 · 6 态差异化流光与时序瀑布流" },
+        caption: {
+          en: "Compares live topology canvas alongside the 6-phase shimmer preview legend and real async subagent duration timeline bars.",
+          zh: "对比拓扑实时终端态与 6 种流光预览图例、真实异步回调耗时瀑布流。",
+        },
+      },
+      {
+        src: "/images/projects/agy-mission-control/03-skill-distiller-dark.webp",
+        title: { en: "Dark Mode · Golden-Trace SKILL.md Distiller", zh: "深色模式 · 去试错 SKILL.md 蒸馏台" },
+        caption: {
+          en: "Previews retry-pruned workflow steps, detected skill dependencies, and parameterized paths ready for 0-Token install.",
+          zh: "展示洗净试错后的黄金步骤、自动识别的已有 Skill 依赖与路径参数化草稿，一键沉淀标准 SKILL.md。",
+        },
+      },
+    ],
+  },
+  {
+    slug: "agy-paper-arena",
+    category: "plugin",
+    eyebrow: {
+      en: "PLUGIN TOOL · PEER REVIEW ARENA",
+      zh: "插件工具 · 科研论文防膨胀审稿台",
+    },
+    title: "Paper Arena",
+    subtitle: {
+      en: "Anti-bloat academic peer review, ESWA/LaTeX 0-Token preflight, rebuttal triage & critical reading MCP App",
+      zh: "L0→L3 四层分级防膨胀审稿、ESWA/LaTeX 0-Token 预检、Rebuttal 拍板与外刊精读 MCP App",
+    },
+    summary: {
+      en: "Applies 8 built-in journal and conference lenses (ESWA, IEEE Trans, NeurIPS/ICLR/CVPR, Optics Letters/Express, Nature subjournals, Quant Finance, Clinical AI) with hard Major ≤ 3 / Polish ≤ 3 caps, exact .tex quote anchoring, and 1–4 triage syncing.",
+      zh: "内置 5 大学科 × 8 大主流顶刊顶会透镜与 L0→L3 四层规则，硬限 Major ≤ 3 / Polish ≤ 3、多文件 .tex 原文精确锚定、反防御性黄灯与主线隔离紫盾，支持 1–4 拍板实时回传 Agent 改稿与导出 Rebuttal。",
+    },
+    overview: {
+      en: "Paper Arena turns Google Antigravity 2.0 into a disciplined, venue-aware peer review and revision workbench. Instead of dumping 15+ sprawling critiques that bloat your manuscript, it enforces a five-layer anti-bloat guardrail: hard Zod caps (Major ≤ 3, Polish ≤ 3), recursive multi-file .tex verbatimQuote verification that rejects hallucinated citations server-side, a 1-sentence core thesis lock routing off-scope remarks to Rebuttal Only, golden-section protection with anti-defensive phrasing warnings, and paired trimCandidate swaps for net-word balancing. Every decision (1 Edit Body / 2 Rebuttal Only / 3 Appendix / 4 Ignore) syncs immediately back into your agent's context.",
+      zh: "Paper Arena 将 Google Antigravity 2.0 升级为严谨可控的科研论文审稿与返修工作台。彻底终结普通 AI 审稿动辄十几条建议把论文越改越臃肿、幻觉引用与防御性道歉的三大痛点：服务端硬限 Major ≤ 3 / Polish ≤ 3，跨 \\input / \\include 递归展开验证 verbatimQuote 精确命中源码行号，配备核心立意锁、反防御黄灯护栏、主线隔离紫盾与等量对冲删减仪表，支持 1–4 拍板实时回传上下文并导出 Rebuttal 矩阵或组会精读大纲。",
+    },
+    period: "2026",
+    version: "v1.0.0",
+    featured: true,
+    techStack: ["TypeScript", "MCP App", "LaTeX .tex", "L0→L3 Rubric", "Node.js"],
+    coverImage: "/images/projects/agy-paper-arena/cover.webp",
+    iconImage: "/images/projects/agy-paper-arena/logo.svg",
+    primaryCtaLabel: { en: "View repository", zh: "查看仓库" },
+    primaryUrl: "https://github.com/Leo-luxy/agy-paper-arena",
+    extraLinks: [
+      {
+        label: { en: "Try Live Demo", zh: "在线交互体验" },
+        url: "/plugins/?tab=agy-paper-arena",
+        kind: "external",
+      },
+    ],
+    bilibiliUrl: "https://www.bilibili.com/video/BV1WRUpzyEqd/",
+    agensiUrl: "https://www.agensi.io/r/LEOLU?to=/skills/academic-paper-arena-anti-bloat-peer-review-rebuttal&utm_source=portfolio",
+    githubUrl: "https://github.com/Leo-luxy/agy-paper-arena",
+    metrics: [
+      { label: { en: "Review Rubric", zh: "规则体系" }, value: "L0 → L3" },
+      { label: { en: "Venue Lenses", zh: "顶刊顶会" }, value: "8 Presets" },
+      { label: { en: "Hard Cap", zh: "防膨胀硬限" }, value: "3 + 3 Max" },
+      { label: { en: "Unit Tests", zh: "核心单测" }, value: "5 Unit Tests" },
+    ],
+    highlights: [
+      {
+        title: { en: "8 Venue Lenses & Dynamic 0-Token Preflight", zh: "8 大期刊透镜与动态 0-Token 预检" },
+        desc: {
+          en: "Built-in checks for Elsevier/ESWA (85-char Highlights, CRediT, COI, GenAI), IEEE abstract rules, AI conference anonymity leaks, Optics page budgets, and orphan labels.",
+          zh: "按刊物动态预检 ESWA Highlights 85 字符与必备声明、IEEE 摘要规范、AI 顶会匿名泄漏、Optics 篇幅上限及孤立图表引用。",
+        },
+      },
+      {
+        title: { en: "Exact Quote Anchoring & Word-Budget Balance", zh: "零幻觉原文锚定与等量对冲均衡" },
+        desc: {
+          en: "Expands multi-file .tex manuscripts to verify verbatimQuote line numbers server-side and pairs suggested edits with trimCandidate deletions to keep net word count tight.",
+          zh: "递归展开多文件 .tex 服务端核验 verbatimQuote 原文行号，配合冗余句等量删减对冲与 \\textcolor{blue} 标蓝返修模式。",
+        },
+      },
+      {
+        title: { en: "Anti-Defensive Guardrail & Round-2 Memory", zh: "反防御护栏、主线隔离与二轮复审记忆" },
+        desc: {
+          en: "Flags self-deprecating apology edits and off-thesis critiques, syncs 1–4 triage clicks via updateModelContext, and exports Rebuttal matrices or reading outlines.",
+          zh: "实时拦截自我贬低补丁与偏离主线质疑，拍板自动同步上下文并记忆已锁定边界，支持一键导出 Rebuttal 矩阵与外刊精读大纲。",
+        },
+      },
+    ],
+    architecture: [
+      {
+        en: "Zero runtime dependencies bundled as dist/server.cjs and dist/app.html, with the full L0→L3 rule hierarchy open-sourced in docs.",
+        zh: "零运行时外部依赖打包，完整 L0→L3 四层审稿规则体系随仓库开源透明可查。",
+      },
+      {
+        en: "Triple context-sync loop combining updateModelContext, active sendMessage diff dispatch, and persistent JSON state readable via arena_open.",
+        zh: "构建 updateModelContext、主动 sendMessage 与持久化状态三重上下文闭环，配合 edit_file 触发原生红绿 Diff。",
+      },
+      {
+        en: "Verified with 5 automated unit tests covering venue preflight, multi-file .tex expansion, anti-bloat caps, and MCP round-trips.",
+        zh: "配备 5 项核心自动化测试，覆盖多刊预检、递归 .tex 展开、防膨胀硬限与 MCP 状态闭环。",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/agy-paper-arena/01-agy-host-eswa.webp",
+        title: { en: "Antigravity 2.0 Host · ESWA Pre-Submission Audit", zh: "Antigravity 2.0 三栏宿主 · ESWA 投稿前自查" },
+        caption: {
+          en: "Mounts Paper Arena in the Auxiliary Pane displaying 0-Token Elsevier preflight, core thesis lock, and verbatim quote cards.",
+          zh: "展示 Paper Arena 在 Antigravity 2.0 三栏界面中的位置，内置 0-Token 预检、主线立意锁与精确原文对照卡片。",
+        },
+      },
+      {
+        src: "/images/projects/agy-paper-arena/02-eswa-venues-light.webp",
+        title: { en: "Light Mode · Balance Meter & 8 Venue Lenses", zh: "浅色模式 · 标蓝对冲与 8 大期刊透镜" },
+        caption: {
+          en: "Paired \\textcolor{blue} minimal swap with -1 net word change beside the grouped 5-paradigm × 8-venue selector.",
+          zh: "并列展示标蓝等量对冲修改（净字数 -1 词）与 5 大学科分类 × 8 大主流顶刊顶会动态透镜选择器。",
+        },
+      },
+      {
+        src: "/images/projects/agy-paper-arena/03-guardrail-rebuttal-dark.webp",
+        title: { en: "Dark Mode · Anti-Defensive Guardrail & Triage", zh: "深色模式 · 反防御护栏与主线隔离紫盾" },
+        caption: {
+          en: "Highlights off-axis and self-deprecating patches cleanly routed to Rebuttal Only with 1–4 keyboard triage.",
+          zh: "暗色模式高亮反防御性黄灯与主线隔离紫盾，支持 1–4 快捷键逐条拍板与一键推送原生 Diff。",
+        },
+      },
+    ],
+  },
+  {
     slug: "agy-colab-studio",
     category: "plugin",
     eyebrow: {
