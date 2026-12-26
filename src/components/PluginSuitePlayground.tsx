@@ -12,6 +12,7 @@ import {
   Minimize2,
   Moon,
   Plus,
+  RotateCcw,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -30,12 +31,7 @@ import {
   type SimChatMessage,
   type SimTheme,
 } from "./plugins-lab/types";
-import { MissionControlDemo } from "./plugins-lab/MissionControlDemo";
-import { PaperArenaDemo } from "./plugins-lab/PaperArenaDemo";
-import { ColabStudioDemo } from "./plugins-lab/ColabStudioDemo";
-import { FlowStudioDemo } from "./plugins-lab/FlowStudioDemo";
-import { QuotaMonitorDemo } from "./plugins-lab/QuotaMonitorDemo";
-import { BetterSidebarDemo } from "./plugins-lab/BetterSidebarDemo";
+import { NativePluginFrame } from "./plugins-lab/runtime/NativePluginFrame";
 
 function isValidSlug(value: string | null): value is PluginTabSlug {
   return PLUGIN_TABS.some((tab) => tab.slug === value);
@@ -52,6 +48,7 @@ export function PluginSuitePlayground() {
   );
   const [simTheme, setSimTheme] = useState<SimTheme>(siteTheme === "light" ? "light" : "dark");
   const [focusSidebar, setFocusSidebar] = useState(false);
+  const [resetKey, setResetKey] = useState(0);
 
   // 为全部 6 款插件单独保留联动对话记录
   const [messagesBySlug, setMessagesBySlug] = useState<Record<PluginTabSlug, SimChatMessage[]>>(
@@ -243,10 +240,10 @@ export function PluginSuitePlayground() {
 
         {/* 三栏主体 */}
         <div
-          className={`grid min-h-[640px] ${p.shellBg} ${
+          className={`grid ${p.shellBg} ${
             focusSidebar
-              ? "grid-cols-1"
-              : "grid-cols-1 lg:grid-cols-12"
+              ? "h-[740px] grid-cols-1"
+              : "grid-cols-1 lg:h-[740px] lg:grid-cols-12"
           }`}
         >
           {/* 左栏：项目名与会话导航 */}
@@ -302,7 +299,7 @@ export function PluginSuitePlayground() {
           {/* 中栏：联动 Agent 协同对话气泡与工具调用状态条 */}
           {!focusSidebar && (
             <div
-              className={`flex flex-col border-b lg:col-span-4 lg:border-r lg:border-b-0 ${p.divider} ${p.paneBg}`}
+              className={`flex min-h-0 flex-col border-b lg:col-span-4 lg:border-r lg:border-b-0 ${p.divider} ${p.paneBg}`}
             >
               <div className={`flex items-center justify-between border-b px-4 py-2.5 text-[11px] ${p.divider}`}>
                 <span className="truncate font-semibold">
@@ -311,7 +308,7 @@ export function PluginSuitePlayground() {
                 <span className={`font-mono text-[9.5px] ${p.muted}`}>Live Sync</span>
               </div>
 
-              <div className="lab-scroll max-h-[340px] flex-1 space-y-3 overflow-y-auto p-4 lg:max-h-[580px]">
+              <div className="lab-scroll max-h-[320px] min-h-0 flex-1 space-y-3 overflow-y-auto p-4 lg:max-h-none">
                 {activeMessages.map((msg) => (
                   <div
                     key={msg.id}
@@ -363,10 +360,10 @@ export function PluginSuitePlayground() {
             </div>
           )}
 
-          {/* 右栏：Auxiliary Pane 宿主 + 6 套互动沙盒 */}
-          <div className={`flex flex-col ${focusSidebar ? "col-span-1" : "lg:col-span-6"}`}>
+          {/* 右栏：Auxiliary Pane 宿主 + 同源真实插件 UI */}
+          <div className={`flex min-h-0 flex-col ${focusSidebar ? "col-span-1 h-full" : "h-[680px] lg:col-span-6 lg:h-full"}`}>
             <div
-              className={`flex items-center justify-between border-b px-3 py-2 text-[11px] ${p.divider} ${
+              className={`flex shrink-0 items-center justify-between border-b px-3 py-2 text-[11px] ${p.divider} ${
                 p.isDark ? "bg-[#0f172a]" : "bg-slate-50"
               }`}
             >
@@ -380,30 +377,29 @@ export function PluginSuitePlayground() {
                 <span className="font-semibold">{t(activeMeta.paneTitle)}</span>
                 <span className={`font-mono text-[9.5px] ${p.muted}`}>Auxiliary Pane</span>
               </div>
-              <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] ${p.cardBg} ${p.muted}`}>
-                {locale === "zh" ? "可交互沙盒" : "Interactive"}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setResetKey((k) => k + 1)}
+                  title={locale === "zh" ? "重置沙盒状态" : "Reset sandbox state"}
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[9.5px] transition-colors ${p.pillIdle}`}
+                >
+                  <RotateCcw className="h-2.5 w-2.5" />
+                  <span>{locale === "zh" ? "重置沙盒" : "Reset"}</span>
+                </button>
+                <span className={`rounded border px-1.5 py-0.5 font-mono text-[9px] ${p.cardBg} text-emerald-500`}>
+                  {locale === "zh" ? "同源真实 UI" : "Native UI"}
+                </span>
+              </div>
             </div>
 
-            <div className="lab-scroll flex-1 overflow-y-auto p-3 sm:p-4">
-              {activeSlug === "agy-mission-control" && (
-                <MissionControlDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
-              {activeSlug === "agy-paper-arena" && (
-                <PaperArenaDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
-              {activeSlug === "agy-colab-studio" && (
-                <ColabStudioDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
-              {activeSlug === "agy-flow-studio" && (
-                <FlowStudioDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
-              {activeSlug === "agy-quota-monitor" && (
-                <QuotaMonitorDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
-              {activeSlug === "agy-better-sidebar" && (
-                <BetterSidebarDemo simTheme={simTheme} onAgentEvent={handleAgentEvent} />
-              )}
+            <div className="min-h-0 flex-1 overflow-hidden p-0">
+              <NativePluginFrame
+                slug={activeSlug}
+                simTheme={simTheme}
+                resetKey={resetKey}
+                onAgentEvent={handleAgentEvent}
+              />
             </div>
           </div>
         </div>

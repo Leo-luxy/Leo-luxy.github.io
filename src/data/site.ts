@@ -148,8 +148,8 @@ export const UI_COPY = {
   },
   pluginsLab: {
     eyebrow: {
-      en: "ANTIGRAVITY 2.0 · LIVE INTERACTIVE PLAYGROUND",
-      zh: "ANTIGRAVITY 2.0 · 纯前端高保真交互体验台",
+      en: "ANTIGRAVITY 2.0 · NATIVE UI PLAYGROUND",
+      zh: "ANTIGRAVITY 2.0 · 100% 同源真实 UI 体验台",
     },
     title: {
       en: "Antigravity Plugin Suite Workbench",
@@ -160,8 +160,8 @@ export const UI_COPY = {
       zh: "在浏览器中直接体验 6 款嵌入 Antigravity 2.0 三栏桌面壳的右侧辅助面板插件——追踪多代理拓扑与一键蒸馏 SKILL.md、按 8 大顶刊透镜做防膨胀拍板审稿、模拟云端 GPU 先问后开审批、在 Canvas 圈选香蕉 3 选区改图、跨月翻页查看 512K 遥测热力图，以及体验多标签 Git Diff 与科研 TIFF 预览。",
     },
     disclaimer: {
-      en: "100% client-side sandbox using desensitized sample data (/workspace/vision-defect-pipeline, /workspace/fault-diagnosis-eswa, /workspace/quantum-optics-lab, /workspace/lora-qwen, al***@example.com).",
-      zh: "纯前端交互沙盒，所有路径与账号均为脱敏演示数据（/workspace/vision-defect-pipeline、/workspace/fault-diagnosis-eswa、/workspace/quantum-optics-lab、/workspace/lora-qwen、al***@example.com）。",
+      en: "Runs the exact same frontend UI bundles as the real Antigravity plugins; only local MCP/Sidecar backends are replaced by an in-browser protocol simulator with desensitized demo data.",
+      zh: "直接运行各插件 100% 同源前端 UI 产物，仅将本地 MCP/Sidecar 后端替换为纯浏览器内协议模拟器与脱敏演示数据。",
     },
     tryPlugin: {
       en: "Try Live Demo",
